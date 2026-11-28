@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{{ settings.podcast_title }} — 每日 AI 与科技早报</title>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --accent: #2563EB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 18px 64px; }
+  .hero {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 32px 28px;
+    margin-bottom: 24px;
+  }
+  .hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+  .hero p { color: #CBD5E1; font-size: 14.5px; margin-bottom: 18px; }
+  .rss-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .rss-bar code {
+    flex: 1;
+    min-width: 200px;
+    color: #BAE6FD;
+    font-size: 13px;
+    word-break: break-all;
+  }
+  .btn {
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    background: #38BDF8;
+    color: #0F172A;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  .btn.secondary {
+    background: #F1F5F9;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+  }
+  .player-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 22px;
+  }
+  .player-box h2 { font-size: 18px; margin-bottom: 6px; }
+  .player-box audio { width: 100%; margin: 12px 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .sec-title {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 24px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .news-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .news-card h3 { font-size: 17px; margin-bottom: 6px; }
+  .news-card h3 a { color: var(--ink); text-decoration: none; }
+  .news-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+  .meta { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  .one-liner {
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .news-card ul { padding-left: 18px; font-size: 14px; color: #334155; margin-bottom: 10px; }
+  .news-card li { margin-bottom: 4px; }
+  .note {
+    font-size: 13.5px;
+    background: #F8FAFC;
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: #1E293B;
+  }
+  .archive {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-top: 28px;
+  }
+  .archive-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid #F1F5F9;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .archive-row:last-child { border-bottom: none; }
+  .archive-links a { color: var(--accent); text-decoration: none; margin-left: 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>{{ settings.podcast_title }}</h1>
+    <p>{{ settings.podcast_subtitle }}</p>
+    <div class="rss-bar">
+      <code id="rss-url">{{ rss_url }}</code>
+      <button class="btn" onclick="copyRss()">复制播客 RSS 订阅地址</button>
+      <a class="btn secondary" href="podcast/feed.xml" target="_blank">查看 XML</a>
+    </div>
+  </header>
+
+  {% if latest %}
+  <section class="player-box">
+    <h2>📅 {{ latest.date }} · 第 {{ latest.issue_number }} 期｜{{ latest.headline }}</h2>
+    <p style="font-size:14px;color:#475569;">{{ latest.editor_note }}</p>
+    {% if latest.assets.get("audio_rel") %}
+    <audio controls preload="metadata" src="{{ latest.assets.get('audio_rel') }}"></audio>
+    {% endif %}
+    <div class="actions">
+      {% if latest.assets.get("poster_rel") %}
+      <a class="btn" href="{{ latest.assets.get('poster_rel') }}" target="_blank">🖼 查看 / 保存今日早报高清长图</a>
+      {% endif %}
+      {% if latest.assets.get("audio_rel") %}
+      <a class="btn secondary" href="{{ latest.assets.get('audio_rel') }}" download>⬇ 下载今日播客 MP3</a>
+      {% endif %}
+    </div>
+  </section>
+
+  {% for sec in latest_sections %}
+  <h2 class="sec-title">
+    <span class="dot" style="background:{{ sec.meta.accent }};"></span>
+    {{ sec.meta.title }}
+  </h2>
+  {% for item in sec.entries %}
+  <article class="news-card">
+    <div class="meta">
+      <strong>{{ item.source_name }}</strong>
+      {% for ex in item.extra_sources %}
+      · <a href="{{ ex.url }}" target="_blank" rel="noopener">{{ ex.name }}</a>
+      {% endfor %}
+      · 重要度 {{ "★" * item.importance }}
+    </div>
+    <h3><a href="{{ item.primary_url }}" target="_blank" rel="noopener">{{ item.title_zh }}</a></h3>
+    {% if item.one_liner %}
+    <div class="one-liner" style="background:{{ sec.meta.bg }};color:{{ sec.meta.accent }};">{{ item.one_liner }}</div>
+    {% endif %}
+    <ul>
+      {% for f in item.key_facts %}
+      <li>{{ f }}</li>
+      {% endfor %}
+    </ul>
+    {% if item.so_what %}
+    <div class="note"><strong>为什么值得关注：</strong>{{ item.so_what }}</div>
+    {% endif %}
+    {% if item.open_source_angle %}
+    <div class="note" style="margin-top:8px;background:#ECFDF5;color:#065F46;"><strong>🛠 开源/论文速评：</strong>{{ item.open_source_angle }}</div>
+    {% endif %}
+  </article>
+  {% endfor %}
+  {% endfor %}
+  {% endif %}
+
+  {% if daily_digests %}
+  <section class="archive">
+    <h2 style="font-size:17px;margin-bottom:10px;">📚 往期早报归档</h2>
+    {% for d in daily_digests %}
+    <div class="archive-row">
+      <span><strong>{{ d.date }}</strong> · {{ d.headline }}</span>
+      <span class="archive-links">
+        {% if d.assets.get("poster_rel") %}<a href="{{ d.assets.get('poster_rel') }}" target="_blank">长图</a>{% endif %}
+        {% if d.assets.get("audio_rel") %}<a href="{{ d.assets.get('audio_rel') }}" target="_blank">音频</a>{% endif %}
+      </span>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+  {% if weekly_digests %}
+  <section class="archive">
+    <h2 style="font-size:17px;margin-bottom:10px;">🧭 每周深度周报</h2>
+    {% for w in weekly_digests %}
+    <div class="archive-row">
+      <span><strong>{{ w.week_id }}</strong> · {{ w.headline }}</span>
+      <span class="archive-links">
+        {% if w.assets.get("poster_rel") %}<a href="{{ w.assets.get('poster_rel') }}" target="_blank">周报长图</a>{% endif %}
+        {% if w.assets.get("audio_rel") %}<a href="{{ w.assets.get('audio_rel') }}" target="_blank">深度播客</a>{% endif %}
+      </span>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+</div>
+<script>
+function copyRss() {
+  const txt = document.getElementById("rss-url").textContent.trim();
+  navigator.clipboard.writeText(txt).then(() => alert("已复制播客 RSS 地址：\n" + txt));
+}
+</script>
+</body>
+</html>

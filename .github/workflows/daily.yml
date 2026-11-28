@@ -1,0 +1,134 @@
+name: Daily AI News Digest
+
+on:
+  schedule:
+    # 每天北京时间 07:35 自动触发（UTC 23:35），确保早 08:00 前准点发布 Pages 并推送微信
+    - cron: "35 23 * * *"
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: "是否以演示模式试跑（不消耗 Gemini API）"
+        type: boolean
+        default: false
+      skip_push:
+        description: "是否跳过微信推送"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "daily-ai-news-pages"
+  cancel-in-progress: false
+
+jobs:
+  build_and_publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Chinese CJK fonts for crisp poster rendering
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
+
+      - name: Install Python dependencies & Playwright Chromium
+        run: |
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+          playwright install chromium
+
+      - name: Restore historical site assets from pages-assets branch
+        continue-on-error: true
+        run: |
+          if git ls-remote --exit-code --heads origin pages-assets >/dev/null 2>&1; then
+            git fetch origin pages-assets --depth=1
+            mkdir -p site
+            git archive origin/pages-assets | tar -x -C site
+          fi
+
+      - name: Run daily news pipeline (build before Pages deploy)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_FLASH_MODEL: ${{ vars.GEMINI_FLASH_MODEL || 'gemini-3.8-flash' }}
+          GEMINI_PRO_MODEL: ${{ vars.GEMINI_PRO_MODEL || 'gemini-3.1-pro-preview' }}
+          PODCAST_STYLE: ${{ vars.PODCAST_STYLE || 'dual' }}
+          PODCAST_TITLE: ${{ vars.PODCAST_TITLE || '每日 AI 科技早茶' }}
+          PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ARGS="run --no-push"
+          if [ "${{ inputs.demo }}" = "true" ]; then ARGS="$ARGS --demo"; fi
+          python -m daily_news $ARGS
+
+      - name: Persist daily JSON archive back to default branch
+        run: |
+          git config user.name "daily-ai-news-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f data/daily data/weekly
+          git diff --cached --quiet || (git commit -m "chore: archive daily digest $(date -u +'%Y-%m-%d')" && git push)
+
+      - name: Prune old assets (>45 episodes) & sync pages-assets branch
+        run: |
+          if [ -d site/episodes ]; then
+            ls -1d site/episodes/* 2>/dev/null | sort -r | tail -n +46 | xargs -r rm -rf
+          fi
+          TMP_ASSETS=$(mktemp -d)
+          cp -a site/. "$TMP_ASSETS/"
+          (
+            cd "$TMP_ASSETS"
+            git init -b pages-assets
+            git config user.name "daily-ai-news-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add -A
+            git commit -m "chore: sync pages assets $(date -u +'%Y-%m-%d')"
+            git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" pages-assets
+          )
+          rm -rf "$TMP_ASSETS"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact (Podcast RSS + MP3 + Posters + Preview Page)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Send WeChat push notification after Pages is live
+        if: ${{ inputs.skip_push != true }}
+        env:
+          PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          PUSHPLUS_CHANNEL: ${{ vars.PUSHPLUS_CHANNEL || 'wechat' }}
+          PUSHPLUS_TOPIC: ${{ secrets.PUSHPLUS_TOPIC }}
+          WECOM_CORP_ID: ${{ secrets.WECOM_CORP_ID }}
+          WECOM_AGENT_ID: ${{ secrets.WECOM_AGENT_ID }}
+          WECOM_SECRET: ${{ secrets.WECOM_SECRET }}
+          WECOM_TO_USER: ${{ vars.WECOM_TO_USER || '@all' }}
+          WECOM_WEBHOOK_URL: ${{ secrets.WECOM_WEBHOOK_URL }}
+        run: |
+          sleep 5
+          python -m daily_news test-push

@@ -1,0 +1,170 @@
+from __future__ import annotations
+
+import asyncio
+import calendar
+import html
+import logging
+import re
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from typing import Any
+
+import feedparser
+import httpx
+
+from daily_news.models import RawItem
+from daily_news.processing.dedup import canonicalize_url, stable_item_id
+
+logger = logging.getLogger(__name__)
+
+_USER_AGENT = (
+    "Mozilla/5.0 (compatible; DailyAINewsBot/0.1; +https://github.com/daily-ai-news)"
+)
+_TAG_RE = re.compile(r"<[^>]+>")
+_SPACE_RE = re.compile(r"\s+")
+
+
+def clean_html_text(raw: str, max_len: int = 500) -> str:
+    if not raw:
+        return ""
+    text = html.unescape(_TAG_RE.sub(" ", raw))
+    text = _SPACE_RE.sub(" ", text).strip()
+    if len(text) > max_len:
+        return text[: max_len - 1].rstrip() + "…"
+    return text
+
+
+def _parse_entry_time(entry: Any) -> datetime:
+    for attr in ("published_parsed", "updated_parsed", "created_parsed"):
+        val = getattr(entry, attr, None) or (
+            entry.get(attr) if isinstance(entry, dict) else None
+        )
+        if val:
+            try:
+                ts = calendar.timegm(val)
+                return datetime.fromtimestamp(ts, tz=timezone.utc)
+            except Exception:
+                pass
+    for attr in ("published", "updated", "date"):
+        val = entry.get(attr) if isinstance(entry, dict) else getattr(entry, attr, None)
+        if val:
+            try:
+                dt = parsedate_to_datetime(str(val))
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                return dt.astimezone(timezone.utc)
+            except Exception:
+                try:
+                    dt = datetime.fromisoformat(str(val).replace("Z", "+00:00"))
+                    if dt.tzinfo is None:
+                        dt = dt.replace(tzinfo=timezone.utc)
+                    return dt.astimezone(timezone.utc)
+                except Exception:
+                    pass
+    return datetime.now(timezone.utc)
+
+
+async def _fetch_single_feed(
+    client: httpx.AsyncClient,
+    semaphore: asyncio.Semaphore,
+    source_cfg: dict[str, Any],
+) -> tuple[str, list[RawItem], str | None]:
+    name = str(source_cfg["name"])
+    url = str(source_cfg["url"])
+    lang = str(source_cfg.get("lang", "en"))
+    section_hint = str(source_cfg.get("section_hint", "ai_models"))
+    weight = float(source_cfg.get("weight", 1.2))
+    max_items = int(source_cfg.get("max_items", 10))
+
+    async with semaphore:
+        try:
+            resp = await client.get(url, follow_redirects=True)
+            resp.raise_for_status()
+            parsed = feedparser.parse(resp.content)
+        except Exception as exc:
+            logger.warning("RSS source failed [%s]: %s", name, exc)
+            return name, [], str(exc)
+
+    items: list[RawItem] = []
+    for entry in parsed.entries[:max_items]:
+        title = clean_html_text(str(entry.get("title", "")), max_len=240)
+        link = str(entry.get("link", "")).strip()
+        if not title or not link:
+            continue
+
+        raw_summary = entry.get("summary") or entry.get("description") or ""
+        if not raw_summary and entry.get("content"):
+            try:
+                raw_summary = entry["content"][0].get("value", "")
+            except Exception:
+                raw_summary = ""
+        summary = clean_html_text(str(raw_summary), max_len=450)
+        pub_dt = _parse_entry_time(entry)
+
+        tags: list[str] = []
+        for tag in entry.get("tags", [])[:5]:
+            term = tag.get("term") if isinstance(tag, dict) else None
+            if term:
+                tags.append(str(term).strip())
+
+        items.append(
+            RawItem(
+                id=stable_item_id(link, title),
+                title=title,
+                url=link,
+                canonical_url=canonicalize_url(link),
+                source=name,
+                lang=lang,
+                section_hint=section_hint,
+                published_at=pub_dt.isoformat(),
+                summary=summary,
+                score=0.0,
+                weight=weight,
+                tags=tags,
+            )
+        )
+    return name, items, None
+
+
+async def fetch_rss_sources(
+    sources: list[dict[str, Any]],
+    proxy: str = "",
+    timeout_sec: float = 18.0,
+    concurrency: int = 8,
+) -> tuple[list[RawItem], dict[str, Any]]:
+    if not sources:
+        return [], {"ok": 0, "failed": 0, "errors": {}}
+
+    client_kwargs: dict[str, Any] = {
+        "timeout": httpx.Timeout(timeout_sec, connect=10.0),
+        "headers": {"User-Agent": _USER_AGENT},
+    }
+    if proxy:
+        client_kwargs["proxy"] = proxy
+
+    semaphore = asyncio.Semaphore(concurrency)
+    all_items: list[RawItem] = []
+    errors: dict[str, str] = {}
+    ok_count = 0
+
+    async with httpx.AsyncClient(**client_kwargs) as client:
+        tasks = [
+            _fetch_single_feed(client, semaphore, src)
+            for src in sources
+            if src.get("enabled", True)
+        ]
+        results = await asyncio.gather(*tasks)
+
+    for name, items, err in results:
+        if err:
+            errors[name] = err
+        else:
+            ok_count += 1
+            all_items.extend(items)
+
+    return all_items, {
+        "ok": ok_count,
+        "failed": len(errors),
+        "items": len(all_items),
+        "errors": errors,
+    }

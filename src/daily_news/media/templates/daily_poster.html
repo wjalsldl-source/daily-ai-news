@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=750, initial-scale=1.0" />
+<title>{{ digest.date }} AI 科技早报</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 750px;
+    background: #F1F5F9;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+  }
+  .poster-root {
+    width: 750px;
+    background: #F8FAFC;
+    overflow: hidden;
+  }
+
+  /* Masthead */
+  .masthead {
+    position: relative;
+    background: linear-gradient(135deg, #0B1120 0%, #172554 55%, #0F172A 100%);
+    color: #FFFFFF;
+    padding: 36px 36px 30px;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+  }
+  .masthead-glow {
+    position: absolute;
+    top: -80px;
+    right: -60px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0) 70%);
+  }
+  .masthead-inner { position: relative; z-index: 2; }
+  .top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    color: #E0F2FE;
+  }
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #38BDF8;
+    box-shadow: 0 0 8px #38BDF8;
+  }
+  .date-badge {
+    font-size: 14px;
+    color: #CBD5E1;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .date-badge strong {
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+  .headline {
+    font-size: 30px;
+    line-height: 1.32;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    margin-bottom: 14px;
+    color: #FFFFFF;
+  }
+  .editor-note {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #CBD5E1;
+    background: rgba(15, 23, 42, 0.45);
+    border-left: 3px solid #38BDF8;
+    padding: 11px 14px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 18px;
+  }
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .stat-chip {
+    font-size: 12.5px;
+    color: #E2E8F0;
+    background: rgba(255, 255, 255, 0.09);
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+  .stat-chip.demo {
+    background: rgba(245, 158, 11, 0.22);
+    color: #FDE68A;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+  }
+
+  /* Main content */
+  .content {
+    padding: 24px 28px 18px;
+  }
+  .section-block {
+    margin-bottom: 24px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #E2E8F0;
+  }
+  .section-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-bar {
+    width: 5px;
+    height: 22px;
+    border-radius: 3px;
+  }
+  .section-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0F172A;
+  }
+  .section-en {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #64748B;
+  }
+
+  /* News Card */
+  .card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.035);
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .card-badges {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .idx-badge {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: #FFFFFF;
+  }
+  .source-tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    background: #F1F5F9;
+    padding: 2px 9px;
+    border-radius: 6px;
+  }
+  .tag-pill {
+    font-size: 11px;
+    color: #64748B;
+    border: 1px solid #E2E8F0;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .importance {
+    font-size: 12px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .card-title {
+    font-size: 17.5px;
+    line-height: 1.4;
+    font-weight: 800;
+    color: #0F172A;
+    margin-bottom: 8px;
+  }
+  .one-liner {
+    font-size: 14px;
+    line-height: 1.55;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .facts-list {
+    list-style: none;
+    margin-bottom: 10px;
+  }
+  .facts-list li {
+    position: relative;
+    padding-left: 15px;
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+  .facts-list li::before {
+    content: "•";
+    position: absolute;
+    left: 2px;
+    top: 0;
+    font-weight: 900;
+    color: #94A3B8;
+  }
+  .so-what {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #1E293B;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 8px 11px;
+  }
+  .so-what strong {
+    color: #0F172A;
+  }
+  .os-angle {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #065F46;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-radius: 8px;
+    padding: 8px 11px;
+  }
+
+  /* Podcast & Footer */
+  .podcast-banner {
+    margin: 0 28px 24px;
+    background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%);
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .pod-left h3 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    color: #FFFFFF;
+  }
+  .pod-left p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #C7D2FE;
+  }
+  .pod-pill {
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    padding: 10px 14px;
+    text-align: center;
+  }
+  .pod-pill .dur {
+    font-size: 17px;
+    font-weight: 800;
+    color: #38BDF8;
+    display: block;
+  }
+  .pod-pill .sub {
+    font-size: 11px;
+    color: #E0E7FF;
+  }
+
+  .footer {
+    background: #0F172A;
+    color: #94A3B8;
+    padding: 18px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+  }
+  .footer strong { color: #E2E8F0; }
+</style>
+</head>
+<body>
+<div class="poster-root">
+  <header class="masthead">
+    <div class="masthead-glow"></div>
+    <div class="masthead-inner">
+      <div class="top-meta">
+        <span class="brand-pill">
+          <span class="brand-dot"></span>
+          AI 与科技每日早报 · NO.{{ "%03d" | format(digest.issue_number) }}
+        </span>
+        <span class="date-badge"><strong>{{ digest.date }}</strong> {{ weekday }}</span>
+      </div>
+      <h1 class="headline">{{ digest.headline }}</h1>
+      {% if digest.editor_note %}
+      <div class="editor-note">{{ digest.editor_note }}</div>
+      {% endif %}
+      <div class="stats-row">
+        <span class="stat-chip">📡 扫描 {{ digest.stats.get("raw_count", digest.items|length) }} 条全球信源</span>
+        <span class="stat-chip">🎯 去重精选 {{ digest.items|length }} 条</span>
+        <span class="stat-chip">🎧 {% if is_dual %}{{ host_a }} &amp; {{ host_b }} 双人早茶{% else %}{{ host_a }} 单人速递{% endif %} · {{ podcast_duration }}</span>
+        {% if is_demo %}
+        <span class="stat-chip demo">⚠ 本地演示模式（配置 GEMINI_API_KEY 解锁深度精译）</span>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    {% for sec in sections %}
+    <section class="section-block">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-bar" style="background: {{ sec.meta.accent }};"></span>
+          <h2 class="section-title">{{ sec.meta.title }}</h2>
+        </div>
+        <span class="section-en">{{ sec.meta.en }}</span>
+      </div>
+
+      {% for item in sec.entries %}
+      <article class="card">
+        <div class="card-top">
+          <div class="card-badges">
+            <span class="idx-badge" style="background: {{ sec.meta.accent }};">{{ item.id | upper }}</span>
+            <span class="source-tag">{{ item.source_name }}{% if item.extra_sources %} +{{ item.extra_sources|length }}源{% endif %}</span>
+            {% for tag in item.tags[:2] %}
+            <span class="tag-pill">{{ tag }}</span>
+            {% endfor %}
+          </div>
+          <span class="importance" style="color: {{ sec.meta.accent }};">
+            {% for _ in range(item.importance) %}★{% endfor %}{% for _ in range(5 - item.importance) %}☆{% endfor %}
+          </span>
+        </div>
+
+        <h3 class="card-title">{{ item.title_zh }}</h3>
+
+        {% if item.one_liner %}
+        <div class="one-liner" style="background: {{ sec.meta.bg }}; color: {{ sec.meta.accent }}; border: 1px solid {{ sec.meta.border }};">
+          {{ item.one_liner }}
+        </div>
+        {% endif %}
+
+        {% if item.key_facts %}
+        <ul class="facts-list">
+          {% for fact in item.key_facts %}
+          <li>{{ fact }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% if item.so_what %}
+        <div class="so-what">
+          <strong>为什么值得关注：</strong>{{ item.so_what }}
+        </div>
+        {% endif %}
+
+        {% if item.open_source_angle %}
+        <div class="os-angle">
+          <strong>🛠 开源 / 论文速评：</strong>{{ item.open_source_angle }}
+        </div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </main>
+
+  <section class="podcast-banner">
+    <div class="pod-left">
+      <h3>🎧 今日通勤语音播客 · {{ podcast_title }}</h3>
+      <p>{{ digest.podcast_script.title }}<br/>在 Apple 播客 / 小宇宙 / Pocket Casts 订阅专属 RSS，每天早上准点开听。</p>
+    </div>
+    <div class="pod-pill">
+      <span class="dur">{{ podcast_duration }}</span>
+      <span class="sub">{% if is_dual %}双人科技早茶{% else %}单人快报{% endif %}</span>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span><strong>每日资讯 · Daily AI News</strong> — 聚焦 AI 大模型、开源前沿与硬核科技</span>
+    <span>{{ digest.date }} 自动生成</span>
+  </footer>
+</div>
+</body>
+</html>

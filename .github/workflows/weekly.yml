@@ -1,0 +1,127 @@
+name: Weekly AI Tech Deep Dive
+
+on:
+  schedule:
+    # 每周日北京时间 20:00 自动生成深度周报与周末播客（UTC 12:00）
+    - cron: "0 12 * * 0"
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: "是否以演示模式试跑"
+        type: boolean
+        default: false
+      skip_push:
+        description: "是否跳过微信推送"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "daily-ai-news-pages"
+  cancel-in-progress: false
+
+jobs:
+  weekly_deep_dive:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Chinese CJK fonts & Playwright Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+          playwright install chromium
+
+      - name: Restore historical site assets from pages-assets branch
+        continue-on-error: true
+        run: |
+          if git ls-remote --exit-code --heads origin pages-assets >/dev/null 2>&1; then
+            git fetch origin pages-assets --depth=1
+            mkdir -p site
+            git archive origin/pages-assets | tar -x -C site
+          fi
+
+      - name: Run weekly digest pipeline (build before Pages deploy)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_FLASH_MODEL: ${{ vars.GEMINI_FLASH_MODEL || 'gemini-3.8-flash' }}
+          GEMINI_PRO_MODEL: ${{ vars.GEMINI_PRO_MODEL || 'gemini-3.1-pro-preview' }}
+          PODCAST_STYLE: ${{ vars.PODCAST_STYLE || 'dual' }}
+          PODCAST_TITLE: ${{ vars.PODCAST_TITLE || '每日 AI 科技早茶' }}
+          PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          R2_ENDPOINT_URL: ${{ secrets.R2_ENDPOINT_URL }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME }}
+        run: |
+          ARGS="weekly --no-push"
+          if [ "${{ inputs.demo }}" = "true" ]; then ARGS="$ARGS --demo"; fi
+          python -m daily_news $ARGS
+
+      - name: Archive weekly JSON
+        run: |
+          git config user.name "daily-ai-news-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f data/weekly
+          git diff --cached --quiet || (git commit -m "chore: archive weekly digest" && git push)
+
+      - name: Sync pages-assets branch
+        run: |
+          TMP_ASSETS=$(mktemp -d)
+          cp -a site/. "$TMP_ASSETS/"
+          (
+            cd "$TMP_ASSETS"
+            git init -b pages-assets
+            git config user.name "daily-ai-news-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add -A
+            git commit -m "chore: sync weekly pages assets"
+            git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" pages-assets
+          )
+          rm -rf "$TMP_ASSETS"
+
+      - name: Configure & Deploy GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Send WeChat push notification after Pages is live
+        if: ${{ inputs.skip_push != true }}
+        env:
+          PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          PUSHPLUS_CHANNEL: ${{ vars.PUSHPLUS_CHANNEL || 'wechat' }}
+          PUSHPLUS_TOPIC: ${{ secrets.PUSHPLUS_TOPIC }}
+          WECOM_CORP_ID: ${{ secrets.WECOM_CORP_ID }}
+          WECOM_AGENT_ID: ${{ secrets.WECOM_AGENT_ID }}
+          WECOM_SECRET: ${{ secrets.WECOM_SECRET }}
+          WECOM_TO_USER: ${{ vars.WECOM_TO_USER || '@all' }}
+          WECOM_WEBHOOK_URL: ${{ secrets.WECOM_WEBHOOK_URL }}
+        run: |
+          sleep 5
+          python -m daily_news test-push --weekly

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 700px;
+    height: 700px;
+    overflow: hidden;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  }
+  .cover {
+    position: relative;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle at 20% 15%, #1D4ED8 0%, #0F172A 55%, #020617 100%);
+    color: #FFFFFF;
+    padding: 58px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .orb {
+    position: absolute;
+    right: -80px;
+    bottom: -60px;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.35) 0%, rgba(16, 185, 129, 0) 70%);
+  }
+  .top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; }
+  .pill {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #7DD3FC;
+    border: 1.5px solid rgba(125, 211, 252, 0.45);
+    background: rgba(15, 23, 42, 0.5);
+    padding: 8px 18px;
+    border-radius: 999px;
+  }
+  .waves {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 44px;
+  }
+  .bar {
+    width: 7px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #38BDF8 0%, #34D399 100%);
+  }
+  .center { position: relative; z-index: 2; }
+  .title {
+    font-size: 74px;
+    line-height: 1.15;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 22px;
+    background: linear-gradient(180deg, #FFFFFF 20%, #BAE6FD 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle {
+    font-size: 25px;
+    line-height: 1.5;
+    color: #CBD5E1;
+    max-width: 560px;
+  }
+  .bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(255,255,255,0.16);
+    padding-top: 24px;
+  }
+  .hosts {
+    font-size: 22px;
+    font-weight: 700;
+    color: #F8FAFC;
+  }
+  .hosts span {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    color: #94A3B8;
+    margin-top: 4px;
+  }
+  .badge-daily {
+    background: #2563EB;
+    color: #FFFFFF;
+    font-size: 19px;
+    font-weight: 800;
+    padding: 10px 20px;
+    border-radius: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="grid"></div>
+  <div class="orb"></div>
+  <div class="top">
+    <span class="pill">DAILY AI &amp; TECH</span>
+    <div class="waves">
+      <div class="bar" style="height:18px;"></div>
+      <div class="bar" style="height:34px;"></div>
+      <div class="bar" style="height:44px;"></div>
+      <div class="bar" style="height:26px;"></div>
+      <div class="bar" style="height:38px;"></div>
+      <div class="bar" style="height:20px;"></div>
+    </div>
+  </div>
+
+  <div class="center">
+    <h1 class="title">{{ title }}</h1>
+    <p class="subtitle">{{ subtitle }}</p>
+  </div>
+
+  <div class="bottom">
+    <div class="hosts">
+      {% if is_dual %}🎙 {{ host_a }} × {{ host_b }}{% else %}🎙 {{ host_a }}{% endif %}
+      <span>AI 大模型 · 开源前沿 · 硬核硬件</span>
+    </div>
+    <div class="badge-daily">08:00 准点更新</div>
+  </div>
+</div>
+</body>
+</html>
