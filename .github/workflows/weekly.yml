@@ -2,8 +2,9 @@ name: Weekly AI Tech Deep Dive
 
 on:
   schedule:
-    # 每周日北京时间 20:00 自动生成深度周报与周末播客（UTC 12:00）
-    - cron: "0 12 * * 0"
+    # 错峰双保险：每周日北京时间 20:18 主触发 + 21:43 兜底补漏
+    - cron: "18 12 * * 0"
+    - cron: "43 13 * * 0"
   workflow_dispatch:
     inputs:
       demo:
@@ -12,6 +13,10 @@ on:
         default: false
       skip_push:
         description: "是否跳过微信推送"
+        type: boolean
+        default: false
+      force:
+        description: "强制重跑（即使本周已生成周报）"
         type: boolean
         default: false
 
@@ -36,13 +41,27 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Check if this week's digest already exists
+        id: guard
+        run: |
+          WEEK_ID=$(TZ=Asia/Shanghai date +'%G-W%V')
+          if [ -f "data/weekly/${WEEK_ID}.json" ] && [ "${{ inputs.force }}" != "true" ]; then
+            echo "Weekly digest for ${WEEK_ID} already exists. Skipping duplicate run."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Proceeding to generate weekly digest for ${WEEK_ID}."
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Python 3.11
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: "pip"
 
       - name: Install Chinese CJK fonts & Playwright Chromium
+        if: steps.guard.outputs.skip != 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y fonts-noto-cjk fonts-noto-color-emoji
@@ -51,6 +70,7 @@ jobs:
           playwright install chromium
 
       - name: Restore historical site assets from pages-assets branch
+        if: steps.guard.outputs.skip != 'true'
         continue-on-error: true
         run: |
           if git ls-remote --exit-code --heads origin pages-assets >/dev/null 2>&1; then
@@ -60,6 +80,7 @@ jobs:
           fi
 
       - name: Run weekly digest pipeline (build before Pages deploy)
+        if: steps.guard.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_FLASH_MODEL: ${{ vars.GEMINI_FLASH_MODEL || 'gemini-3.8-flash' }}
@@ -77,6 +98,7 @@ jobs:
           python -m daily_news $ARGS
 
       - name: Archive weekly JSON
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "daily-ai-news-bot"
           git config user.email "bot@users.noreply.github.com"
@@ -84,6 +106,7 @@ jobs:
           git diff --cached --quiet || (git commit -m "chore: archive weekly digest" && git push)
 
       - name: Sync pages-assets branch
+        if: steps.guard.outputs.skip != 'true'
         run: |
           TMP_ASSETS=$(mktemp -d)
           cp -a site/. "$TMP_ASSETS/"
@@ -99,19 +122,22 @@ jobs:
           rm -rf "$TMP_ASSETS"
 
       - name: Configure & Deploy GitHub Pages
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/configure-pages@v5
 
       - name: Upload site artifact
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./site
 
       - name: Deploy to GitHub Pages
+        if: steps.guard.outputs.skip != 'true'
         id: deployment
         uses: actions/deploy-pages@v4
 
       - name: Send WeChat push notification after Pages is live
-        if: ${{ inputs.skip_push != true }}
+        if: ${{ steps.guard.outputs.skip != 'true' && inputs.skip_push != true }}
         env:
           PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
