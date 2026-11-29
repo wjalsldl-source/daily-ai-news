@@ -108,7 +108,11 @@ jobs:
           git config user.name "daily-ai-news-bot"
           git config user.email "bot@users.noreply.github.com"
           git add -f data/daily data/weekly
-          git diff --cached --quiet || (git commit -m "chore: archive daily digest $(date -u +'%Y-%m-%d')" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: archive daily digest $(TZ=Asia/Shanghai date +'%Y-%m-%d')"
+            git pull --rebase origin main
+            git push origin main
+          fi
 
       - name: Prune old assets (>45 episodes) & sync pages-assets branch
         if: steps.guard.outputs.skip != 'true'
