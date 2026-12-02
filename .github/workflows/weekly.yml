@@ -1,10 +1,7 @@
 name: Weekly AI Tech Deep Dive
 
 on:
-  schedule:
-    # 错峰双保险：每周日北京时间 20:18 主触发 + 21:43 兜底补漏
-    - cron: "18 12 * * 0"
-    - cron: "43 13 * * 0"
+  # 定时触发统一由 Google Cloud Scheduler（每周日北京时间 20:00）通过 workflow_dispatch 精准调度
   workflow_dispatch:
     inputs:
       demo:
