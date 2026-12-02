@@ -18,7 +18,8 @@ from daily_news.processing.dedup import canonicalize_url, stable_item_id
 logger = logging.getLogger(__name__)
 
 _USER_AGENT = (
-    "Mozilla/5.0 (compatible; DailyAINewsBot/0.1; +https://github.com/daily-ai-news)"
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 _TAG_RE = re.compile(r"<[^>]+>")
 _SPACE_RE = re.compile(r"\s+")
@@ -123,6 +124,14 @@ async def _fetch_single_feed(
                 tags=tags,
             )
         )
+    if not items:
+        logger.warning(
+            "RSS source returned 0 entries [%s] (bozo=%s, content-type=%s)",
+            name,
+            getattr(parsed, "bozo", False),
+            resp.headers.get("content-type", ""),
+        )
+        return name, [], "empty feed (0 entries; possible HTML/anti-bot response)"
     return name, items, None
 
 
@@ -130,14 +139,17 @@ async def fetch_rss_sources(
     sources: list[dict[str, Any]],
     proxy: str = "",
     timeout_sec: float = 18.0,
-    concurrency: int = 8,
+    concurrency: int = 10,
 ) -> tuple[list[RawItem], dict[str, Any]]:
     if not sources:
         return [], {"ok": 0, "failed": 0, "errors": {}}
 
     client_kwargs: dict[str, Any] = {
         "timeout": httpx.Timeout(timeout_sec, connect=10.0),
-        "headers": {"User-Agent": _USER_AGENT},
+        "headers": {
+            "User-Agent": _USER_AGENT,
+            "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+        },
     }
     if proxy:
         client_kwargs["proxy"] = proxy

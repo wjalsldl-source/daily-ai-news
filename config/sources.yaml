@@ -92,20 +92,112 @@ rss_sources:
     weight: 1.8
     max_items: 8
 
-  # ==================== 国内优质科技媒体与开发者社区 ====================
-  - name: 机器之心
-    url: https://www.jiqizhixin.com/rss
-    lang: zh
+  - name: Anthropic News
+    url: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml
+    lang: en
     section_hint: ai_models
-    weight: 1.6
-    max_items: 12
+    weight: 2.0
+    max_items: 6
 
+  - name: Anthropic Engineering
+    url: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml
+    lang: en
+    section_hint: open_source
+    weight: 1.9
+    max_items: 6
+
+  - name: Anthropic Research
+    url: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml
+    lang: en
+    section_hint: ai_models
+    weight: 1.9
+    max_items: 6
+
+  - name: Microsoft Research Blog
+    url: https://www.microsoft.com/en-us/research/feed/
+    lang: en
+    section_hint: ai_models
+    weight: 1.8
+    max_items: 6
+
+  - name: The Decoder
+    url: https://the-decoder.com/feed/
+    lang: en
+    section_hint: ai_models
+    weight: 1.5
+    max_items: 10
+
+  - name: Latent Space
+    url: https://www.latent.space/feed
+    lang: en
+    section_hint: ai_models
+    weight: 1.7
+    max_items: 6
+
+  # ==================== 开源、工程基建与硬件算力/机器人 ====================
+  - name: PyTorch Blog
+    url: https://pytorch.org/blog/feed.xml
+    lang: en
+    section_hint: open_source
+    weight: 1.8
+    max_items: 6
+
+  - name: GitHub Blog
+    url: https://github.blog/feed/
+    lang: en
+    section_hint: open_source
+    weight: 1.7
+    max_items: 6
+
+  - name: Cloudflare Blog
+    url: https://blog.cloudflare.com/rss/
+    lang: en
+    section_hint: open_source
+    weight: 1.7
+    max_items: 8
+
+  - name: ServeTheHome
+    url: https://www.servethehome.com/feed/
+    lang: en
+    section_hint: hardware_frontier
+    weight: 1.7
+    max_items: 8
+
+  - name: The Robot Report
+    url: https://www.therobotreport.com/feed/
+    lang: en
+    section_hint: hardware_frontier
+    weight: 1.6
+    max_items: 8
+
+  # ==================== 国内优质科技媒体与开发者社区 ====================
   - name: 量子位
     url: https://www.qbitai.com/feed
     lang: zh
     section_hint: ai_models
     weight: 1.5
     max_items: 12
+
+  - name: InfoQ 中文
+    url: https://www.infoq.cn/feed
+    lang: zh
+    section_hint: open_source
+    weight: 1.5
+    max_items: 10
+
+  - name: 极客公园
+    url: https://www.geekpark.net/rss
+    lang: zh
+    section_hint: ai_models
+    weight: 1.4
+    max_items: 10
+
+  - name: OSChina 开源中国
+    url: https://www.oschina.net/news/rss
+    lang: zh
+    section_hint: open_source
+    weight: 1.3
+    max_items: 10
 
   - name: 少数派
     url: https://sspai.com/feed
@@ -135,13 +227,6 @@ rss_sources:
     weight: 1.2
     max_items: 10
 
-  - name: 36氪
-    url: https://36kr.com/feed
-    lang: zh
-    section_hint: ai_models
-    weight: 1.1
-    max_items: 12
-
 # ==================== 结构化 API 采集器配置 ====================
 api_collectors:
   hackernews:
@@ -161,6 +246,7 @@ api_collectors:
     max_items: 12
     lookback_days: 7
     min_stars: 150
+    topic_min_stars: 60
     weight: 1.7
     topics:
       - ai

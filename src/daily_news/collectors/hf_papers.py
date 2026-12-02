@@ -57,8 +57,9 @@ async def fetch_hf_papers(
             continue
 
         url = f"https://huggingface.co/papers/{paper_id}"
-        summary = str(paper.get("summary") or row.get("summary") or "").strip()
-        summary = " ".join(summary.split())[:420]
+        raw_abstract = str(paper.get("summary") or row.get("summary") or "").strip()
+        clean_abstract = " ".join(raw_abstract.split())
+        summary = clean_abstract[:420]
         upvotes = int(paper.get("upvotes") or 0)
         published_at = str(
             row.get("publishedAt")
@@ -88,7 +89,11 @@ async def fetch_hf_papers(
                 score=float(upvotes * 5),
                 weight=weight,
                 tags=["paper", "arxiv", "huggingface"],
-                extra={"paper_id": paper_id, "upvotes": upvotes},
+                extra={
+                    "paper_id": paper_id,
+                    "upvotes": upvotes,
+                    "full_text": clean_abstract[:2400],
+                },
             )
         )
 

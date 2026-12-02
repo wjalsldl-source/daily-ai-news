@@ -4,6 +4,7 @@ import json
 import logging
 from typing import Any
 
+from daily_news.collectors.article_fetcher import enrich_clusters_with_articles
 from daily_news.config import SECTION_META, SECTION_ORDER, Settings
 from daily_news.models import (
     CuratedItem,
@@ -18,22 +19,46 @@ from daily_news.processing.gemini_client import GeminiClient
 logger = logging.getLogger(__name__)
 
 
-_CURATION_SYSTEM_PROMPT = """你是一位资深的全球 AI 与硬核科技早报总编辑，服务于追求极高信噪比的开发者与科技从业者。
+_SELECTION_SYSTEM_PROMPT = """你是一位资深的全球 AI 与硬核科技早报总编辑，负责第一阶段：事件级去重与高信噪比选题筛选。
 
-你的任务是从候选新闻聚类（EventClusters）中，执行以下 4 项严格编辑工作：
-1. **事件级去重合并**：如果多个 cluster_id 报道的是同一件新闻（包括英文一手源与中文媒体二次报道），必须合并为 1 条，优先保留官方/海外一手权威链接作为主链接，把中文优质媒体或其他权威报道放入 extra_cluster_ids。
-2. **高信噪比过滤**：坚决剔除纯商业融资通稿、公关水贴、泛泛而谈的行业鸡汤、无关政治/娱乐新闻。
-3. **三大板块均衡精选**：严格将每条归类到以下 3 个 section 之一，并尽量保持三大板块均衡覆盖：
+你的任务是从候选新闻聚类（EventClusters）中，执行以下 3 项严格编辑工作：
+1. **事件级去重合并**：如果多个 cluster_id 报道的是同一件新闻（包括英文一手源与中文媒体二次报道），必须合并为 1 条，优先保留官方/海外一手权威链接作为主 `cluster_id`，把同一事件的其余关联报道放入 `extra_cluster_ids`。
+2. **高信噪比过滤**：坚决剔除纯商业融资通稿、公关水贴、泛泛而谈的行业鸡汤、无关政治/娱乐新闻或与 AI/开源/硬科技无关的内容。
+3. **三大板块均衡精选**：将每条严格归类到以下 3 个 section 之一，并保持三大板块均衡覆盖（参考配比：ai_models 4 条、open_source 3 条、hardware_frontier 3 条，可根据当天重磅程度微调）：
    - `ai_models`：AI 大模型与应用（新模型发布、AI 工具、Agent、大厂关键技术与产品动态）
-   - `open_source`：开源与技术前沿（GitHub 热门项目、开发框架更新、热门 AI 论文通俗解读）
+   - `open_source`：开源与技术前沿（GitHub 热门项目、开发框架更新、热门 AI 论文）
    - `hardware_frontier`：硬件与前沿科技（芯片算力、消费电子、具身智能/机器人、自动驾驶）
-4. **结构化深度提炼（全部输出自然流畅的简体中文，专有技术术语如 Transformer、MCP、CUDA、Agent、LoRA 等保留英文）**：
-   - `title_zh`：精准有信息量的中文标题（16~32 字，避免标题党）。
-   - `one_liner`：一句话核心亮点（25~45 字，读完即懂发生了什么）。
-   - `key_facts`：恰好 3 条硬核关键事实（包含具体参数、性能指标、版本号或能力变化，每条 18~45 字）。
-   - `so_what`：为什么值得关注（30~60 字，点透对开发者、行业格局或普通用户的影响）。
-   - `open_source_angle`：当 `section == "open_source"` 时必填（50~90 字），明确回答：**解决了什么痛点？和现有方案相比强在哪？开发者/普通人现在能不能直接上手？** 其他板块可留空字符串。
-   - `importance`：1~5 整数（5 为重磅里程碑，4 为高价值必看，3 为值得了解）。
+
+输出必须严格为合法 JSON 对象，字段如下：
+{
+  "selected": [
+    {
+      "cluster_id": "c001",
+      "extra_cluster_ids": ["c014"],
+      "section": "ai_models",
+      "importance": 5
+    }
+  ]
+}
+"""
+
+
+_WRITING_SYSTEM_PROMPT = """你是一位资深的全球 AI 与硬核科技早报总编辑，负责第二阶段：基于真实原文材料的结构化深度提炼。
+
+【事实红线（严禁违反）】
+- 所有 `title_zh`、`one_liner`、`key_facts`、`so_what` 与 `open_source_angle` 必须严格忠于输入中的 `evidence_text`、标题与关联标题。
+- **严禁编造或推测**原文未给出的百分比、延迟/提速倍数、参数规模、价格、版本号、评测分数、硬件规格或安装命令。
+- **按 `source_depth` 自适应控制事实密度**：
+  - 当 `source_depth` 为 `full_text`、`readme`、`abstract` 或 `rss_summary` 时：提炼 **2~3 条**有原文明确依据的硬核关键事实（优先保留原文给出的具体参数、性能指标、版本号或能力变化，每条 18~45 字）。
+  - 当 `source_depth` 为 `snippet_only` 时（原文正文未能抓取或仅剩标题/短摘）：只写 **2 条**客观保守的核心事实，仅陈述输入已确认的事件与已知信息，**严禁为了凑指标而脑补未披露的技术细节或数字**！
+
+【字段要求（全部输出自然流畅的简体中文，专有技术术语如 Transformer、MCP、CUDA、Agent、LoRA 等保留英文）】
+- `title_zh`：精准有信息量的中文标题（16~32 字，避免标题党）。
+- `one_liner`：一句话核心亮点（25~45 字，读完即懂发生了什么）。
+- `key_facts`：2~3 条忠于原文的关键事实（遵循上方 `source_depth` 规则）。
+- `so_what`：为什么值得关注（30~60 字，基于事实分析对开发者、行业或用户的影响）。
+- `open_source_angle`：当 `section == "open_source"` 时必填（50~90 字），基于 README/论文摘要回答：**解决了什么痛点？和现有方案相比强在哪？开发者/普通人现在能不能直接上手？** 若 `source_depth == "snippet_only"`，需如实注明“详细架构与上手方式请查阅原仓库或原文”。其他板块留空字符串 `""`。
+- `importance`：1~5 整数（5 为重磅里程碑，4 为高价值必看，3 为值得了解）。
 
 输出必须严格为合法 JSON 对象，字段如下：
 {
@@ -47,7 +72,7 @@ _CURATION_SYSTEM_PROMPT = """你是一位资深的全球 AI 与硬核科技早�
       "importance": 5,
       "title_zh": "...",
       "one_liner": "...",
-      "key_facts": ["...", "...", "..."],
+      "key_facts": ["...", "..."],
       "so_what": "...",
       "open_source_angle": "",
       "tags": ["大模型", "Agent"]
@@ -55,6 +80,55 @@ _CURATION_SYSTEM_PROMPT = """你是一位资深的全球 AI 与硬核科技早�
   ]
 }
 """
+
+
+def _select_balanced_candidates(
+    clusters: list[EventCluster], limit: int = 90
+) -> list[EventCluster]:
+    """Ensure all 3 sections receive fair candidate coverage before Stage 1 selection."""
+    if len(clusters) <= limit:
+        return list(clusters)
+
+    selected: list[EventCluster] = []
+    seen_ids: set[str] = set()
+
+    # Reserve top 72 by authority weight first
+    head_count = min(72, limit)
+    for c in clusters[:head_count]:
+        selected.append(c)
+        seen_ids.add(c.cluster_id)
+
+    # Top up any under-represented section so each gets at least 15 candidates if available
+    sec_counts = {sec: 0 for sec in SECTION_ORDER}
+    for c in selected:
+        sec = c.primary.section_hint
+        if sec in sec_counts:
+            sec_counts[sec] += 1
+
+    for sec in SECTION_ORDER:
+        if sec_counts[sec] >= 15:
+            continue
+        for c in clusters:
+            if len(selected) >= limit:
+                break
+            if c.cluster_id in seen_ids:
+                continue
+            if c.primary.section_hint == sec:
+                selected.append(c)
+                seen_ids.add(c.cluster_id)
+                sec_counts[sec] += 1
+                if sec_counts[sec] >= 15:
+                    break
+
+    # Fill remaining slots in authority weight order
+    for c in clusters:
+        if len(selected) >= limit:
+            break
+        if c.cluster_id not in seen_ids:
+            selected.append(c)
+            seen_ids.add(c.cluster_id)
+
+    return selected
 
 
 def _build_podcast_system_prompt(settings: Settings) -> str:
@@ -66,6 +140,7 @@ def _build_podcast_system_prompt(settings: Settings) -> str:
 2. 英文缩写与产品名保持自然可读（如 GPT、Agent、GitHub、NVIDIA）。
 3. 结构：简洁晨间问候 → 重点拆解 Top 4 重磅新闻（讲清背景与意义）→ 30 秒快讯串烧其余要点 → 温暖收尾提醒去图文早报点原文。
 4. 拆分为 8~14 个自然段落放入 turns，所有 speaker 均为 "A"，name 为 "{settings.podcast_host_a_name}"。
+5. 严格忠于早报中提供的事实与数据，禁止在口播中自行编造未出现的性能百分比、参数量或版本号。
 
 输出严格 JSON：
 {{
@@ -89,7 +164,8 @@ def _build_podcast_system_prompt(settings: Settings) -> str:
 1. **时长与体量**：总字数控制在 **1000～1350 个汉字**（约 3.5～5 分钟通勤听完），包含 **16～26 轮自然对话**，每轮控制在 35～95 字之间，禁止单人长篇念稿！
 2. **高度口语化**：像两个懂技术的老朋友喝早茶聊天，有自然接话（如“诶对”“说白了就是”“这事有意思在哪呢”），但不要过度夸张或尴尬油腻。
 3. **绝对纯净文本**：禁止出现任何 Markdown 标记（`**`、`#`、`-`）、URL 链接、括号舞台提示（如 `（笑）`、`[掌声]`）。所有台词都是直接交给语音合成朗读的文字。
-4. **节目结构**：
+4. **严格忠于事实**：口播中引用的参数、指标、版本号必须严格来自早报输入，禁止自行编造未出现的数字。
+5. **节目结构**：
    - 开场（2 轮）：轻松问好 + 一句话抛今天最大看点；
    - 核心精讲（10～16 轮）：挑今天最重要、最有聊头的 4～5 条新闻（横跨 AI 大模型、开源/论文、硬件前沿），一问一答拆透“发生了什么 + 为什么厉害”；
    - 科技快报串烧（3～4 轮）：用轻快节奏带过其余精选亮点；
@@ -221,7 +297,7 @@ async def curate_with_gemini(
     raw_count: int,
 ) -> DailyDigest:
     client = GeminiClient(settings)
-    top_clusters = clusters[:80]
+    top_clusters = _select_balanced_candidates(clusters, limit=90)
     cluster_map = {c.cluster_id: c for c in top_clusters}
 
     candidates_json = json.dumps(
@@ -230,33 +306,152 @@ async def curate_with_gemini(
         indent=1,
     )
 
-    user_prompt = (
+    selection_user_prompt = (
         f"今天是 {date_str}（第 {issue_number} 期早报）。\n"
         f"请从下面 {len(top_clusters)} 个候选事件聚类中，去重并精选出最多 {settings.max_daily_items} 条最高价值资讯"
         f"（建议结构：AI 大模型与应用 4 条、开源与技术前沿 3 条、硬件与前沿科技 3 条；可根据当天重磅程度微调）。\n\n"
         f"候选事件列表：\n{candidates_json}"
     )
 
-    logger.info("Calling Gemini (%s) to curate %d clusters...", settings.gemini_flash_model, len(top_clusters))
-    curation_data = await client.generate_json(
-        system_prompt=_CURATION_SYSTEM_PROMPT,
-        user_prompt=user_prompt,
+    logger.info(
+        "Stage 1: Calling Gemini (%s) to select from %d balanced clusters...",
+        settings.gemini_flash_model,
+        len(top_clusters),
+    )
+    selection_data = await client.generate_json(
+        system_prompt=_SELECTION_SYSTEM_PROMPT,
+        user_prompt=selection_user_prompt,
         tier="flash",
-        temperature=0.35,
+        temperature=0.2,
+        max_output_tokens=4096,
+    )
+
+    raw_selected = selection_data.get("selected") or selection_data.get("items") or []
+    selected_records: list[tuple[EventCluster, EventCluster, dict[str, Any]]] = []
+    seen_cids: set[str] = set()
+
+    for entry in raw_selected:
+        cid = str(entry.get("cluster_id") or "").strip()
+        cluster = cluster_map.get(cid)
+        if not cluster or cid in seen_cids:
+            continue
+        seen_cids.add(cid)
+
+        extra_cids: list[str] = []
+        merged_related = list(cluster.related)
+        for ex_raw in entry.get("extra_cluster_ids") or []:
+            ex_id = str(ex_raw).strip()
+            ex_cluster = cluster_map.get(ex_id)
+            if ex_cluster and ex_id != cid and ex_id not in seen_cids:
+                extra_cids.append(ex_id)
+                merged_related.append(ex_cluster.primary)
+                merged_related.extend(ex_cluster.related[:1])
+
+        section = str(entry.get("section") or cluster.primary.section_hint).strip()
+        if section not in SECTION_ORDER:
+            section = cluster.primary.section_hint
+        if section not in SECTION_ORDER:
+            section = "ai_models"
+
+        importance = max(1, min(5, int(entry.get("importance") or 3)))
+        merged_cluster = EventCluster(
+            cluster_id=cluster.cluster_id,
+            primary=cluster.primary,
+            related=merged_related,
+            combined_weight=cluster.combined_weight,
+        )
+        selected_records.append(
+            (
+                cluster,
+                merged_cluster,
+                {
+                    "extra_cluster_ids": extra_cids,
+                    "section": section,
+                    "importance": importance,
+                },
+            )
+        )
+        if len(selected_records) >= settings.max_daily_items:
+            break
+
+    if not selected_records:
+        raise RuntimeError("Gemini Stage 1 returned 0 valid selected clusters.")
+
+    # Stage 1.5: Fetch grounded article bodies / GitHub READMEs / abstracts for selected clusters only
+    merged_clusters = [rec[1] for rec in selected_records]
+    logger.info("Stage 1.5: Enriching %d selected clusters with article/README evidence...", len(merged_clusters))
+    evidence_map, enrichment_stats = await enrich_clusters_with_articles(
+        merged_clusters,
+        proxy=settings.http_proxy,
+        github_token=settings.github_token,
+    )
+    logger.info("Article enrichment depth distribution: %s", enrichment_stats)
+
+    # Stage 2: Fact-grounded structured writing
+    writing_payload: list[dict[str, Any]] = []
+    sel_defaults: dict[str, dict[str, Any]] = {}
+    for cluster, merged_cluster, meta in selected_records:
+        sel_defaults[cluster.cluster_id] = meta
+        ev = evidence_map.get(cluster.cluster_id) or {}
+        compact = merged_cluster.to_compact_dict()
+        writing_payload.append(
+            {
+                "cluster_id": cluster.cluster_id,
+                "extra_cluster_ids": meta["extra_cluster_ids"],
+                "section": meta["section"],
+                "importance": meta["importance"],
+                "title": cluster.primary.title,
+                "source": cluster.primary.source,
+                "url": cluster.primary.url,
+                "published_at": cluster.primary.published_at,
+                "corroborated_by": compact["corroborated_by"],
+                "related_titles": [r.title for r in merged_cluster.related[:4]],
+                "source_depth": ev.get("source_depth", "snippet_only"),
+                "evidence_text": ev.get(
+                    "text", cluster.primary.summary or cluster.primary.title
+                ),
+            }
+        )
+
+    writing_user_prompt = (
+        f"今天是 {date_str}（第 {issue_number} 期早报）。\n"
+        f"请严格基于以下 {len(writing_payload)} 条已核验选题的真实材料（`evidence_text`）撰写中文早报内容。\n"
+        f"请务必遵守 `source_depth` 事实红线：切勿编造原文未出现的数字或性能指标。\n\n"
+        f"已选选题与原文材料：\n{json.dumps(writing_payload, ensure_ascii=False, indent=1)}"
+    )
+
+    logger.info("Stage 2: Calling Gemini (%s) to write fact-grounded digest...", settings.gemini_flash_model)
+    curation_data = await client.generate_json(
+        system_prompt=_WRITING_SYSTEM_PROMPT,
+        user_prompt=writing_user_prompt,
+        tier="flash",
+        temperature=0.3,
         max_output_tokens=16384,
     )
 
+    raw_written_items = curation_data.get("items") or []
+    for row in raw_written_items:
+        cid = str(row.get("cluster_id") or "").strip()
+        if cid in sel_defaults:
+            meta = sel_defaults[cid]
+            if not row.get("extra_cluster_ids"):
+                row["extra_cluster_ids"] = meta["extra_cluster_ids"]
+            if not row.get("section"):
+                row["section"] = meta["section"]
+            if not row.get("importance"):
+                row["importance"] = meta["importance"]
+
     curated_items = _resolve_curated_items(
-        curation_data.get("items") or [],
+        raw_written_items,
         cluster_map,
     )
     if not curated_items:
-        raise RuntimeError("Gemini returned 0 valid curated items.")
+        raise RuntimeError("Gemini Stage 2 returned 0 valid curated items.")
 
     headline = str(curation_data.get("headline") or curated_items[0].title_zh).strip()
     editor_note = str(curation_data.get("editor_note") or "").strip()
 
-    # Step 2: Generate conversational podcast script using Pro tier
+    # Stage 3: Generate conversational podcast script using Pro tier
     digest_for_podcast = json.dumps(
         {
             "date": date_str,
@@ -273,7 +468,7 @@ async def curate_with_gemini(
         f"{digest_for_podcast}"
     )
 
-    logger.info("Calling Gemini (%s) to write podcast script...", settings.gemini_pro_model)
+    logger.info("Stage 3: Calling Gemini (%s) to write podcast script...", settings.gemini_pro_model)
     podcast_data = await client.generate_json(
         system_prompt=_build_podcast_system_prompt(settings),
         user_prompt=podcast_user_prompt,
@@ -300,6 +495,7 @@ async def curate_with_gemini(
             "raw_count": raw_count,
             "cluster_count": len(clusters),
             "selected_count": len(curated_items),
+            "enrichment": enrichment_stats,
             "podcast_chars": podcast_script.char_count,
             "token_usage": client.usage.to_dict(),
         },

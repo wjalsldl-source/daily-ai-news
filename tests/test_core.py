@@ -193,3 +193,114 @@ def test_podcast_rss_xml_and_wecom_formatting(tmp_path: Path) -> None:
     _, pp_html_local = format_daily_pushplus_html(digest, settings)
     assert "<img " not in pp_html_local
     assert "<audio " not in pp_html_local
+
+
+def test_lookback_exempts_github_and_hf_papers() -> None:
+    from datetime import datetime, timedelta, timezone
+    from daily_news.collectors.aggregator import _is_within_lookback
+
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(hours=36)
+    old_ts = (now - timedelta(hours=72)).isoformat()
+
+    hf_item = _make_raw("Paper", "https://huggingface.co/papers/2612.00001", "Hugging Face Daily Papers")
+    hf_item.published_at = old_ts
+    hf_item.tags = ["paper", "arxiv", "huggingface"]
+
+    gh_item = _make_raw("Repo", "https://github.com/org/repo", "GitHub Trending")
+    gh_item.published_at = old_ts
+    gh_item.tags = ["github", "open_source"]
+
+    rss_item = _make_raw("Old Blog", "https://example.com/old", "Example Blog")
+    rss_item.published_at = old_ts
+    rss_item.tags = []
+
+    assert _is_within_lookback(hf_item, cutoff) is True
+    assert _is_within_lookback(gh_item, cutoff) is True
+    assert _is_within_lookback(rss_item, cutoff) is False
+
+
+def test_github_relevance_and_spam_filter() -> None:
+    from daily_news.collectors.github_trend import is_relevant_repo
+
+    topics = ["ai", "llm", "agent", "machine-learning", "robotics", "developer-tools"]
+
+    assert is_relevant_repo(
+        {"full_name": "alesha-pro/llm.asm", "description": "Qwen3 inference in pure x86-64 assembly", "topics": []},
+        topics,
+    ) is True
+    assert is_relevant_repo(
+        {"full_name": "acme/humanoid-sim", "description": "Sim engine", "topics": ["robotics"]},
+        topics,
+    ) is True
+    assert is_relevant_repo(
+        {"full_name": "spam/gta-vi-patch", "description": "GTA VI PC runtime launcher", "topics": []},
+        topics,
+    ) is False
+    assert is_relevant_repo(
+        {"full_name": "spam/nsfw-ai-zh", "description": "无审查 NSFW AI 工具导航 18+", "topics": []},
+        topics,
+    ) is False
+    assert is_relevant_repo(
+        {"full_name": "spam/tg-dl", "description": "Telegram video downloader", "topics": ["downloader"]},
+        topics,
+    ) is False
+
+
+def test_article_extractor_and_github_slug() -> None:
+    from daily_news.collectors.article_fetcher import (
+        clean_markdown_text,
+        extract_github_repo_slug,
+        extract_readable_text,
+    )
+
+    assert extract_github_repo_slug("https://github.com/alesha-pro/llm.asm") == "alesha-pro/llm.asm"
+    assert extract_github_repo_slug("https://github.com/alesha-pro/llm.asm.git") == "alesha-pro/llm.asm"
+    assert extract_github_repo_slug("https://github.com/alesha-pro/llm.asm/issues/1") is None
+    assert extract_github_repo_slug("https://github.com/topics/llm") is None
+
+    sample_html = """
+    <html>
+      <head><meta name="description" content="Fallback meta summary text." /></head>
+      <body>
+        <nav>Home Pricing Login</nav>
+        <script>console.log("ignore me");</script>
+        <article>
+          <h1>Fast Inference Engine Released</h1>
+          <p>The new release cuts latency by 42% on H100 GPUs and adds native FP8 support for Llama 3 and Qwen3 models.</p>
+          <p>Benchmarks across 128 concurrent requests show sustained throughput of 4,200 tokens per second with zero accuracy drop.</p>
+        </article>
+      </body>
+    </html>
+    """
+    extracted = extract_readable_text(sample_html)
+    assert "ignore me" not in extracted
+    assert "Home Pricing Login" not in extracted
+    assert "cuts latency by 42%" in extracted
+    assert "4,200 tokens per second" in extracted
+
+    meta_only_html = '<html><head><meta name="description" content="Concise fallback meta description for JS-rendered page." /></head><body><div id="root"></div></body></html>'
+    assert "Concise fallback meta description" in extract_readable_text(meta_only_html)
+
+    md = "# MyRepo\n[![Build](https://img.shields.io/badge.svg)](https://ci.example)\n<!-- hidden -->\nRead the [docs](https://example.com/docs) for **fast** setup."
+    cleaned_md = clean_markdown_text(md)
+    assert "shields.io" not in cleaned_md
+    assert "hidden" not in cleaned_md
+    assert "Read the docs for fast setup." in cleaned_md
+
+
+def test_sources_yaml_clean_and_valid() -> None:
+    from daily_news.config import SECTION_ORDER
+
+    settings = load_settings()
+    rss_sources = settings.sources_config.get("rss_sources") or []
+    urls = [str(s["url"]).strip() for s in rss_sources]
+    names = [str(s["name"]).strip() for s in rss_sources]
+
+    assert len(urls) == len(set(urls))
+    assert "https://www.jiqizhixin.com/rss" not in urls
+    assert "https://36kr.com/feed" not in urls
+    for expected in ("Anthropic News", "InfoQ 中文", "ServeTheHome", "The Robot Report"):
+        assert expected in names
+    for src in rss_sources:
+        assert src.get("section_hint") in SECTION_ORDER

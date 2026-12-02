@@ -43,8 +43,8 @@ def load_recent_published_urls(data_dir: Path, days: int = 3) -> set[str]:
 
 
 def _is_within_lookback(item: RawItem, cutoff_utc: datetime) -> bool:
-    # GitHub newly created trending repos span up to 7 days by design
-    if "github" in item.tags:
+    # GitHub newly created trending repos and HF Daily Papers span multi-day curation windows
+    if "github" in item.tags or "huggingface" in item.tags:
         return True
     try:
         dt = datetime.fromisoformat(item.published_at.replace("Z", "+00:00"))

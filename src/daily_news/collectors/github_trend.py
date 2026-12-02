@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import asyncio
 import logging
+import re
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
@@ -12,6 +14,47 @@ from daily_news.processing.dedup import canonicalize_url, stable_item_id
 logger = logging.getLogger(__name__)
 
 _GH_SEARCH_URL = "https://api.github.com/search/repositories"
+
+_EXCLUDED_REPO_RE = re.compile(
+    r"(?:nsfw|18\+|hentai|porn|crack|cheat|airdrop|"
+    r"gta\s?(?:vi|6|v|5)|xbox|ps5|playstation|"
+    r"telegram.*downloader|video.*downloader|data[- _]?brokers)",
+    re.IGNORECASE,
+)
+
+_TECH_RELEVANCE_RE = re.compile(
+    r"\b(?:ai|llm|gpt|claude|gemini|qwen|llama|deepseek|mistral|agent|agentic|"
+    r"mcp|rag|vlm|diffusion|transformer|neural|inference|cuda|triton|onnx|gguf|"
+    r"pytorch|tensorflow|ml|machine[- ]?learning|deep[- ]?learning|robot|robotics|"
+    r"humanoid|embedded|compiler|kernel|os|bare[- ]?metal|rust|gpu|npu|sdk|cli|"
+    r"framework|database|vector|embedding|benchmark|eval|coding|copilot|ide|"
+    r"voice|tts|asr|ocr|vision|multimodal|quantiz|lora|fine[- ]?tun)\b",
+    re.IGNORECASE,
+)
+
+
+def is_relevant_repo(repo: dict[str, Any], configured_topics: list[str]) -> bool:
+    """Filter out obvious off-topic/spam repos while preserving AI/tech & topic matches."""
+    full_name = str(repo.get("full_name") or "")
+    desc = str(repo.get("description") or "")
+    repo_topics = [str(t).strip().lower() for t in (repo.get("topics") or []) if str(t).strip()]
+    combined = f"{full_name} {desc} {' '.join(repo_topics)}"
+
+    if _EXCLUDED_REPO_RE.search(combined):
+        return False
+
+    norm_configured = [t.strip().lower() for t in configured_topics if t.strip()]
+    if not norm_configured:
+        return True
+
+    for rt in repo_topics:
+        if rt in norm_configured or any(ct in rt or rt in ct for ct in norm_configured):
+            return True
+
+    if _TECH_RELEVANCE_RE.search(combined):
+        return True
+
+    return False
 
 
 async def fetch_github_trending(
@@ -25,16 +68,23 @@ async def fetch_github_trending(
     max_items = int(cfg.get("max_items", 12))
     lookback_days = int(cfg.get("lookback_days", 7))
     min_stars = int(cfg.get("min_stars", 150))
+    topic_min_stars = int(cfg.get("topic_min_stars", max(50, min_stars // 2)))
     weight = float(cfg.get("weight", 1.7))
+    topics = [str(t).strip().lower() for t in (cfg.get("topics") or []) if str(t).strip()]
 
     since_date = (datetime.now(timezone.utc) - timedelta(days=lookback_days)).strftime(
         "%Y-%m-%d"
     )
-    query = f"created:>{since_date} stars:>={min_stars}"
+
+    queries: list[tuple[str, int]] = [
+        (f"created:>{since_date} stars:>={min_stars}", 30),
+    ]
+    for topic in topics[:6]:
+        queries.append((f"topic:{topic} created:>{since_date} stars:>={topic_min_stars}", 10))
 
     headers = {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "DailyAINewsBot/0.1",
+        "User-Agent": "DailyAINewsBot/0.2",
     }
     if github_token:
         headers["Authorization"] = f"Bearer {github_token}"
@@ -46,27 +96,64 @@ async def fetch_github_trending(
     if proxy:
         client_kwargs["proxy"] = proxy
 
+    sem = asyncio.Semaphore(3)
+    errors: list[str] = []
+
+    async def _run_query(
+        client: httpx.AsyncClient, q: str, per_page: int
+    ) -> list[dict[str, Any]]:
+        async with sem:
+            try:
+                resp = await client.get(
+                    _GH_SEARCH_URL,
+                    params={
+                        "q": q,
+                        "sort": "stars",
+                        "order": "desc",
+                        "per_page": per_page,
+                    },
+                )
+                resp.raise_for_status()
+                return list((resp.json() or {}).get("items") or [])
+            except Exception as exc:
+                logger.warning("GitHub query failed [%s]: %s", q, exc)
+                errors.append(f"{q}: {exc}")
+                return []
+
     try:
         async with httpx.AsyncClient(**client_kwargs) as client:
-            resp = await client.get(
-                _GH_SEARCH_URL,
-                params={
-                    "q": query,
-                    "sort": "stars",
-                    "order": "desc",
-                    "per_page": min(30, max_items * 2),
-                },
+            batch_results = await asyncio.gather(
+                *[_run_query(client, q, per_page) for q, per_page in queries]
             )
-            resp.raise_for_status()
-            repos = (resp.json() or {}).get("items") or []
     except Exception as exc:
         logger.warning("GitHub Trending collector failed: %s", exc)
         return [], {"enabled": True, "items": 0, "error": str(exc)}
 
+    merged_by_name: dict[str, dict[str, Any]] = {}
+    for repo_list in batch_results:
+        for repo in repo_list:
+            if repo.get("fork") or repo.get("archived"):
+                continue
+            full_name = str(repo.get("full_name") or "").strip()
+            if not full_name:
+                continue
+            key = full_name.lower()
+            prev = merged_by_name.get(key)
+            if prev is None or int(repo.get("stargazers_count") or 0) > int(
+                prev.get("stargazers_count") or 0
+            ):
+                merged_by_name[key] = repo
+
+    relevant_repos = [
+        repo for repo in merged_by_name.values() if is_relevant_repo(repo, topics)
+    ]
+    relevant_repos.sort(
+        key=lambda r: int(r.get("stargazers_count") or 0),
+        reverse=True,
+    )
+
     items: list[RawItem] = []
-    for repo in repos:
-        if repo.get("fork") or repo.get("archived"):
-            continue
+    for repo in relevant_repos:
         full_name = str(repo.get("full_name") or "").strip()
         html_url = str(repo.get("html_url") or "").strip()
         desc = str(repo.get("description") or "").strip()
@@ -75,7 +162,7 @@ async def fetch_github_trending(
 
         stars = int(repo.get("stargazers_count") or 0)
         lang = str(repo.get("language") or "Multi")
-        topics = [str(t) for t in (repo.get("topics") or [])[:5]]
+        repo_topics = [str(t) for t in (repo.get("topics") or [])[:5]]
         pushed_at = str(
             repo.get("pushed_at")
             or repo.get("created_at")
@@ -94,8 +181,8 @@ async def fetch_github_trending(
             f"新晋热门开源项目（★{stars:,} | 语言：{lang}）。"
             f"简介：{desc or '暂无简介'}"
         )
-        if topics:
-            summary += f" 标签：{', '.join(topics)}"
+        if repo_topics:
+            summary += f" 标签：{', '.join(repo_topics)}"
 
         items.append(
             RawItem(
@@ -110,11 +197,18 @@ async def fetch_github_trending(
                 summary=summary[:450],
                 score=float(stars),
                 weight=weight,
-                tags=["github", "open_source", *topics[:3]],
+                tags=["github", "open_source", *repo_topics[:3]],
                 extra={"stars": stars, "language": lang, "repo": full_name},
             )
         )
         if len(items) >= max_items:
             break
 
-    return items, {"enabled": True, "items": len(items)}
+    stats: dict[str, Any] = {
+        "enabled": True,
+        "items": len(items),
+        "queries": len(queries),
+    }
+    if errors:
+        stats["errors"] = errors
+    return items, stats
