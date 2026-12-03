@@ -304,3 +304,173 @@ def test_sources_yaml_clean_and_valid() -> None:
         assert expected in names
     for src in rss_sources:
         assert src.get("section_hint") in SECTION_ORDER
+
+
+def test_weekly_id_uses_covered_days_not_run_time() -> None:
+    from datetime import datetime, timezone
+    from daily_news.processing.weekly import compute_week_id
+
+    monday_early = datetime(2026, 11, 30, 4, 35, tzinfo=timezone.utc)
+    assert compute_week_id(["2026-11-28", "2026-11-29"], monday_early) == "2026-W48"
+    sunday_night = datetime(2026, 12, 6, 20, 0, tzinfo=timezone.utc)
+    assert compute_week_id(["2026-11-30", "2026-12-06"], sunday_night) == "2026-W49"
+
+
+def test_dedup_prevents_false_merges_and_keeps_real_merges() -> None:
+    # Distinct stories sharing same company/product family must NOT merge
+    gemini_interview = _make_raw(
+        "How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson & Omar Sanseviero",
+        "https://latent.space/p/gemini-4",
+        "Latent Space",
+    )
+    gemini_live = _make_raw(
+        "Google launches real-time audio models Gemini 4 Live and Gemini 4 Live Translate",
+        "https://the-decoder.com/gemini-4-live",
+        "The Decoder",
+    )
+    cellgemma = _make_raw(
+        "Google DeepMind's new AI maps active human genes to predict how drugs alter cell behavior",
+        "https://the-decoder.com/cellgemma",
+        "The Decoder",
+    )
+    aws_claude = _make_raw(
+        "AWS is making Anthropic Claude available on-premises for the first time",
+        "https://techcrunch.com/aws-claude",
+        "TechCrunch AI",
+    )
+    fbi_claude = _make_raw(
+        "Anthropic alerted the FBI over a Claude user's bomb joke in apartment",
+        "https://the-decoder.com/fbi-claude",
+        "The Decoder",
+    )
+    # Cross-outlet coverage of the exact same event MUST merge
+    nv_verge = _make_raw(
+        "Nvidia reveals AI servers designed for SpaceX satellites that will launch next year",
+        "https://www.theverge.com/spacex-nvidia",
+        "The Verge AI",
+    )
+    nv_np = _make_raw(
+        "NVIDIA partners with SpaceX to launch AI datacenters into space",
+        "https://www.nextplatform.com/spacex-nvidia",
+        "Hacker News",
+    )
+
+    clusters = cluster_events(
+        [gemini_interview, gemini_live, cellgemma, aws_claude, fbi_claude, nv_verge, nv_np]
+    )
+    assert len(clusters) == 6
+    spacex_cluster = next(c for c in clusters if "SpaceX" in c.primary.title)
+    assert len(spacex_cluster.related) == 1
+
+
+def test_curator_extra_merge_guard() -> None:
+    from daily_news.processing.curator import _is_plausible_extra_merge
+
+    dots = _make_raw(
+        "Bringing dots to more people in ChatGPT",
+        "https://openai.com/index/bringing-dots",
+        "OpenAI News",
+    )
+    sf = _make_raw(
+        "Expanding our Salesforce partnership",
+        "https://openai.com/index/salesforce",
+        "OpenAI News",
+    )
+    assert _is_plausible_extra_merge(dots, sf) is False
+
+    aws_claude = _make_raw(
+        "AWS is making Anthropic Claude available on-premises for the first time",
+        "https://techcrunch.com/aws-claude",
+        "TechCrunch AI",
+    )
+    fbi_claude = _make_raw(
+        "Anthropic alerted the FBI over a Claude user's bomb joke",
+        "https://the-decoder.com/fbi-claude",
+        "The Decoder",
+    )
+    assert _is_plausible_extra_merge(aws_claude, fbi_claude) is False
+
+    nsa_pq = _make_raw(
+        "NSA advises immediate transition to post-quantum cryptography",
+        "https://www.nsa.gov/pq",
+        "Hacker News",
+    )
+    openssh_pq = _make_raw(
+        "OpenSSH 10.1 adds post-quantum warning for legacy encryption",
+        "https://www.openssh.org/pq.html",
+        "Hacker News",
+    )
+    assert _is_plausible_extra_merge(nsa_pq, openssh_pq) is True
+
+
+def test_custom_lookback_and_recent_exclude_date(tmp_path: Path) -> None:
+    import json
+    from datetime import datetime, timedelta, timezone
+    from daily_news.collectors.aggregator import (
+        _is_within_lookback,
+        load_recent_published_items,
+        load_recent_published_urls,
+    )
+
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(hours=36)
+    five_days_ago = (now - timedelta(days=5)).isoformat()
+
+    anth_item = _make_raw("Anthropic delayed post", "https://anthropic.com/news/post", "Anthropic News")
+    anth_item.published_at = five_days_ago
+    anth_item.extra = {"lookback_hours": 168}
+
+    normal_item = _make_raw("Old post", "https://example.com/old", "Other")
+    normal_item.published_at = five_days_ago
+
+    assert _is_within_lookback(anth_item, cutoff, now_utc=now) is True
+    assert _is_within_lookback(normal_item, cutoff, now_utc=now) is False
+
+    daily_dir = tmp_path / "daily"
+    daily_dir.mkdir(parents=True)
+    for dt_str, url, title_zh in [
+        ("2026-12-02", "https://example.com/yesterday", "昨天的新闻"),
+        ("2026-12-03", "https://example.com/today", "今天的新闻"),
+    ]:
+        (daily_dir / f"{dt_str}.json").write_text(
+            json.dumps(
+                {"date": dt_str, "items": [{"primary_url": url, "title_zh": title_zh, "original_title": title_zh, "source_name": "Src"}]},
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+
+    urls = load_recent_published_urls(tmp_path, days=10, exclude_date="2026-12-03")
+    assert "https://example.com/yesterday" in urls
+    assert "https://example.com/today" not in urls
+
+    recent_items = load_recent_published_items(tmp_path, days=3, exclude_date="2026-12-03")
+    assert len(recent_items) == 1
+    assert recent_items[0]["date"] == "2026-12-02"
+
+
+def test_github_topic_boundaries_and_cheatsheet_allowed() -> None:
+    from daily_news.collectors.github_trend import is_relevant_repo
+
+    topics = ["ai", "llm", "agent", "machine-learning", "robotics", "developer-tools"]
+
+    assert is_relevant_repo(
+        {"full_name": "Wangdev0/ebti", "description": "Market event engine", "topics": ["blockchain", "defi"]},
+        topics,
+    ) is False
+    assert is_relevant_repo(
+        {"full_name": "someone/mail-sorter", "description": "Sort your inbox", "topics": ["email"]},
+        topics,
+    ) is False
+    assert is_relevant_repo(
+        {"full_name": "org/my-agent", "description": "Workflow runner", "topics": ["ai-agent"]},
+        topics,
+    ) is True
+    assert is_relevant_repo(
+        {"full_name": "dev/llm-cheat-sheet", "description": "Prompt engineering cheat sheet", "topics": ["llm"]},
+        topics,
+    ) is True
+    assert is_relevant_repo(
+        {"full_name": "bad/cs2-cheats", "description": "Game aimbot and cheats", "topics": ["ai"]},
+        topics,
+    ) is False

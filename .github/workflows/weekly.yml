@@ -35,6 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       should_deploy: ${{ steps.guard.outputs.should_deploy }}
+      week_id: ${{ steps.guard.outputs.week_id }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -44,7 +45,15 @@ jobs:
       - name: Check weekly build & idempotency guard
         id: guard
         run: |
-          WEEK_ID=$(TZ=Asia/Shanghai date +'%G-W%V')
+          WEEK_ID=$(python3 -c '
+          import glob, os
+          from datetime import date, datetime, timezone, timedelta
+          files = sorted(glob.glob("data/daily/*.json"))
+          d = date.fromisoformat(os.path.basename(files[-1])[:-5]) if files else datetime.now(timezone(timedelta(hours=8))).date()
+          y, w, _ = d.isocalendar()
+          print(f"{y}-W{w:02d}")
+          ')
+          echo "week_id=${WEEK_ID}" >> "$GITHUB_OUTPUT"
           if [ "${{ inputs.publish_only }}" = "true" ]; then
             echo "publish_only=true: skipping weekly build and reusing pages-assets."
             echo "skip_build=true" >> "$GITHUB_OUTPUT"
@@ -110,7 +119,7 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git add -f data/weekly
           if ! git diff --cached --quiet; then
-            git commit -m "chore: archive weekly digest $(TZ=Asia/Shanghai date +'%G-W%V')"
+            git commit -m "chore: archive weekly digest ${{ steps.guard.outputs.week_id }}"
             git pull --rebase origin main
             git push origin main
           fi

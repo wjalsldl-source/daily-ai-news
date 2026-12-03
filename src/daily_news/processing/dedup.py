@@ -167,6 +167,67 @@ def extract_entities(text: str) -> set[str]:
     return found
 
 
+def _entity_family(entity: str) -> str:
+    """Collapse company + flagship product aliases into a single independent family."""
+    e = entity.lower()
+    if e in ("google", "deepmind", "veo") or e.startswith("gemini"):
+        return "google"
+    if e in ("anthropic",) or e.startswith("claude"):
+        return "anthropic"
+    if e in ("openai", "chatgpt", "sora", "codex") or e.startswith("gpt"):
+        return "openai"
+    if e in ("meta",) or e.startswith("llama"):
+        return "meta"
+    if e in ("nvidia", "rubin", "blackwell", "cuda") or e.startswith("rtx"):
+        return "nvidia"
+    if e in ("tesla", "optimus"):
+        return "tesla"
+    if e in ("alibaba",) or e.startswith("qwen"):
+        return "qwen"
+    return e
+
+
+_BARE_YEAR_RE = re.compile(r"^202\d$|^2030$")
+
+
+def _non_entity_tokens(title: str, entities: set[str]) -> set[str]:
+    """Return informative title tokens excluding entity tokens, family names, and bare years."""
+    family_names = {_entity_family(e) for e in entities} | entities
+    result: set[str] = set()
+    for tok in tokenize(title):
+        compact = re.sub(r"[\s._-]+", "", tok.lower())
+        if compact in family_names or tok.lower() in family_names:
+            continue
+        if _BARE_YEAR_RE.match(tok):
+            continue
+        result.add(tok)
+    return result
+
+
+def _informative_numbers(title: str) -> set[str]:
+    """Extract version/metric numbers while excluding standalone years and single digits."""
+    nums: set[str] = set()
+    for m in re.findall(r"\b\d+(?:\.\d+)?[bkmgt%]?\b", title.lower()):
+        if _BARE_YEAR_RE.match(m):
+            continue
+        if len(m) == 1 and m.isdigit():
+            continue
+        nums.add(m)
+    return nums
+
+
+def url_domain(url: str) -> str:
+    """Extract normalized domain without www. prefix."""
+    raw = (url or "").strip()
+    if not raw:
+        return ""
+    try:
+        netloc = urlparse(raw).netloc.lower()
+        return netloc[4:] if netloc.startswith("www.") else netloc
+    except Exception:
+        return ""
+
+
 def event_similarity(a: RawItem, b: RawItem) -> float:
     """Compute an event-level similarity score in [0.0, 1.0]."""
     if a.canonical_url and a.canonical_url == b.canonical_url:
@@ -185,20 +246,36 @@ def event_similarity(a: RawItem, b: RawItem) -> float:
 
     seq_ratio = SequenceMatcher(None, norm_a, norm_b).ratio()
 
-    # Cross-lingual or entity-anchored similarity
+    # Cross-lingual or entity-anchored similarity with independent-family & content-word guards
     ent_a = extract_entities(a.title)
     ent_b = extract_entities(b.title)
+    overlap = ent_a & ent_b
+    overlap_families = {_entity_family(e) for e in overlap}
+    extra_a = _non_entity_tokens(a.title, ent_a)
+    extra_b = _non_entity_tokens(b.title, ent_b)
+    extra_overlap = extra_a & extra_b
+
     entity_score = 0.0
-    if ent_a and ent_b:
-        overlap = ent_a & ent_b
-        if len(overlap) >= 2:
-            entity_score = min(0.88, 0.55 + 0.15 * len(overlap))
-        elif len(overlap) == 1 and a.lang != b.lang:
-            # One distinctive entity + similar numeric/version cue across EN/ZH
-            nums_a = set(re.findall(r"\b\d+(?:\.\d+)?[bkmgt]?\b", a.title.lower()))
-            nums_b = set(re.findall(r"\b\d+(?:\.\d+)?[bkmgt]?\b", b.title.lower()))
-            if nums_a & nums_b:
-                entity_score = 0.72
+    if overlap:
+        if a.lang == b.lang:
+            if len(overlap_families) >= 2 and (len(extra_overlap) >= 1 or jaccard >= 0.22):
+                entity_score = min(
+                    0.86, 0.58 + 0.10 * len(overlap_families) + 0.25 * jaccard
+                )
+            elif len(overlap) >= 1 and len(extra_overlap) >= 2 and jaccard >= 0.28:
+                entity_score = min(
+                    0.80, 0.48 + 0.08 * len(extra_overlap) + 0.35 * jaccard
+                )
+        else:
+            if len(overlap_families) >= 2:
+                entity_score = min(0.86, 0.58 + 0.12 * len(overlap_families))
+            else:
+                nums_overlap = _informative_numbers(a.title) & _informative_numbers(b.title)
+                ascii_extra = {
+                    t for t in extra_overlap if t.isascii() and len(t) >= 3
+                }
+                if nums_overlap or len(ascii_extra) >= 2:
+                    entity_score = 0.72
 
     return max(jaccard, seq_ratio * 0.92 if a.lang == b.lang else 0.0, entity_score)
 
@@ -228,10 +305,19 @@ def cluster_events(
     for item in sorted_items:
         matched_cluster: EventCluster | None = None
         best_sim = 0.0
+        item_domain = url_domain(item.canonical_url)
 
         for cluster in clusters:
             sim = event_similarity(item, cluster.primary)
-            if sim >= similarity_threshold and sim > best_sim:
+            prim_domain = url_domain(cluster.primary.canonical_url)
+            required_threshold = similarity_threshold
+            if (
+                item_domain
+                and item_domain == prim_domain
+                and item.canonical_url != cluster.primary.canonical_url
+            ):
+                required_threshold = max(similarity_threshold, 0.78)
+            if sim >= required_threshold and sim > best_sim:
                 best_sim = sim
                 matched_cluster = cluster
 

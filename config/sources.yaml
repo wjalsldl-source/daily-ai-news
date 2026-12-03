@@ -98,6 +98,7 @@ rss_sources:
     section_hint: ai_models
     weight: 2.0
     max_items: 6
+    lookback_hours: 168
 
   - name: Anthropic Engineering
     url: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml
@@ -105,6 +106,7 @@ rss_sources:
     section_hint: open_source
     weight: 1.9
     max_items: 6
+    lookback_hours: 168
 
   - name: Anthropic Research
     url: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml
@@ -112,6 +114,7 @@ rss_sources:
     section_hint: ai_models
     weight: 1.9
     max_items: 6
+    lookback_hours: 168
 
   - name: Microsoft Research Blog
     url: https://www.microsoft.com/en-us/research/feed/

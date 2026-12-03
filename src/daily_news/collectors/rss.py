@@ -108,6 +108,16 @@ async def _fetch_single_feed(
             if term:
                 tags.append(str(term).strip())
 
+        item_extra: dict[str, Any] = {}
+        custom_lookback = source_cfg.get("lookback_hours")
+        if custom_lookback is not None:
+            try:
+                hrs = int(custom_lookback)
+                if hrs > 0:
+                    item_extra["lookback_hours"] = hrs
+            except (TypeError, ValueError):
+                pass
+
         items.append(
             RawItem(
                 id=stable_item_id(link, title),
@@ -122,6 +132,7 @@ async def _fetch_single_feed(
                 score=0.0,
                 weight=weight,
                 tags=tags,
+                extra=item_extra,
             )
         )
     if not items:

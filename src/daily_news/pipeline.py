@@ -5,7 +5,10 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from daily_news.collectors.aggregator import collect_all_items
+from daily_news.collectors.aggregator import (
+    collect_all_items,
+    load_recent_published_items,
+)
 from daily_news.config import Settings
 from daily_news.delivery.pushplus import push_daily_to_pushplus, push_weekly_to_pushplus
 from daily_news.delivery.rss_feed import build_podcast_rss
@@ -72,7 +75,9 @@ async def run_daily_pipeline(
     episode_dir.mkdir(parents=True, exist_ok=True)
 
     # 1. Collect raw news from bilingual RSS + HN + HF Papers + GitHub
-    raw_items, collect_stats = await collect_all_items(settings)
+    raw_items, collect_stats = await collect_all_items(
+        settings, exclude_date=target_date
+    )
     if not raw_items:
         raise RuntimeError(
             "未能采集到任何资讯，请检查网络连接（国内环境可在 .env 配置 HTTP_PROXY）。"
@@ -108,12 +113,16 @@ async def run_daily_pipeline(
             raw_count=len(raw_items),
         )
     else:
+        recent_published = load_recent_published_items(
+            settings.data_dir, days=3, exclude_date=target_date
+        )
         digest = await curate_with_gemini(
             clusters=clusters,
             settings=settings,
             date_str=target_date,
             issue_number=issue_num,
             raw_count=len(raw_items),
+            recent_published=recent_published,
         )
 
     digest.stats["collection"] = collect_stats

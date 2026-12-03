@@ -18,13 +18,21 @@ from daily_news.processing.dedup import canonicalize_url
 logger = logging.getLogger(__name__)
 
 
-def load_recent_published_urls(data_dir: Path, days: int = 3) -> set[str]:
+def load_recent_published_urls(
+    data_dir: Path,
+    days: int = 10,
+    exclude_date: str | None = None,
+) -> set[str]:
     """Load canonical URLs already included in recent daily digests to prevent repeats."""
     daily_dir = data_dir / "daily"
     if not daily_dir.exists():
         return set()
 
-    files = sorted(daily_dir.glob("*.json"), reverse=True)[:days]
+    files = [
+        fp
+        for fp in sorted(daily_dir.glob("*.json"), reverse=True)
+        if not (exclude_date and fp.stem == exclude_date)
+    ][:days]
     seen: set[str] = set()
     for fp in files:
         try:
@@ -42,22 +50,70 @@ def load_recent_published_urls(data_dir: Path, days: int = 3) -> set[str]:
     return seen
 
 
-def _is_within_lookback(item: RawItem, cutoff_utc: datetime) -> bool:
+def load_recent_published_items(
+    data_dir: Path,
+    days: int = 3,
+    exclude_date: str | None = None,
+) -> list[dict[str, str]]:
+    """Load compact summaries of recently published digest items for cross-day semantic dedup."""
+    daily_dir = data_dir / "daily"
+    if not daily_dir.exists():
+        return []
+
+    files = [
+        fp
+        for fp in sorted(daily_dir.glob("*.json"), reverse=True)
+        if not (exclude_date and fp.stem == exclude_date)
+    ][:days]
+    recent: list[dict[str, str]] = []
+    for fp in files:
+        try:
+            payload = json.loads(fp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        digest_date = str(payload.get("date") or fp.stem)
+        for item in payload.get("items", []):
+            recent.append(
+                {
+                    "date": digest_date,
+                    "title_zh": str(item.get("title_zh") or ""),
+                    "original_title": str(item.get("original_title") or ""),
+                    "source_name": str(item.get("source_name") or ""),
+                }
+            )
+    return recent
+
+
+def _is_within_lookback(
+    item: RawItem,
+    cutoff_utc: datetime,
+    now_utc: datetime | None = None,
+) -> bool:
     # GitHub newly created trending repos and HF Daily Papers span multi-day curation windows
     if "github" in item.tags or "huggingface" in item.tags:
         return True
+    effective_cutoff = cutoff_utc
+    custom_hours = item.extra.get("lookback_hours") if isinstance(item.extra, dict) else None
+    if custom_hours:
+        try:
+            hrs = int(custom_hours)
+            if hrs > 0:
+                effective_cutoff = (now_utc or datetime.now(timezone.utc)) - timedelta(hours=hrs)
+        except Exception:
+            pass
     try:
         dt = datetime.fromisoformat(item.published_at.replace("Z", "+00:00"))
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
-        return dt.astimezone(timezone.utc) >= cutoff_utc
+        return dt.astimezone(timezone.utc) >= effective_cutoff
     except Exception:
         return True
 
 
 async def collect_all_items(
     settings: Settings,
-    exclude_recent_days: int = 3,
+    exclude_recent_days: int = 10,
+    exclude_date: str | None = None,
 ) -> tuple[list[RawItem], dict[str, Any]]:
     rss_cfg = settings.sources_config.get("rss_sources") or []
     api_cfg = settings.sources_config.get("api_collectors") or {}
@@ -81,9 +137,12 @@ async def collect_all_items(
     )
 
     combined = [*rss_items, *hn_items, *hf_items, *gh_items]
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=settings.lookback_hours)
+    now_utc = datetime.now(timezone.utc)
+    cutoff = now_utc - timedelta(hours=settings.lookback_hours)
     recent_urls = (
-        load_recent_published_urls(settings.data_dir, days=exclude_recent_days)
+        load_recent_published_urls(
+            settings.data_dir, days=exclude_recent_days, exclude_date=exclude_date
+        )
         if exclude_recent_days > 0
         else set()
     )
@@ -95,7 +154,7 @@ async def collect_all_items(
         if item.canonical_url and item.canonical_url in recent_urls:
             skipped_seen += 1
             continue
-        if not _is_within_lookback(item, cutoff):
+        if not _is_within_lookback(item, cutoff, now_utc=now_utc):
             skipped_old += 1
             continue
         filtered.append(item)

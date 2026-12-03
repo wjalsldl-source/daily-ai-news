@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import logging
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -77,6 +78,19 @@ def load_recent_daily_digests(data_dir: Path, days: int = 7) -> list[DailyDigest
     return digests
 
 
+def compute_week_id(source_days: list[str], fallback_now: datetime) -> str:
+    """Compute ISO week ID from the covered daily archives rather than execution time."""
+    for raw_day in reversed(source_days):
+        try:
+            d = date.fromisoformat(str(raw_day).strip())
+            iso_year, iso_week, _ = d.isocalendar()
+            return f"{iso_year}-W{iso_week:02d}"
+        except Exception:
+            continue
+    iso_year, iso_week, _ = fallback_now.isocalendar()
+    return f"{iso_year}-W{iso_week:02d}"
+
+
 async def generate_weekly_digest(
     settings: Settings,
     *,
@@ -90,9 +104,8 @@ async def generate_weekly_digest(
         )
 
     now = settings.now()
-    iso_year, iso_week, _ = now.isocalendar()
-    week_id = f"{iso_year}-W{iso_week:02d}"
     source_days = [d.date for d in digests]
+    week_id = compute_week_id(source_days, now)
     date_range = (
         f"{source_days[0]} ~ {source_days[-1]}"
         if len(source_days) > 1

@@ -16,9 +16,13 @@ logger = logging.getLogger(__name__)
 _GH_SEARCH_URL = "https://api.github.com/search/repositories"
 
 _EXCLUDED_REPO_RE = re.compile(
-    r"(?:nsfw|18\+|hentai|porn|crack|cheat|airdrop|"
-    r"gta\s?(?:vi|6|v|5)|xbox|ps5|playstation|"
-    r"telegram.*downloader|video.*downloader|data[- _]?brokers)",
+    r"(?:\b(?:nsfw|hentai|porn|airdrop|xbox|ps5|playstation|gta|rockstar|"
+    r"cryptocurrency|defi|memecoin|solana|aimbot|wallhack|keygen)\b"
+    r"|18\+"
+    r"|\bcheats?\b(?!\s*[-_]?sheets?\b)"
+    r"|\bcrack(?:ed|ing|s)?\b(?!.*interview)"
+    r"|gta\s?(?:vi|6|v|5)"
+    r"|telegram.*downloader|video.*downloader|data[- _]?brokers)",
     re.IGNORECASE,
 )
 
@@ -33,6 +37,13 @@ _TECH_RELEVANCE_RE = re.compile(
 )
 
 
+def _topic_matches(repo_topic: str, configured_set: set[str]) -> bool:
+    if repo_topic in configured_set:
+        return True
+    parts = {p for p in re.split(r"[-_]+", repo_topic) if p}
+    return bool(parts & configured_set)
+
+
 def is_relevant_repo(repo: dict[str, Any], configured_topics: list[str]) -> bool:
     """Filter out obvious off-topic/spam repos while preserving AI/tech & topic matches."""
     full_name = str(repo.get("full_name") or "")
@@ -43,12 +54,12 @@ def is_relevant_repo(repo: dict[str, Any], configured_topics: list[str]) -> bool
     if _EXCLUDED_REPO_RE.search(combined):
         return False
 
-    norm_configured = [t.strip().lower() for t in configured_topics if t.strip()]
-    if not norm_configured:
+    configured_set = {t.strip().lower() for t in configured_topics if t.strip()}
+    if not configured_set:
         return True
 
     for rt in repo_topics:
-        if rt in norm_configured or any(ct in rt or rt in ct for ct in norm_configured):
+        if _topic_matches(rt, configured_set):
             return True
 
     if _TECH_RELEVANCE_RE.search(combined):
@@ -116,8 +127,9 @@ async def fetch_github_trending(
                 resp.raise_for_status()
                 return list((resp.json() or {}).get("items") or [])
             except Exception as exc:
-                logger.warning("GitHub query failed [%s]: %s", q, exc)
-                errors.append(f"{q}: {exc}")
+                err_msg = f"{type(exc).__name__}: {exc}"
+                logger.warning("GitHub query failed [%s]: %s", q, err_msg)
+                errors.append(f"{q}: {err_msg}")
                 return []
 
     try:

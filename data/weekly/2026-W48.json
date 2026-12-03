@@ -1,5 +1,5 @@
 {
-  "week_id": "2026-W49",
+  "week_id": "2026-W48",
   "date_range": "2026-11-28 ~ 2026-11-29",
   "generated_at": "2026-11-30T04:35:39.564199+08:00",
   "headline": "AI算力全方位破局与架构跃迁，多智能体走向全自动工程",
@@ -197,9 +197,9 @@
     }
   },
   "assets": {
-    "audio_rel": "weekly/2026-W49/podcast.mp3",
+    "audio_rel": "weekly/2026-W48/podcast.mp3",
     "audio_duration_sec": 442.8,
     "audio_bytes": 2656800,
-    "poster_rel": "weekly/2026-W49/poster.png"
+    "poster_rel": "weekly/2026-W48/poster.png"
   }
 }

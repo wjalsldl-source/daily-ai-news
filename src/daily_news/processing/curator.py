@@ -12,7 +12,15 @@ from daily_news.models import (
     DialogueTurn,
     EventCluster,
     PodcastScript,
+    RawItem,
     SourceLink,
+)
+from daily_news.processing.dedup import (
+    _informative_numbers,
+    _non_entity_tokens,
+    event_similarity,
+    extract_entities,
+    url_domain,
 )
 from daily_news.processing.gemini_client import GeminiClient
 
@@ -21,13 +29,15 @@ logger = logging.getLogger(__name__)
 
 _SELECTION_SYSTEM_PROMPT = """你是一位资深的全球 AI 与硬核科技早报总编辑，负责第一阶段：事件级去重与高信噪比选题筛选。
 
-你的任务是从候选新闻聚类（EventClusters）中，执行以下 3 项严格编辑工作：
-1. **事件级去重合并**：如果多个 cluster_id 报道的是同一件新闻（包括英文一手源与中文媒体二次报道），必须合并为 1 条，优先保留官方/海外一手权威链接作为主 `cluster_id`，把同一事件的其余关联报道放入 `extra_cluster_ids`。
+你的任务是从候选新闻聚类（EventClusters）中，执行以下 4 项严格编辑工作：
+1. **事件级精准合并**：如果多个 cluster_id 报道的是**完全同一具体事件**（包括英文一手源与中文媒体二次报道），合并为 1 条，优先保留官方/海外一手权威链接作为主 `cluster_id`，把同一事件的其余报道放入 `extra_cluster_ids`。
+   - **严禁误合并**：同一公司或同一博客下的不同主题文章（如同一天发布的两个不同开源库、产品更新与商务合作、或仅因同属一家公司）**绝不是同一事件**，不得合并；没有真正重复报道时，`extra_cluster_ids` 必须填 `[]`。
 2. **高信噪比过滤**：坚决剔除纯商业融资通稿、公关水贴、泛泛而谈的行业鸡汤、无关政治/娱乐新闻或与 AI/开源/硬科技无关的内容。
 3. **三大板块均衡精选**：将每条严格归类到以下 3 个 section 之一，并保持三大板块均衡覆盖（参考配比：ai_models 4 条、open_source 3 条、hardware_frontier 3 条，可根据当天重磅程度微调）：
    - `ai_models`：AI 大模型与应用（新模型发布、AI 工具、Agent、大厂关键技术与产品动态）
    - `open_source`：开源与技术前沿（GitHub 热门项目、开发框架更新、热门 AI 论文）
    - `hardware_frontier`：硬件与前沿科技（芯片算力、消费电子、具身智能/机器人、自动驾驶）
+4. **跨天去重**：对照输入中的“近 3 天已报道早报”，如果候选事件与近两天已报道过的事件本质相同（仅是换了官方博客或另一家媒体复盘/转述），**必须跳过**；仅当出现实质性重大新进展（如传闻落地为正式开源、重大数据反转等）时才允许入选。
 
 输出必须严格为合法 JSON 对象，字段如下：
 {
@@ -183,6 +193,35 @@ def _build_podcast_system_prompt(settings: Settings) -> str:
 """
 
 
+def _is_plausible_extra_merge(primary: RawItem, extra: RawItem) -> bool:
+    """Guard against LLM Stage 1 merging distinct posts from the same site/company."""
+    if primary.canonical_url and primary.canonical_url == extra.canonical_url:
+        return True
+
+    sim = event_similarity(primary, extra)
+    prim_dom = url_domain(primary.canonical_url)
+    ext_dom = url_domain(extra.canonical_url)
+    if prim_dom and prim_dom == ext_dom:
+        return sim >= 0.72
+
+    ent_a = extract_entities(primary.title)
+    ent_b = extract_entities(extra.title)
+    ent_overlap = ent_a & ent_b
+
+    if primary.lang == extra.lang:
+        extra_tok_overlap = _non_entity_tokens(primary.title, ent_a) & _non_entity_tokens(
+            extra.title, ent_b
+        )
+        return (
+            sim >= 0.48
+            or len(extra_tok_overlap) >= 2
+            or (bool(ent_overlap) and len(extra_tok_overlap) >= 1)
+        )
+
+    num_overlap = _informative_numbers(primary.title) & _informative_numbers(extra.title)
+    return sim >= 0.20 or bool(ent_overlap) or bool(num_overlap)
+
+
 def _resolve_curated_items(
     raw_items_json: list[dict[str, Any]],
     cluster_map: dict[str, EventCluster],
@@ -216,7 +255,9 @@ def _resolve_curated_items(
 
         for extra_cid in entry.get("extra_cluster_ids") or []:
             extra_cluster = cluster_map.get(str(extra_cid).strip())
-            if extra_cluster:
+            if extra_cluster and _is_plausible_extra_merge(
+                cluster.primary, extra_cluster.primary
+            ):
                 used_primary_ids.add(extra_cluster.cluster_id)
                 _add_link(
                     extra_cluster.primary.source,
@@ -295,6 +336,7 @@ async def curate_with_gemini(
     date_str: str,
     issue_number: int,
     raw_count: int,
+    recent_published: list[dict[str, str]] | None = None,
 ) -> DailyDigest:
     client = GeminiClient(settings)
     top_clusters = _select_balanced_candidates(clusters, limit=90)
@@ -306,10 +348,25 @@ async def curate_with_gemini(
         indent=1,
     )
 
+    recent_block = ""
+    if recent_published:
+        lines = [
+            f"- [{r.get('date', '')}] {r.get('title_zh', '')}（原标题：{r.get('original_title', '')}）"
+            for r in recent_published[:35]
+            if r.get("title_zh") or r.get("original_title")
+        ]
+        if lines:
+            recent_block = (
+                "\n近 3 天已报道过的早报事件（除非有实质性重大新进展，否则请勿重复选题）：\n"
+                + "\n".join(lines)
+                + "\n"
+            )
+
     selection_user_prompt = (
         f"今天是 {date_str}（第 {issue_number} 期早报）。\n"
         f"请从下面 {len(top_clusters)} 个候选事件聚类中，去重并精选出最多 {settings.max_daily_items} 条最高价值资讯"
-        f"（建议结构：AI 大模型与应用 4 条、开源与技术前沿 3 条、硬件与前沿科技 3 条；可根据当天重磅程度微调）。\n\n"
+        f"（建议结构：AI 大模型与应用 4 条、开源与技术前沿 3 条、硬件与前沿科技 3 条；可根据当天重磅程度微调）。\n"
+        f"{recent_block}\n"
         f"候选事件列表：\n{candidates_json}"
     )
 
@@ -343,9 +400,18 @@ async def curate_with_gemini(
             ex_id = str(ex_raw).strip()
             ex_cluster = cluster_map.get(ex_id)
             if ex_cluster and ex_id != cid and ex_id not in seen_cids:
-                extra_cids.append(ex_id)
-                merged_related.append(ex_cluster.primary)
-                merged_related.extend(ex_cluster.related[:1])
+                if _is_plausible_extra_merge(cluster.primary, ex_cluster.primary):
+                    extra_cids.append(ex_id)
+                    merged_related.append(ex_cluster.primary)
+                    merged_related.extend(ex_cluster.related[:1])
+                else:
+                    logger.info(
+                        "Rejected implausible Stage 1 merge: %s (%s) <- %s (%s)",
+                        cid,
+                        cluster.primary.title[:45],
+                        ex_id,
+                        ex_cluster.primary.title[:45],
+                    )
 
         section = str(entry.get("section") or cluster.primary.section_hint).strip()
         if section not in SECTION_ORDER:
