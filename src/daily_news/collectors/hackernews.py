@@ -85,8 +85,9 @@ async def fetch_hackernews(
 
             stories = await asyncio.gather(*[_get_story(sid) for sid in story_ids])
     except Exception as exc:
-        logger.warning("Hacker News collector failed: %s", exc)
-        return [], {"enabled": True, "items": 0, "error": str(exc)}
+        err_msg = f"{type(exc).__name__}: {exc}".strip(": ")
+        logger.warning("Hacker News collector failed: %s", err_msg)
+        return [], {"enabled": True, "items": 0, "error": err_msg}
 
     for story in stories:
         if not story or story.get("type") != "story":

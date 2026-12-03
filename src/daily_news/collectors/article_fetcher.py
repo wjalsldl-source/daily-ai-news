@@ -163,6 +163,11 @@ class _ReadableHTMLParser(HTMLParser):
                     self.meta_descriptions.append(content)
             return
 
+        if self._skip_stack:
+            if t in _SKIP_TAGS:
+                self._skip_stack.append(t)
+            return
+
         if t in _SKIP_TAGS:
             self._flush()
             self._skip_stack.append(t)
@@ -179,8 +184,8 @@ class _ReadableHTMLParser(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         t = tag.lower()
-        if self._skip_stack and t in _SKIP_TAGS:
-            if t in self._skip_stack:
+        if self._skip_stack:
+            if t in _SKIP_TAGS and t in self._skip_stack:
                 while self._skip_stack:
                     popped = self._skip_stack.pop()
                     if popped == t:

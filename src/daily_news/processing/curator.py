@@ -401,6 +401,7 @@ async def curate_with_gemini(
             ex_cluster = cluster_map.get(ex_id)
             if ex_cluster and ex_id != cid and ex_id not in seen_cids:
                 if _is_plausible_extra_merge(cluster.primary, ex_cluster.primary):
+                    seen_cids.add(ex_id)
                     extra_cids.append(ex_id)
                     merged_related.append(ex_cluster.primary)
                     merged_related.extend(ex_cluster.related[:1])

@@ -474,3 +474,101 @@ def test_github_topic_boundaries_and_cheatsheet_allowed() -> None:
         {"full_name": "bad/cs2-cheats", "description": "Game aimbot and cheats", "topics": ["ai"]},
         topics,
     ) is False
+
+
+def test_dedup_ignores_short_stopwords_between_two_companies() -> None:
+    from daily_news.processing.curator import _is_plausible_extra_merge
+
+    verge_pq = _make_raw(
+        "Anthropic, OpenAI, and others push for urgent upgrade to advanced encryption",
+        "https://www.theverge.com/pq-encryption",
+        "The Verge AI",
+    )
+    decoder_eu = _make_raw(
+        "OpenAI gets a head start over Meta and Anthropic in bringing always-on AI assistants to European consumers",
+        "https://the-decoder.com/openai-eu-assistants",
+        "The Decoder",
+    )
+    clusters = cluster_events([verge_pq, decoder_eu])
+    assert len(clusters) == 2
+    assert _is_plausible_extra_merge(verge_pq, decoder_eu) is False
+
+
+def test_rss_empty_timeout_counted_as_failed(monkeypatch) -> None:
+    import asyncio
+    import httpx
+    from daily_news.collectors.rss import fetch_rss_sources
+
+    async def _raise_timeout(self, *args, **kwargs):
+        raise httpx.ReadTimeout("")
+
+    monkeypatch.setattr(httpx.AsyncClient, "get", _raise_timeout)
+    items, stats = asyncio.run(
+        fetch_rss_sources(
+            [{"name": "BrokenFeed", "url": "https://example.com/rss", "lang": "zh"}]
+        )
+    )
+    assert items == []
+    assert stats["ok"] == 0
+    assert stats["failed"] == 1
+    assert "ReadTimeout" in stats["errors"]["BrokenFeed"]
+
+
+def test_github_filters_star_farm_clones() -> None:
+    from daily_news.collectors.github_trend import is_relevant_repo
+
+    topics = ["ai", "llm", "agent", "machine-learning", "robotics", "developer-tools"]
+    assert is_relevant_repo(
+        {
+            "full_name": "PrivateInverter/ComfyUI",
+            "description": "Node-based GUI for diffusion models",
+            "topics": ["ai", "comfyui"],
+            "stargazers_count": 214,
+            "forks_count": 154,
+            "open_issues_count": 0,
+            "size": 80,
+        },
+        topics,
+    ) is False
+    assert is_relevant_repo(
+        {
+            "full_name": "BarrierPupa58/Upscayl",
+            "description": "Free AI image upscaler",
+            "topics": ["ai"],
+            "stargazers_count": 214,
+            "forks_count": 153,
+            "open_issues_count": 0,
+            "size": 69,
+        },
+        topics,
+    ) is False
+    assert is_relevant_repo(
+        {
+            "full_name": "Root0ne/gguf-radar",
+            "description": "Checks LLM model files for malware",
+            "topics": ["llm-security"],
+            "stargazers_count": 640,
+            "forks_count": 66,
+            "open_issues_count": 0,
+            "size": 710,
+        },
+        topics,
+    ) is True
+
+
+def test_article_parser_skip_stack_isolation() -> None:
+    from daily_news.collectors.article_fetcher import extract_readable_text
+
+    malformed_html = """
+    <html><body>
+      <header><article><p>Header nav promo text without closing tags</header>
+      <main>
+        <p>Actual technical article paragraph explaining how the new compiler reduces GPU memory usage by 38 percent.</p>
+        <p>Second paragraph confirming open-source weights and reproducible benchmark scripts are published today.</p>
+      </main>
+    </body></html>
+    """
+    text = extract_readable_text(malformed_html)
+    assert "Header nav promo" not in text
+    assert "reduces GPU memory usage by 38 percent" in text
+    assert "reproducible benchmark scripts" in text

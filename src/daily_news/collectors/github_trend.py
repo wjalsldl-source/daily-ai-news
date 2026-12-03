@@ -44,8 +44,23 @@ def _topic_matches(repo_topic: str, configured_set: set[str]) -> bool:
     return bool(parts & configured_set)
 
 
+def _is_suspicious_star_farm(repo: dict[str, Any]) -> bool:
+    """Detect botnet fake-star clone repos (abnormally high fork/star ratio with zero issues or tiny size)."""
+    stars = int(repo.get("stargazers_count") or 0)
+    if stars < 50:
+        return False
+    forks = int(repo.get("forks_count") or 0)
+    issues = int(repo.get("open_issues_count") or 0)
+    size_kb = int(repo.get("size") or 0)
+    fork_ratio = forks / max(1, stars)
+    return fork_ratio >= 0.45 and (issues == 0 or size_kb < 200)
+
+
 def is_relevant_repo(repo: dict[str, Any], configured_topics: list[str]) -> bool:
-    """Filter out obvious off-topic/spam repos while preserving AI/tech & topic matches."""
+    """Filter out obvious off-topic/spam/star-farm repos while preserving AI/tech & topic matches."""
+    if _is_suspicious_star_farm(repo):
+        return False
+
     full_name = str(repo.get("full_name") or "")
     desc = str(repo.get("description") or "")
     repo_topics = [str(t).strip().lower() for t in (repo.get("topics") or []) if str(t).strip()]

@@ -36,8 +36,9 @@ async def fetch_hf_papers(
             resp.raise_for_status()
             payload = resp.json()
     except Exception as exc:
-        logger.warning("Hugging Face Daily Papers failed: %s", exc)
-        return [], {"enabled": True, "items": 0, "error": str(exc)}
+        err_msg = f"{type(exc).__name__}: {exc}".strip(": ")
+        logger.warning("Hugging Face Daily Papers failed: %s", err_msg)
+        return [], {"enabled": True, "items": 0, "error": err_msg}
 
     if not isinstance(payload, list):
         return [], {"enabled": True, "items": 0}

@@ -46,6 +46,10 @@ _STOP_WORDS = {
     "now",
     "can",
     "has",
+    "had",
+    "was",
+    "were",
+    "been",
     "have",
     "will",
     "its",
@@ -53,21 +57,64 @@ _STOP_WORDS = {
     "more",
     "than",
     "just",
+    "also",
+    "only",
+    "back",
     "using",
     "via",
     "out",
+    "off",
     "not",
     "all",
+    "but",
     "you",
     "our",
     "they",
     "their",
     "after",
     "first",
+    "others",
     "says",
     "launches",
     "announces",
     "releases",
+    "to",
+    "in",
+    "on",
+    "of",
+    "at",
+    "by",
+    "as",
+    "is",
+    "be",
+    "it",
+    "an",
+    "or",
+    "us",
+    "up",
+    "no",
+    "so",
+    "do",
+    "if",
+    "we",
+    "he",
+    "vs",
+    "per",
+    "get",
+    "gets",
+    "set",
+    "own",
+    "use",
+    "put",
+    "big",
+    "top",
+    "way",
+    "one",
+    "two",
+    "may",
+    "make",
+    "makes",
+    "ai",
     "发布",
     "推出",
     "上线",
@@ -191,7 +238,7 @@ _BARE_YEAR_RE = re.compile(r"^202\d$|^2030$")
 
 
 def _non_entity_tokens(title: str, entities: set[str]) -> set[str]:
-    """Return informative title tokens excluding entity tokens, family names, and bare years."""
+    """Return informative title tokens excluding entity tokens, family names, bare years, and short stopwords."""
     family_names = {_entity_family(e) for e in entities} | entities
     result: set[str] = set()
     for tok in tokenize(title):
@@ -199,6 +246,8 @@ def _non_entity_tokens(title: str, entities: set[str]) -> set[str]:
         if compact in family_names or tok.lower() in family_names:
             continue
         if _BARE_YEAR_RE.match(tok):
+            continue
+        if tok.isascii() and len(tok) < 3 and not any(ch.isdigit() for ch in tok):
             continue
         result.add(tok)
     return result
@@ -258,7 +307,10 @@ def event_similarity(a: RawItem, b: RawItem) -> float:
     entity_score = 0.0
     if overlap:
         if a.lang == b.lang:
-            if len(overlap_families) >= 2 and (len(extra_overlap) >= 1 or jaccard >= 0.22):
+            if len(overlap_families) >= 2 and (
+                len(extra_overlap) >= 2
+                or (len(extra_overlap) >= 1 and jaccard >= 0.25)
+            ):
                 entity_score = min(
                     0.86, 0.58 + 0.10 * len(overlap_families) + 0.25 * jaccard
                 )

@@ -48,7 +48,7 @@ jobs:
           WEEK_ID=$(python3 -c '
           import glob, os
           from datetime import date, datetime, timezone, timedelta
-          files = sorted(glob.glob("data/daily/*.json"))
+          files = sorted(glob.glob("data/daily/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json"))
           d = date.fromisoformat(os.path.basename(files[-1])[:-5]) if files else datetime.now(timezone(timedelta(hours=8))).date()
           y, w, _ = d.isocalendar()
           print(f"{y}-W{w:02d}")

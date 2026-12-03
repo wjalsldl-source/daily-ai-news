@@ -83,8 +83,9 @@ async def _fetch_single_feed(
             resp.raise_for_status()
             parsed = feedparser.parse(resp.content)
         except Exception as exc:
-            logger.warning("RSS source failed [%s]: %s", name, exc)
-            return name, [], str(exc)
+            err_msg = f"{type(exc).__name__}: {exc}".strip(": ")
+            logger.warning("RSS source failed [%s]: %s", name, err_msg)
+            return name, [], err_msg
 
     items: list[RawItem] = []
     for entry in parsed.entries[:max_items]:
@@ -179,7 +180,7 @@ async def fetch_rss_sources(
         results = await asyncio.gather(*tasks)
 
     for name, items, err in results:
-        if err:
+        if err is not None:
             errors[name] = err
         else:
             ok_count += 1
