@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>每日 AI 科技早茶 — 每日 AI 与科技早报</title>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --accent: #2563EB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 18px 64px; }
+  .hero {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 32px 28px;
+    margin-bottom: 24px;
+  }
+  .hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+  .hero p { color: #CBD5E1; font-size: 14.5px; margin-bottom: 18px; }
+  .rss-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .rss-bar code {
+    flex: 1;
+    min-width: 200px;
+    color: #BAE6FD;
+    font-size: 13px;
+    word-break: break-all;
+  }
+  .btn {
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    background: #38BDF8;
+    color: #0F172A;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  .btn.secondary {
+    background: #F1F5F9;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+  }
+  .player-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 22px;
+  }
+  .player-box h2 { font-size: 18px; margin-bottom: 6px; }
+  .player-box audio { width: 100%; margin: 12px 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .sec-title {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 24px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .news-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .news-card h3 { font-size: 17px; margin-bottom: 6px; }
+  .news-card h3 a { color: var(--ink); text-decoration: none; }
+  .news-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+  .meta { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  .one-liner {
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .news-card ul { padding-left: 18px; font-size: 14px; color: #334155; margin-bottom: 10px; }
+  .news-card li { margin-bottom: 4px; }
+  .note {
+    font-size: 13.5px;
+    background: #F8FAFC;
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: #1E293B;
+  }
+  .archive {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-top: 28px;
+  }
+  .archive-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid #F1F5F9;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .archive-row:last-child { border-bottom: none; }
+  .archive-links a { color: var(--accent); text-decoration: none; margin-left: 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>每日 AI 科技早茶</h1>
+    <p>每天 4 分钟，双人精讲全球 AI 大模型、开源前沿与硬核科技</p>
+    <div class="rss-bar">
+      <code id="rss-url">https://wjalsldl-source.github.io/daily-ai-news/podcast/feed.xml</code>
+      <button class="btn" onclick="copyRss()">复制播客 RSS 订阅地址</button>
+      <a class="btn secondary" href="podcast/feed.xml" target="_blank">查看 XML</a>
+    </div>
+  </header>
+
+  
+  <section class="player-box">
+    <h2>📅 2026-12-05 · 第 8 期｜台积电再砸千亿美元扩建美厂，Qwen 4 与 748B 模型单卡推理双双破局</h2>
+    <p style="font-size:14px;color:#475569;">早上好！今日硬核科技焦点密集：阿里开源端侧旗舰 Qwen4 并实现首日全生态覆盖，Axel Engine 实现单张 RTX 4090 运行 748B DeepSeek，而台积电与欧洲诸巨头则掀起新一轮全球算力与芯片军备竞赛。</p>
+    
+    <audio controls preload="metadata" src="episodes/2026-12-05/podcast.mp3"></audio>
+    
+    <div class="actions">
+      
+      <a class="btn" href="episodes/2026-12-05/poster.png" target="_blank">🖼 查看 / 保存今日早报高清长图</a>
+      
+      
+      <a class="btn secondary" href="episodes/2026-12-05/podcast.mp3" download>⬇ 下载今日播客 MP3</a>
+      
+    </div>
+  </section>
+
+  
+  <h2 class="sec-title">
+    <span class="dot" style="background:#2563EB;"></span>
+    AI 大模型与应用
+  </h2>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>Hugging Face Blog</strong>
+      
+      · 重要度 ★★★★★
+    </div>
+    <h3><a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">阿里开源端侧旗舰 Qwen4-35B-A3B：混合架构与原生百万上下文</a></h3>
+    
+    <div class="one-liner" style="background:#EFF6FF;color:#2563EB;">通义千问推出生产级下一代混合架构 MoE 模型，具备原生多模态与百万上下文能力。</div>
+    
+    <ul>
+      
+      <li>模型主参数约 35B，每个 Token 仅激活约 3.8B 参数，并包含约 20.5B 每层 n-gram 嵌入参数（总计约 56B），采用 Apache-2.0 协议开源。</li>
+      
+      <li>支持原生文本、图像和视频输入至文本输出，提供 1M Token 原生上下文窗口，采用 Gated DeltaNet 与稀疏注意力（QSA）混合层设计。</li>
+      
+      <li>上线首日即全面支持 transformers、llama.cpp、vLLM、SGLang、MLX 等主流推理部署框架，提供 GGUF、FP8 及 OMLX 等量化版本。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>以极低的激活参数量（3.8B）实现了多模态长文本推理，极大降低了本地端侧设备运行高性能大模型的算力门槛。</div>
+    
+    
+  </article>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>The Decoder</strong>
+      
+      · 重要度 ★★★★★
+    </div>
+    <h3><a href="https://the-decoder.com/black-forest-labs-launches-flux-3-1-image-with-three-second-1-megapixel-edits-starting-at-0-015/" target="_blank" rel="noopener">Black Forest Labs 发布 FLUX 3.1 Image：单张编辑仅需 3 秒起价 0.015 美元</a></h3>
+    
+    <div class="one-liner" style="background:#EFF6FF;color:#2563EB;">新一代图像生成与编辑模型发布，100万像素图编辑低至3秒，主打广告一致性。</div>
+    
+    <ul>
+      
+      <li>FLUX 3.1 Image 能在 3 秒内生成或编辑 100 万像素图像，并在 15 秒内处理高达 1600 万像素分辨率，外部基准排名提升 14 位。</li>
+      
+      <li>Fast 模式百万像素单张成本 1.5 美分，Quality 模式单张 3 美分，支持区域蒙版、精确色号与边界框物体定位，企业可微调并授权商用。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>大幅降低了多图参考和商业级精修的生成耗时与调用成本，为广告营销与多图角色/商品一致性落地带来高性价比方案。</div>
+    
+    
+  </article>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>Anthropic Research</strong>
+      
+      · 重要度 ★★★★
+    </div>
+    <h3><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">Anthropic 公布预训练 Loss 曲线：探讨衡量前沿模型能力的步调准则</a></h3>
+    
+    <div class="one-liner" style="background:#EFF6FF;color:#2563EB;">首席科学家公开 Loss 曲线响应 OpenAI，分析单凭预训练 Loss 设定安全红线的局限。</div>
+    
+    <ul>
+      
+      <li>Anthropic 首席科学家 Jared Kaplan 公开其预训练 Loss 曲线，回应 OpenAI 首席科学家关于使用 Loss 设定共同红线来约束前沿开发的倡议。</li>
+      
+      <li>指出仅靠 Loss 作为指标存在三大缺陷：忽视大规模强化学习（RL）带来的能力跃迁、容易被规避操控、且可能倒逼实验室向更具风险的 RL 阶段扩张。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>全球两大头部大模型实验室就 AI 安全边界和自适应防范机制展开实质技术对话，预示着行业在前沿模型评估指标上的博弈走向公开化。</div>
+    
+    
+  </article>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>Google AI Blog</strong>
+      
+      · 重要度 ★★★★
+    </div>
+    <h3><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener">Google Gemini API 推出会话中途动态指令更新与工具变更功能</a></h3>
+    
+    <div class="one-liner" style="background:#EFF6FF;color:#2563EB;">支持长会话中途更新系统指令和可用工具，且完全保留已有的 Prompt 缓存。</div>
+    
+    <ul>
+      
+      <li>Gemini API 通过 Interactions API 开启该功能预览，允许开发者在不失效缓存的前提下更新系统指令（System Instructions）或工具定义。</li>
+      
+      <li>彻底解决了多轮长期 Agent 对话中因规则、权限或可用工具动态调整导致必须重新读取全量上下文、进而推高延迟和成本的技术痛点。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>大幅优化了多轮自主 Agent 的上下文缓存利用率与调用成本，使复杂多阶段 Agent 的长期执行更加经济高效。</div>
+    
+    
+  </article>
+  
+  
+  <h2 class="sec-title">
+    <span class="dot" style="background:#059669;"></span>
+    开源与技术前沿
+  </h2>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>Hacker News</strong>
+      
+      · 重要度 ★★★★★
+    </div>
+    <h3><a href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090" target="_blank" rel="noopener">单张 RTX 4090 运行 748B DeepSeek-v4.1-Flash：Axel Engine 创下单卡壮举</a></h3>
+    
+    <div class="one-liner" style="background:#ECFDF5;color:#059669;">借助 468.1 GiB 主机内存，单张 24GB RTX 4090 成功跑通官方未重量化 748B 模型。</div>
+    
+    <ul>
+      
+      <li>使用单张激活的 24GB RTX 4090 与一颗 AMD EPYC 9534 处理器，在保留官方 FP8+MXFP4 原始精度下运行 748B 参数模型。</li>
+      
+      <li>引擎进程占用 468.1 GiB 主机 RAM，GPU 显存占用 22.7 GB，生成 6,862 Token 用时 91.61 秒，首字延迟 4.50 秒，解码速度达 78.76 tok/s。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>证明了通过超大主机内存与高效异构推理引擎的配合，消费级旗舰显卡也能承载超大规模 MoE 模型的高吞吐本地推理。</div>
+    
+    
+    <div class="note" style="margin-top:8px;background:#ECFDF5;color:#065F46;"><strong>🛠 开源/论文速评：</strong>解决了开发者无法在消费级单显卡环境下运行数百亿乃至上万亿参数 MoE 模型的痛点；相比多卡分布式集群极大降低了硬件部署门槛，但需要搭配配备近 500GB 内存的 EPYC 工作站，现阶段对极客和自建服务器开发者具备较强的实用验证价值。</div>
+    
+  </article>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>GitHub Trending</strong>
+      
+      · 重要度 ★★★★
+    </div>
+    <h3><a href="https://github.com/finiteloop/truss" target="_blank" rel="noopener">Bret Taylor 发起面向 Agent 编程的原型语言 Truss：重构代码形式化验证</a></h3>
+    
+    <div class="one-liner" style="background:#ECFDF5;color:#059669;">专为 AI Agent 编写软件而设计，将设计重点从人工编写的人机工程转向机器形式化验证。</div>
+    
+    <ul>
+      
+      <li>Truss 假设代码完全由 AI Agent 生成而非手工编写，不再追求人机编写便捷性，而是让 Agent 在生成时投入算力与推理来保证持久的正确性。</li>
+      
+      <li>核心原子单元为 Contract（契约），对数据结构、函数返回值、内存访问及状态更改等行为提供形式化验证，由不同 Provider 证明并实现契约。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>代表了软件工程范式的潜在根本转向：未来编程语言可能彻底放弃对人类书写习惯的妥协，全力服务于机器自验证与无 Bug 编译。</div>
+    
+    
+    <div class="note" style="margin-top:8px;background:#ECFDF5;color:#065F46;"><strong>🛠 开源/论文速评：</strong>解决了传统语言语法设计针对人类打字妥协、Agent 编写容易产生隐蔽 bug 与内存漏洞的痛点；相比 Rust 将形式化验证扩展到内存之外的更广行为；目前项目仍处于初期原型阶段（Prototype），适合语言设计者与 AI 智能体系统研究者尝鲜评估。</div>
+    
+  </article>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>Hacker News</strong>
+      
+      · 重要度 ★★★★
+    </div>
+    <h3><a href="https://github.com/weavon/weavon" target="_blank" rel="noopener">Rust 版 Pandoc 替代品 Weavon 发布：体积仅 9.3MB 提速高达 50 倍</a></h3>
+    
+    <div class="one-liner" style="background:#ECFDF5;color:#059669;">兼容 99.93% 测试用例的轻量化文档转换神器，无需 TeX 即可内嵌渲染 PDF。</div>
+    
+    <ul>
+      
+      <li>基于 Rust 实现，剥离后 ARM64 二进制文件仅 9.26 MB，在 1MB 输入测试中比 Pandoc 3.13 快 15.3 到 49.7 倍，通过了 99.93% 的基线测试。</li>
+      
+      <li>v0.2.0 版本新增内嵌 Rust PDF 渲染引擎无需安装 TeX，支持沙盒 WebAssembly 过滤器、MCP 协议集成以及 PyO3/Node-API 原生绑定。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>彻底消除了文档转换工具链庞大笨重的环境依赖（如巨大体积的 TeX 环境），并大幅提升流水线转换速度与 MCP 工具链集成能力。</div>
+    
+    
+    <div class="note" style="margin-top:8px;background:#ECFDF5;color:#065F46;"><strong>🛠 开源/论文速评：</strong>解决了现有 Pandoc 运行慢、依赖庞大（需数 GB TeX 才能导出 PDF）的长期痛点；相比原版实现了单文件极小体积和 15~50 倍提速；开发者现可通过一键脚本安装，直接无缝替代现有 `pandoc` 命令或通过 MCP 接入大模型工作流。</div>
+    
+  </article>
+  
+  
+  <h2 class="sec-title">
+    <span class="dot" style="background:#D97706;"></span>
+    硬件与前沿科技
+  </h2>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>TechCrunch AI</strong>
+      
+      · 重要度 ★★★★★
+    </div>
+    <h3><a href="https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/" target="_blank" rel="noopener">台积电宣布向亚利桑那晶圆厂追加1000亿美元投资</a></h3>
+    
+    <div class="one-liner" style="background:#FFFBEB;color:#D97706;">台积电启动第五座晶圆厂建设并追加千亿美元，在美总投资攀升至2650亿美元。</div>
+    
+    <ul>
+      
+      <li>台积电宣布对亚利桑那芯片制造基地追加1000亿美元投资，在美投资总额已从最初的120亿美元激增至2650亿美元。</li>
+      
+      <li>该声明在第五座晶圆厂奠基仪式上宣布，苹果、AMD、博通及高通 CEO 均到场站台，英伟达 CEO 黄仁勋缺席。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>苹果、高通等科技巨头对先进制程的迫切需求推动台积电加大在美制造布局，全球半导体制造供应链本地化进一步加速。</div>
+    
+    
+  </article>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>ServeTheHome</strong>
+      
+      · 重要度 ★★★★
+    </div>
+    <h3><a href="https://www.servethehome.com/amazon-ergo-1-1t-moe-model-running-on-the-8x-nvidia-gb10-cluster/" target="_blank" rel="noopener">亚马逊开源 1.1T MoE 模型 Ergo：在 8x NVIDIA GB10 集群完成推理实测</a></h3>
+    
+    <div class="one-liner" style="background:#FFFBEB;color:#D97706;">亚马逊推出开源权重模型 Ergo，激活参数 55B 并支持百万上下文，实测落地 GB10 集群。</div>
+    
+    <ul>
+      
+      <li>Amazon Ergo 拥有超过 1.1 万亿参数，采用混合专家架构，每个 Token 仅激活 55B 参数，支持高达 1M Token 的上下文窗口。</li>
+      
+      <li>模型因体积庞大无法装入单台 512GB Mac Studio，实测在有效容量近 1TB 的 8x NVIDIA GB10 集群上借助 Arm64 vLLM 实现顺畅推理。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>亚马逊大举进入万亿级开源权重模型竞争，尽管本地端侧难以运行，但为企业私有化部署和算力集群提供了全新开源主力选项。</div>
+    
+    
+  </article>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>The Decoder</strong>
+      
+      · 重要度 ★★★★
+    </div>
+    <h3><a href="https://the-decoder.com/eu-and-eight-major-corporations-launch-chip-and-industrial-ai-push-to-catch-up-with-the-us-and-china/" target="_blank" rel="noopener">欧盟联手 ASML、西门子等八大工业巨头启动芯片与工业 AI 追赶计划</a></h3>
+    
+    <div class="one-liner" style="background:#FFFBEB;color:#D97706;">欧盟委员会背书八项重点工程，成立芯片设计公司以追赶中美半导体与工业 AI 差距。</div>
+    
+    <ul>
+      
+      <li>欧盟委员会主席冯德莱恩联手 ASML、空中客车、宝马、爱立信、Mistral、诺基亚、SAP 和西门子 CEO 正式背书推进八项产业计划。</li>
+      
+      <li>已公开首个项目为工业界资助的芯片设计公司，预计 2028 年为汽车、航空航天、国防与机器人交付首批设计，目标在 2030-2035 年每年为欧洲经济增加高达 1500 亿欧元产出。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>欧洲传统制造巨头与领先半导体及 AI 公司深度结盟，试图在垂直工业与国防硬核场景中构建自主可控的软硬件生态。</div>
+    
+    
+  </article>
+  
+  
+  
+
+  
+  <section class="archive">
+    <h2 style="font-size:17px;margin-bottom:10px;">📚 往期早报归档</h2>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-05</strong> · 台积电再砸千亿美元扩建美厂，Qwen 4 与 748B 模型单卡推理双双破局</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-05/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-05/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-04</strong> · MiniMax 开源 2.74T 原生多模态 MoE，OpenAI 撤回 Cursor 封禁</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-04/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-04/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-03</strong> · 英伟达超算进军太空，DeepMind与微软重构大模型工程与智能体基座</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-03/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-03/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-02</strong> · Anthropic攻克格密码学猜想，NVIDIA太空AI服务器亮相</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-02/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-02/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-01</strong> · AI 双雄突发减速呼吁，Rust 重构英伟达驱动登顶 HN</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-01/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-01/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-11-30</strong> · Anthropic理论密码学获重大突破，黄仁勋国会听证直面近十亿算力走私案</span>
+      <span class="archive-links">
+        <a href="episodes/2026-11-30/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-11-30/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-11-29</strong> · 马斯克太空算力网获批，国产昇腾开源285B训练图纸</span>
+      <span class="archive-links">
+        <a href="episodes/2026-11-29/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-11-29/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-11-28</strong> · 谷歌提出3倍加速注意力架构，台积电推AI芯片设计套件</span>
+      <span class="archive-links">
+        <a href="episodes/2026-11-28/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-11-28/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+  </section>
+  
+
+  
+  <section class="archive">
+    <h2 style="font-size:17px;margin-bottom:10px;">🧭 每周深度周报</h2>
+    
+    <div class="archive-row">
+      <span><strong>2026-W48</strong> · AI算力全方位破局与架构跃迁，多智能体走向全自动工程</span>
+      <span class="archive-links">
+        <a href="weekly/2026-W48/poster.png" target="_blank">周报长图</a>
+        <a href="weekly/2026-W48/podcast.mp3" target="_blank">深度播客</a>
+      </span>
+    </div>
+    
+  </section>
+  
+</div>
+<script>
+function copyRss() {
+  const txt = document.getElementById("rss-url").textContent.trim();
+  navigator.clipboard.writeText(txt).then(() => alert("已复制播客 RSS 地址：\n" + txt));
+}
+</script>
+</body>
+</html>

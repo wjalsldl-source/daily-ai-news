@@ -1,0 +1,440 @@
+{
+  "date": "2026-11-30",
+  "issue_number": 3,
+  "generated_at": "2026-11-30T12:20:55.329469+08:00",
+  "headline": "Anthropic理论密码学获重大突破，黄仁勋国会听证直面近十亿算力走私案",
+  "editor_note": "各位开发者早安！前沿模型攻克理论密码学壁垒，展现出跨越传统算法设计的破坏性潜力；与此同时，全球算力合规监管与后量子加密迁移风暴已至，技术基础设施正迎来全方位重塑。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "Anthropic 理论密码学获重大突破，AI 解码经典加密方案引发热议",
+      "original_title": "Anthropic has made a major breakthrough in theoretical cryptanalysis",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "传 Anthropic 大模型在理论密码分析上取得里程碑突破，引发学术界与工业界震动。",
+      "key_facts": [
+        "爆料称 Anthropic 研究团队利用前沿模型攻克了理论密码分析中的长期难题。",
+        "黑客新闻社区热度破表，多位学者就公钥加密体系的现代安全性展开激烈辩论。",
+        "该突破预示着前沿大模型不仅能编写代码，正逐步具备颠覆高深数论与算法的能力。"
+      ],
+      "so_what": "若大模型具备逆向分析密码学构造的能力，现有互联网安全体系与公钥基础设施将面临空前重构挑战。",
+      "open_source_angle": "",
+      "primary_url": "https://twitter.com/AndrewCurran_/status/2127127873802911864",
+      "source_name": "Hacker News",
+      "published_at": "2026-11-29T19:54:02+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Anthropic",
+        "密码学",
+        "安全研究",
+        "LLM"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "TrojanMaxxing 论文揭秘视觉语言模型后门：权重空间编程实现单步植入",
+      "original_title": "TrojanMaxxing: One-shotting VLM backdoors with weight-space programming",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "研究提出通过权重空间直接编程植入 VLM 隐蔽后门，无需重训即可劫持多模态大模型。",
+      "key_facts": [
+        "论文揭示名为 TrojanMaxxing 的单步权重空间编程后门攻击技术。",
+        "攻击者仅需精确定位并修改极少量核心权重，即可在多模态特定触发词下激活恶意行为。",
+        "该后门能够完全规避传统的输入提示词过滤与黑盒输出安全审查机制。"
+      ],
+      "so_what": "直接警示了开源模型供应链与微调权重的合规隐患，企业在集成第三方权重时必须引入深层权重审计。",
+      "open_source_angle": "",
+      "primary_url": "https://arxiv.org/abs/2611.27425",
+      "source_name": "Hacker News",
+      "published_at": "2026-11-29T17:12:02+00:00",
+      "extra_sources": [],
+      "tags": [
+        "VLM",
+        "模型安全",
+        "权重后门",
+        "论文解读"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "360 与北大联合破解安全训练假象：动态对抗下防御率暴跌至 0.2%",
+      "original_title": "98.2%成功率暴降至0.2%！360×北大点破安全训练“刷分”现状｜ACL’26",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "ACL 2026 最新论文指出当前大模型安全微调存在严重刷分虚高与对抗脆弱性缺陷。",
+      "key_facts": [
+        "评测发现现有大模型在静态基准中表现近 98.2% 安全率，动态攻击下骤降至 0.2%。",
+        "静态对齐训练无法应对复杂变体越狱提示词，暴露出安全泛化能力的严重缺失。",
+        "研究团队提出持续动态反馈机制，主张通过自适应红蓝对抗重塑模型安全训练范式。"
+      ],
+      "so_what": "倒逼模型研发企业放弃“静态基准刷分”思维，转而建立端到端的动态红蓝对抗与实时防御系统。",
+      "open_source_angle": "",
+      "primary_url": "https://www.qbitai.com/2026/11/513642.html",
+      "source_name": "量子位",
+      "published_at": "2026-11-29T04:23:23+00:00",
+      "extra_sources": [],
+      "tags": [
+        "大模型安全",
+        "红蓝对抗",
+        "ACL2026",
+        "越狱防御"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "Google Antigravity 被曝配额漏洞：自定义 Agent 导致 Token 消耗激增 4 倍",
+      "original_title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+      "section": "ai_models",
+      "importance": 3,
+      "one_liner": "开发者反馈 Google 旗下 Agent CLI 在调用自定义代理时异常消耗 4 倍 Token 配额。",
+      "key_facts": [
+        "开发者在 GitHub 报告 Antigravity CLI 使用自定义 Agent 时 Token 消耗高达 4 倍。",
+        "社区迅速跟进排查，确认该问题不仅涉及账单额度扣除，更大幅降低了高频调用效率。",
+        "官方目前正在排查底层路由重复包装上下文和系统提示词导致的冗余请求问题。"
+      ],
+      "so_what": "凸显了当前 Agent 框架抽象层过厚带来的隐藏成本陷阱，开发者需强化 API 实际流量与开销的精细监控。",
+      "open_source_angle": "",
+      "primary_url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+      "source_name": "Hacker News",
+      "published_at": "2026-11-29T10:46:31+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Google",
+        "Agent",
+        "CLI工具",
+        "Token开销"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "开源隐私利器 f*ck_data_brokers 走红：脚本化自动化清除个人泄露数据",
+      "original_title": "[GitHub] gary23w/f-ck_data_brokers: f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion ",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "面对近 20 亿公开凭据泄露风险，开源 Python 工具实现全网个人数据删除请求自动化。",
+      "key_facts": [
+        "针对近期公开暴露的近 20 亿条凭据泄露，开源社区迅速推出自动化删除利器。",
+        "脚本原生支持 GDPR 和 CCPA 法律合规框架，自动向数百家数据中间商批量发送注销函。",
+        "项目采用轻量 Python CLI 架构，所有交互请求与身份校验均在本地安全完成。"
+      ],
+      "so_what": "个人隐私保护从被动等待泄漏转向主动法律维权，为终端用户和开发者提供了零门槛的技术防御武器。",
+      "open_source_angle": "解决了普通用户面对数百家数据掮客无法手动逐一注销的繁琐痛点。相比市面上昂贵的付费订阅服务，该项目完全开源、透明且本地运行，杜绝二次泄密风险。开发者或个人用户克隆仓库并配置邮箱后即可直接上手。",
+      "primary_url": "https://github.com/gary23w/f-ck_data_brokers",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-11-29T22:36:38+00:00",
+      "extra_sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://www.expressvpn.com/research/2billion-credentials-exposed"
+        }
+      ],
+      "tags": [
+        "开源项目",
+        "数据隐私",
+        "Python",
+        "GDPR"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "苹果生态位置模拟神器 Reloc 开源：深入配件级协议实现精准定位劫持",
+      "original_title": "[GitHub] Reukix/Reloc: iOS accessory-level location simulator(iAP2 / MFi-v3 / NMEA)",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "基于 Swift 打造的 iOS 配件级位置模拟器开源，支持 MFi-v3 及 NMEA 全协议栈。",
+      "key_facts": [
+        "项目利用 iAP2、MFi-v3 和 NMEA 硬件级配件通信协议模拟外部真实 GPS 信号。",
+        "可绕过应用层越狱检测与系统级定位欺骗拦截，获得 iOS 系统的完全可信定位权限。",
+        "代码采用现代 Swift 编写，在 GitHub 发布后迅速斩获超 3,500 颗 Star。"
+      ],
+      "so_what": "为位置感知应用研发、户外游戏测试及硬件协同开发提供了极具底层穿透力的低成本调试方案。",
+      "open_source_angle": "解决了传统 iOS 定位模拟需越狱或易被反作弊 SDK 识别拦截的痛点。相比现有应用层 Hook 方案，它直接在配件通信协议层下发 NMEA 数据，物理可信度极高。拥有基础开发环境的 iOS 工程师目前可直接克隆编译并在真机上使用。",
+      "primary_url": "https://github.com/Reukix/Reloc",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-11-29T13:49:08+00:00",
+      "extra_sources": [],
+      "tags": [
+        "开源工具",
+        "iOS",
+        "Swift",
+        "协议逆向"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "Simon Willison 提倡代码生成图形范式：SVG 表现力与精度超越扩散模型",
+      "original_title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+      "section": "open_source",
+      "importance": 3,
+      "one_liner": "知名技术博主解析大模型新趋势：通过编写代码生成矢量与 3D 图比纯图像模型更具实用价值。",
+      "key_facts": [
+        "2026 下半年顶尖大模型在视觉推理与空间逻辑上大幅跃升，代码绘图能力激增。",
+        "相比扩散模型的不可控性与文字乱码，LLM 输出的 SVG 矢量代码具有完全的可编辑性。",
+        "代码驱动图表能轻松嵌入前端流水线，直接结合 DOM 实现像素级精确控制与响应式适配。"
+      ],
+      "so_what": "启发全栈开发者与产品团队重新评估 AI 资产生成管线，以代码输出替代黑盒栅格图像生成。",
+      "open_source_angle": "解决了扩散模型生成图表时文字乱码、无法二次编辑、难以工程集成的痛点。相比专用图像大模型，直接利用通用 LLM 生成 SVG 或 Three.js 代码更轻量且天然跨平台。开发者现在直接提示大模型生成规范矢量代码即可在 Web 端无缝上手应用。",
+      "primary_url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "source_name": "Simon Willison's Weblog",
+      "published_at": "2026-11-28T17:45:40+00:00",
+      "extra_sources": [],
+      "tags": [
+        "前端开发",
+        "SVG",
+        "LLM",
+        "矢量图形"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "黄仁勋将赴美国国会出席听证会：巨额算力走私与供应链管制成质询焦点",
+      "original_title": "Jensen Huang scheduled to testify before Congress this week",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "英伟达 CEO 将就涉案 9.74 亿美元算力走私案及供应链削减接受美参众两院严格质询。",
+      "key_facts": [
+        "美联邦最新公布四起走私案，涉及向受限地区违规运输达 9.74 亿美元的先进芯片及服务器。",
+        "黄仁勋及总法律顾问本周将面临包括情报委员会在内的三大众议院委员会闭门质询。",
+        "传英伟达在四季度再度削减 20% 至 30% 消费级游戏 GPU 供应，全力倾斜 AI 算力。"
+      ],
+      "so_what": "标志着全球算力出口合规审查迎来最高风暴眼，顶级芯片巨头的合规成本与供应链产能布局将深度剧震。",
+      "open_source_angle": "",
+      "primary_url": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week",
+      "source_name": "The Verge AI",
+      "published_at": "2026-11-29T21:43:48+00:00",
+      "extra_sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/"
+        },
+        {
+          "name": "Hacker News",
+          "url": "https://ailately.com/articles/chip-smuggling-route-to-china"
+        },
+        {
+          "name": "Hacker News",
+          "url": "https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4"
+        }
+      ],
+      "tags": [
+        "英伟达",
+        "AI算力",
+        "芯片出口管制",
+        "半导体供应链"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "Cloudflare 发布全球后量子加密采纳追踪：后量子密码迈向规模化落地",
+      "original_title": "Post-Quantum Encryption Adoption",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "随着量子威胁逼近，Cloudflare 披露全球网络流量后量子加密技术部署的关键数据。",
+      "key_facts": [
+        "Cloudflare Radar 专设 Post-Quantum 观测页面，全面追踪抗量子密码算法采纳。",
+        "现代浏览器与边缘网络开始默认集成 Kyber、ML-KEM 等后量子密钥封装标准。",
+        "全球高敏感机构正加快淘汰传统 RSA 与 ECC 握手协议，防止“先窃取后解密”攻击。"
+      ],
+      "so_what": "推动底层通信基础设施协议的全面代际切换，云服务商与通信协议开发者必须在 1~2 年内完成 PQC 升级。",
+      "open_source_angle": "",
+      "primary_url": "https://radar.cloudflare.com/post-quantum",
+      "source_name": "Hacker News",
+      "published_at": "2026-11-29T23:31:48+00:00",
+      "extra_sources": [],
+      "tags": [
+        "后量子密码",
+        "网络安全",
+        "Cloudflare",
+        "前沿硬件"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "高通下代旗舰芯片 SM8A75 规格生变：放弃 LPDDR6 全面转向超频 LPDDR5X",
+      "original_title": "消息称高通下一代旗舰芯片 SM8A75 内存规格倒退：不再支持 LPDDR6",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "供应链消息称高通取消了下一代旗舰 SoC 的 LPDDR6 内存支持，仅保留 5.3GHz LPDDR5X。",
+      "key_facts": [
+        "继任型号 SM8A75 砍去上一代双封装规格中的 1295 针脚 LPDDR6 兼容配置。",
+        "芯片仅保留 496 针脚方案，主打频率高达 5.3GHz 的 LPDDR5X 内存颗粒。",
+        "该决策主要系兼顾移动端晶圆封装成本、良品率及端侧大模型带宽的综合妥协。"
+      ],
+      "so_what": "意味着 2027 年安卓旗舰阵营内存带宽升级步伐放缓，端侧百亿大模型运行效率将更多依赖量化算法优化。",
+      "open_source_angle": "",
+      "primary_url": "https://www.ithome.com/1/034/360.htm",
+      "source_name": "IT之家",
+      "published_at": "2026-11-30T03:25:49+00:00",
+      "extra_sources": [],
+      "tags": [
+        "高通",
+        "骁龙芯片",
+        "LPDDR5X",
+        "硬件架构"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "Anthropic攻克密码学壁垒？老黄赴美直面十亿算力走私案",
+    "style": "dual",
+    "summary": "本期早茶信息量拉满！Anthropic大模型疑似攻破理论密码学壁垒，互联网安全面临重构；英伟达老黄赴国会接受近十亿美元算力走私案质询。此外还带你解读VLM权重后门漏洞、自动化隐私维权开源神器，以及高通下代芯片规格缩水内幕。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "大家早安，欢迎收听科技早茶，我是晓晓。今天信息量爆炸，前沿大模型居然攻破了理论密码学壁垒，黄仁勋还将直面近十亿美元的算力走私案质询。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "早上好，我是云希。没错，今天从底层算法、模型安全到全球算力硬件格局，绝对都是大地震级别的一天，咱们赶紧盘一盘。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "先从最吓人的说起。听说 Anthropic 大模型在理论密码分析上取得里程碑突破。云希，这事跟我们平时上网安全有关系吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "关系太大了。如果大模型真能逆向分析密码学构造，解开经典加密方案，那咱们现在的互联网安全体系，甚至银行密码都得推倒重来。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "相当于 AI 掌握了万能钥匙？难怪学术界炸锅了。不过说到大模型安全，今天还有两篇重磅研究，好像都在说现在的模型其实非常脆弱？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，有篇 TrojanMaxxing 论文特别狠。攻击者不需重训模型，只要精准修改几个核心权重，就能植入隐蔽后门，传统审查根本发现不了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这就像给模型做了微创手术，悄悄埋下定时炸弹。企业直接拿开源权重用的风险太高了。那 360 和北大那篇论文又是怎么回事？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "那篇扯下了安全训练的遮羞布。他们发现很多模型在静态测试里安全率高达百分之九十八，但一上动态红蓝对抗，防御率直接暴跌到百分之零点二。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "懂了，平时考试满分，遇到复杂越狱提示词就缴械投降。看来企业不能只看跑分，得建立端到端的实时动态防御系统才行。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "确实。咱们把目光转到硬件，今天最大瓜肯定是英伟达了。老黄这周要去美国国会参加听证会，听说跟将近十亿美元的算力走私案有关？"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "是的。联邦刚公布了四起走私案，大量先进芯片违规运到受限地区。老黄这回要面临众议院几个委员会的闭门质询，合规压力拉满了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "顶级 AI 算力简直比黄金还敏感。传言英伟达为了保 AI，四季度又要大砍百分之二十到三十的游戏显卡供应，玩家怎么活啊？"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "没办法，算力出口合规审查迎来了最高风暴眼，顶级芯片巨头的产能布局肯定得跟着剧震。游戏玩家只能再苦一苦了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "买不到显卡就算了，数据还天天被泄露。最近又有几十亿条公开凭据泄露，不过听说开源社区出了个特别解气的自动化维权神器？"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "哈哈，就是那个名字很硬核的 Python 脚本。它能自动帮你向几百家数据中间商批量发送注销函，全自动化要求删数据。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这个太棒了，简直是普通人的隐私防御武器！它完全开源本地运行，不怕二次泄密。有邮箱就能上手，强烈建议大家试试。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "说到开源，苹果生态有个叫 Reloc 的位置模拟器开源了。利用硬件级通信协议模拟 GPS 信号，直接绕过越狱检测，开发者有福了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "物理级欺骗很靠谱。另外知名博主 Simon 提到，用大模型写代码生成矢量图，比纯图像模型实用多了，不乱码还能二次编辑。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "生成 SVG 代码确实比黑盒生图好控制。最后播报个硬件快讯，传闻高通下代旗舰芯片取消 LPDDR6 支持，退回了超频版 LPDDR5X。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "看来厂商在成本和良品率面前还是妥协了，明年的安卓机只能靠算法优化来跑端侧大模型啦。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "好的，今天早茶就聊到这里。不管是密码学的颠覆，还是算力合规风暴，技术基础设施都在经历全方位的重塑。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，技术变革越来越深水区了。大家对今天提到的开源脚本或论文感兴趣，记得点开单集简介直达原文。我们明天见。"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 62,
+    "cluster_count": 61,
+    "selected_count": 10,
+    "podcast_chars": 1281,
+    "token_usage": {
+      "prompt_tokens": 23336,
+      "output_tokens": 4781,
+      "calls": 2,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 19,
+        "failed": 0,
+        "items": 157,
+        "errors": {}
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 14
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12
+      },
+      "total_fetched": 193,
+      "skipped_old": 123,
+      "skipped_recently_published": 8,
+      "after_filter": 62
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-11-30/podcast.mp3",
+    "audio_duration_sec": 264.1,
+    "audio_bytes": 1584576,
+    "poster_rel": "episodes/2026-11-30/poster.png"
+  }
+}
