@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import html
 import logging
 from typing import Any
@@ -217,20 +218,63 @@ async def _send_pushplus(
     if settings.pushplus_topic:
         payload["topic"] = settings.pushplus_topic
 
+    last_err: Exception | None = None
     async with httpx.AsyncClient(timeout=httpx.Timeout(25.0)) as client:
-        resp = await client.post(_PUSHPLUS_SEND_URL, json=payload)
-        resp.raise_for_status()
-        data = resp.json()
+        for attempt in range(1, 4):
+            try:
+                resp = await client.post(_PUSHPLUS_SEND_URL, json=payload)
+                if resp.status_code in (429, 500, 502, 503, 504) and attempt < 3:
+                    wait_s = 2.0 * attempt
+                    logger.warning(
+                        "PushPlus HTTP %d (attempt %d/3), retrying in %.1fs...",
+                        resp.status_code,
+                        attempt,
+                        wait_s,
+                    )
+                    await asyncio.sleep(wait_s)
+                    continue
 
-    if int(data.get("code") or 0) != 200:
-        raise RuntimeError(f"PushPlus send failed: {data}")
+                resp.raise_for_status()
+                data = resp.json()
+                code = int(data.get("code") or 0)
+                if code == 200:
+                    return {
+                        "mode": "pushplus",
+                        "channel": settings.pushplus_channel,
+                        "msg": data.get("msg"),
+                        "data": data.get("data"),
+                    }
 
-    return {
-        "mode": "pushplus",
-        "channel": settings.pushplus_channel,
-        "msg": data.get("msg"),
-        "data": data.get("data"),
-    }
+                if code in (429, 500, 502, 503, 504, 999) and attempt < 3:
+                    wait_s = 2.0 * attempt
+                    logger.warning(
+                        "PushPlus transient error code=%d (attempt %d/3), retrying in %.1fs...",
+                        code,
+                        attempt,
+                        wait_s,
+                    )
+                    await asyncio.sleep(wait_s)
+                    continue
+
+                raise RuntimeError(f"PushPlus send failed: {data}")
+            except httpx.RequestError as exc:
+                last_err = exc
+                if attempt < 3:
+                    wait_s = 2.0 * attempt
+                    logger.warning(
+                        "PushPlus request error (%s: %s, attempt %d/3), retrying in %.1fs...",
+                        type(exc).__name__,
+                        exc,
+                        attempt,
+                        wait_s,
+                    )
+                    await asyncio.sleep(wait_s)
+                    continue
+                raise RuntimeError(
+                    f"PushPlus send failed after 3 attempts ({type(exc).__name__}: {exc})"
+                ) from exc
+
+    raise RuntimeError(f"PushPlus send exhausted retries: {last_err}")
 
 
 async def push_daily_to_pushplus(

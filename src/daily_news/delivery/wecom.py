@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import html
 import logging
 from pathlib import Path
 from typing import Any
@@ -42,17 +43,25 @@ def split_utf8_chunks(text: str, max_bytes: int = 1950) -> list[str]:
     return chunks
 
 
+def _esc(text: str) -> str:
+    return html.escape(text or "", quote=False)
+
+
+def _esc_href(url: str) -> str:
+    return html.escape(url or "", quote=True)
+
+
 def format_daily_for_personal_wechat(digest: DailyDigest, settings: Settings) -> str:
     """Format daily digest as WeCom App `text` (renders clickable <a> links inside Personal WeChat!)."""
     audio_dur = float(digest.assets.get("audio_duration_sec") or 0)
     dur_str = format_duration_mmss(audio_dur) if audio_dur > 0 else "约4分钟"
 
     lines = [
-        f"☀️ AI 与科技早报｜{digest.date}（第{digest.issue_number}期）",
-        f"【{digest.headline}】",
+        f"☀️ AI 与科技早报｜{_esc(digest.date)}（第{digest.issue_number}期）",
+        f"【{_esc(digest.headline)}】",
     ]
     if digest.editor_note:
-        lines.append(digest.editor_note)
+        lines.append(_esc(digest.editor_note))
     lines.append("")
 
     for sec_key in SECTION_ORDER:
@@ -60,23 +69,27 @@ def format_daily_for_personal_wechat(digest: DailyDigest, settings: Settings) ->
         if not sec_items:
             continue
         meta = SECTION_META[sec_key]
-        lines.append(f"▍{meta['title']}")
+        lines.append(f"▍{_esc(meta['title'])}")
         for it in sec_items:
             stars = "★" * min(5, max(1, it.importance))
-            lines.append(f"• {it.title_zh} ({stars})")
+            lines.append(f"• {_esc(it.title_zh)} ({stars})")
             if it.one_liner:
-                lines.append(f"  {it.one_liner}")
-            lines.append(f'  👉 <a href="{it.primary_url}">原文：{it.source_name}</a>')
+                lines.append(f"  {_esc(it.one_liner)}")
+            lines.append(
+                f'  👉 <a href="{_esc_href(it.primary_url)}">原文：{_esc(it.source_name)}</a>'
+            )
         lines.append("")
 
     base = settings.clean_public_base_url
     if base and "example.github.io" not in base:
         lines.append(
-            f'🎧 双人早茶播客（{dur_str}）：<a href="{base}/">在线收听 &amp; 完整网页版</a>'
+            f'🎧 双人早茶播客（{_esc(dur_str)}）：<a href="{_esc_href(base + "/")}">在线收听 &amp; 完整网页版</a>'
         )
-        lines.append(f'📡 播客 RSS：<a href="{base}/podcast/feed.xml">订阅地址</a>')
+        lines.append(
+            f'📡 播客 RSS：<a href="{_esc_href(base + "/podcast/feed.xml")}">订阅地址</a>'
+        )
     else:
-        lines.append(f"🎧 今日双人播客（{dur_str}）与高清早报长图已同步生成（见下图👇）")
+        lines.append(f"🎧 今日双人播客（{_esc(dur_str)}）与高清早报长图已同步生成（见下图👇）")
 
     return "\n".join(lines).strip()
 
@@ -112,26 +125,57 @@ def format_daily_for_webhook_markdown(digest: DailyDigest, settings: Settings) -
 
 def format_weekly_for_personal_wechat(weekly: WeeklyDigest, settings: Settings) -> str:
     lines = [
-        f"🧭 AI 与科技深度周报｜{weekly.week_id}",
-        f"【{weekly.headline}】",
-        f"周期：{weekly.date_range}",
-        weekly.overview,
+        f"🧭 AI 与科技深度周报｜{_esc(weekly.week_id)}",
+        f"【{_esc(weekly.headline)}】",
+        f"周期：{_esc(weekly.date_range)}",
+        _esc(weekly.overview),
         "",
         "▍本周 3 大核心趋势",
     ]
     for idx, t in enumerate(weekly.top_trends, start=1):
-        lines.append(f"{idx}. {t.title}：{t.summary}")
+        lines.append(f"{idx}. {_esc(t.title)}：{_esc(t.summary)}")
 
     if weekly.must_see_projects:
         lines.append("")
         lines.append("▍本周必看开源项目 / 论文")
         for idx, p in enumerate(weekly.must_see_projects[:5], start=1):
-            lines.append(f'{idx}. <a href="{p.url}">{p.title}</a> — {p.why_notable}')
+            lines.append(
+                f'{idx}. <a href="{_esc_href(p.url)}">{_esc(p.title)}</a> — {_esc(p.why_notable)}'
+            )
 
     base = settings.clean_public_base_url
     if base and "example.github.io" not in base:
         lines.append("")
-        lines.append(f'🎧 <a href="{base}/">收听周末深度播客 &amp; 查看周报长图</a>')
+        lines.append(
+            f'🎧 <a href="{_esc_href(base + "/")}">收听周末深度播客 &amp; 查看周报长图</a>'
+        )
+    return "\n".join(lines).strip()
+
+
+def format_weekly_for_webhook_markdown(weekly: WeeklyDigest, settings: Settings) -> str:
+    """Format weekly digest as WeCom Group Bot Markdown (without raw HTML <a> tags)."""
+    lines = [
+        f"## 🧭 AI 与科技深度周报｜{weekly.week_id}",
+        f"> **{weekly.headline}**（{weekly.date_range}）",
+        weekly.overview,
+        "",
+        "### 🔥 本周 3 大核心趋势",
+    ]
+    for idx, t in enumerate(weekly.top_trends, start=1):
+        lines.append(f"{idx}. **{t.title}**：{t.summary}")
+
+    if weekly.must_see_projects:
+        lines.append("")
+        lines.append("### 🛠 本周必看开源项目 / 论文")
+        for idx, p in enumerate(weekly.must_see_projects[:5], start=1):
+            lines.append(f"{idx}. **[{p.title}]({p.url})** — {p.why_notable}")
+
+    base = settings.clean_public_base_url
+    if base and "example.github.io" not in base:
+        lines.append("")
+        lines.append(
+            f"🎧 [收听周末深度播客 & 查看周报长图]({base}/) ｜ 📡 [播客 RSS]({base}/podcast/feed.xml)"
+        )
     return "\n".join(lines).strip()
 
 
@@ -282,15 +326,15 @@ async def push_weekly_to_wecom(
     settings: Settings,
 ) -> dict[str, Any]:
     results: dict[str, Any] = {"pushed": False, "channels": []}
-    text_body = format_weekly_for_personal_wechat(weekly, settings)
-
     if settings.has_wecom_app:
+        text_body = format_weekly_for_personal_wechat(weekly, settings)
         res = await _push_via_wecom_app(settings, text_body, poster_path)
         results["channels"].append(res)
         results["pushed"] = True
 
     if settings.has_wecom_webhook:
-        res = await _push_via_webhook(settings.wecom_webhook_url, text_body, poster_path)
+        md_body = format_weekly_for_webhook_markdown(weekly, settings)
+        res = await _push_via_webhook(settings.wecom_webhook_url, md_body, poster_path)
         results["channels"].append(res)
         results["pushed"] = True
 

@@ -23,6 +23,22 @@ _USER_AGENT = (
 )
 _TAG_RE = re.compile(r"<[^>]+>")
 _SPACE_RE = re.compile(r"\s+")
+_ROUNDUP_TITLE_RE = re.compile(
+    r"(?:极客早知道|派早报|少数派早报|爱范儿早报|8点1氪|氪星晚报|科技早报|每日早报|"
+    r"(?:^|[｜|【\[\s])(?:早报|晚报|日报)(?:[｜|:：】\]\s]|$))"
+)
+
+
+def is_roundup_title(title: str) -> bool:
+    """Return True for multi-story digest/roundup posts that pack unrelated news items."""
+    t = (title or "").strip()
+    if not t:
+        return False
+    if _ROUNDUP_TITLE_RE.search(t):
+        return True
+    if t.count("；") >= 2:
+        return True
+    return False
 
 
 def clean_html_text(raw: str, max_len: int = 500) -> str:
@@ -91,7 +107,7 @@ async def _fetch_single_feed(
     for entry in parsed.entries[:max_items]:
         title = clean_html_text(str(entry.get("title", "")), max_len=240)
         link = str(entry.get("link", "")).strip()
-        if not title or not link:
+        if not title or not link or is_roundup_title(title):
             continue
 
         raw_summary = entry.get("summary") or entry.get("description") or ""

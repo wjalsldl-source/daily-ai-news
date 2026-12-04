@@ -93,6 +93,9 @@ jobs:
             mkdir -p site
             git archive origin/pages-assets | tar -x -C site
           fi
+          if [ "${{ steps.guard.outputs.skip_build }}" != "true" ] && [ -d site/weekly ]; then
+            ls -1d site/weekly/* 2>/dev/null | grep -v "/${{ steps.guard.outputs.week_id }}$" | sort -r | tail -n +26 | xargs -r rm -rf
+          fi
 
       - name: Run weekly digest pipeline (build before Pages deploy)
         if: steps.guard.outputs.skip_build != 'true'

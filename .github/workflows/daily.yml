@@ -88,6 +88,10 @@ jobs:
             mkdir -p site
             git archive origin/pages-assets | tar -x -C site
           fi
+          TODAY=$(TZ=Asia/Shanghai date +'%Y-%m-%d')
+          if [ "${{ steps.guard.outputs.skip_build }}" != "true" ] && [ -d site/episodes ]; then
+            ls -1d site/episodes/* 2>/dev/null | grep -v "/${TODAY}$" | sort -r | tail -n +45 | xargs -r rm -rf
+          fi
 
       - name: Run daily news pipeline (build before Pages deploy)
         if: steps.guard.outputs.skip_build != 'true'

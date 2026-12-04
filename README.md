@@ -80,7 +80,7 @@ Copy-Item .env.example .env
   1. 将本项目推送到你的 GitHub 仓库（公开仓库可免费启用 GitHub Pages）。
   2. 在 GitHub 仓库 → **Settings → Pages**，将 Source 选为 **GitHub Actions**。
   3. 在 **Settings → Secrets and variables → Actions** 中添加 Secrets：`GEMINI_API_KEY`（以及可选的 `WECOM_CORP_ID` / `WECOM_AGENT_ID` / `WECOM_SECRET`）。
-  4. 已内置 [.github/workflows/daily.yml](.github/workflows/daily.yml)（每天早 07:35 北京时间）和 [.github/workflows/weekly.yml](.github/workflows/weekly.yml)（每周日晚 20:00）。
+  4. 已内置 [.github/workflows/daily.yml](.github/workflows/daily.yml) 与 [.github/workflows/weekly.yml](.github/workflows/weekly.yml)（支持 `workflow_dispatch`，推荐配合 Google Cloud Scheduler 每天北京时间 `07:30` 与每周日晚 `20:00` 准点触发，彻底告别 GitHub 内置 cron 排队延迟）。
   5. 你的播客订阅地址就是：
      `https://<你的GitHub用户名>.github.io/<仓库名>/podcast/feed.xml`
 - **方式 2：Google Cloud Run Jobs + Cloud Scheduler（吃满每月 \$10 额度）**

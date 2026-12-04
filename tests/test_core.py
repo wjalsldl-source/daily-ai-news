@@ -572,3 +572,141 @@ def test_article_parser_skip_stack_isolation() -> None:
     assert "Header nav promo" not in text
     assert "reduces GPU memory usage by 38 percent" in text
     assert "reproducible benchmark scripts" in text
+
+
+def test_pushplus_retries_on_transient_failure(monkeypatch) -> None:
+    import asyncio
+    import httpx
+    from daily_news.delivery.pushplus import _send_pushplus
+
+    settings = load_settings()
+    settings.pushplus_token = "dummy_token"
+    calls = {"n": 0}
+
+    async def _fast_sleep(_sec: float) -> None:
+        return None
+
+    async def _flaky_post(self, url, **kwargs):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise httpx.ReadTimeout("")
+        if calls["n"] == 2:
+            return httpx.Response(502, request=httpx.Request("POST", url))
+        return httpx.Response(
+            200,
+            json={"code": 200, "msg": "请求成功", "data": "msg_001"},
+            request=httpx.Request("POST", url),
+        )
+
+    monkeypatch.setattr(asyncio, "sleep", _fast_sleep)
+    monkeypatch.setattr(httpx.AsyncClient, "post", _flaky_post)
+    res = asyncio.run(
+        _send_pushplus(settings=settings, title="Test", html_content="<p>Hi</p>")
+    )
+    assert calls["n"] == 3
+    assert res["data"] == "msg_001"
+
+
+def test_podcast_rss_skips_pruned_local_mp3(tmp_path: Path) -> None:
+    settings = load_settings()
+    settings.site_dir = tmp_path / "site"
+    settings.public_base_url = "https://demo.github.io/daily-ai-news"
+
+    kept_mp3 = settings.site_dir / "episodes" / "2026-12-04" / "podcast.mp3"
+    kept_mp3.parent.mkdir(parents=True, exist_ok=True)
+    kept_mp3.write_bytes(b"ID3dummy")
+
+    def _mk_digest(dt: str, num: int) -> DailyDigest:
+        return DailyDigest(
+            date=dt,
+            issue_number=num,
+            generated_at=f"{dt}T07:33:00+08:00",
+            headline=f"Headline {dt}",
+            editor_note="Note",
+            items=[],
+            podcast_script=PodcastScript(title=f"Ep {dt}", style="dual", summary="S", turns=[]),
+            assets={
+                "audio_rel": f"episodes/{dt}/podcast.mp3",
+                "audio_duration_sec": 120.0,
+                "audio_bytes": 500000,
+                "poster_rel": f"episodes/{dt}/poster.png",
+            },
+        )
+
+    feed_out = settings.site_dir / "podcast" / "feed.xml"
+    build_podcast_rss(
+        [_mk_digest("2026-12-04", 46), _mk_digest("2026-10-15", 1)],
+        [],
+        feed_out,
+        settings,
+    )
+    xml_text = feed_out.read_text(encoding="utf-8")
+    assert "daily-2026-12-04" in xml_text
+    assert "daily-2026-10-15" not in xml_text
+    assert "episodes/2026-12-04/poster.png" not in xml_text  # poster file not created on disk
+
+
+def test_roundup_title_filter() -> None:
+    from daily_news.collectors.rss import is_roundup_title
+
+    assert is_roundup_title("MiniMax M4 旗舰模型发布；DeepSeek 发布开源 AI 风险管控文件；ChatGPT 周活超 12 亿｜极客早知道") is True
+    assert is_roundup_title("派早报：PICO 发布旗舰 MR 头显 Space Pro 等") is True
+    assert is_roundup_title("早报｜防范量子计算破解密码/MiniMax M4发布") is True
+    assert is_roundup_title("DeepSeek 发布开源 AI 风险管控文件") is False
+    assert is_roundup_title("TorchCodec 1.0: The Media Layer of PyTorch") is False
+
+
+def test_wecom_escaping_and_weekly_markdown() -> None:
+    from daily_news.delivery.wecom import format_weekly_for_webhook_markdown
+    from daily_news.models import WeeklyDigest, WeeklyProject, WeeklyTrend
+
+    settings = load_settings()
+    settings.public_base_url = "https://demo.github.io/daily-ai-news"
+
+    digest = DailyDigest(
+        date="2026-12-04",
+        issue_number=7,
+        generated_at="2026-12-04T07:33:00+08:00",
+        headline="R&D <12KB> Engine & Tools",
+        editor_note="Fast & clean",
+        items=[
+            CuratedItem(
+                id="n01",
+                title_zh="Rust <1.2MB> & MCP 引擎",
+                original_title="Forma",
+                section="open_source",
+                importance=5,
+                one_liner="A & B < C",
+                key_facts=["F1"],
+                so_what="SW",
+                primary_url="https://github.com/example/forma?a=1&b=2",
+                source_name="GitHub & HN",
+            )
+        ],
+        podcast_script=PodcastScript(title="T", style="dual", summary="S", turns=[]),
+    )
+    personal_txt = format_daily_for_personal_wechat(digest, settings)
+    assert "Rust &lt;1.2MB&gt; &amp; MCP 引擎" in personal_txt
+    assert '<a href="https://github.com/example/forma?a=1&amp;b=2">原文：GitHub &amp; HN</a>' in personal_txt
+
+    weekly = WeeklyDigest(
+        week_id="2026-W49",
+        date_range="2026-11-30 ~ 2026-12-06",
+        generated_at="2026-12-06T20:00:00+08:00",
+        headline="Weekly Headline",
+        overview="Weekly overview",
+        top_trends=[WeeklyTrend(title="Trend 1", summary="Summary 1")],
+        must_see_projects=[
+            WeeklyProject(
+                title="Forma",
+                url="https://github.com/wrong-nebula/forma",
+                why_notable="1.7MB Rust 3D engine",
+                how_to_use="cargo install",
+            )
+        ],
+        next_week_watch=["Watch 1"],
+        podcast_script=PodcastScript(title="WT", style="dual", summary="WS", turns=[]),
+    )
+    wk_md = format_weekly_for_webhook_markdown(weekly, settings)
+    assert "<a href=" not in wk_md
+    assert "[Forma](https://github.com/wrong-nebula/forma)" in wk_md

@@ -44,7 +44,29 @@ def _join_public_url(base_url: str, rel_path: str) -> str:
     return f"{base_url.rstrip('/')}/{clean_rel}"
 
 
-def _daily_show_notes(digest: DailyDigest, base_url: str) -> str:
+def _is_inside_dir(target: Path, parent: Path) -> bool:
+    try:
+        target.resolve().relative_to(parent.resolve())
+        return True
+    except ValueError:
+        return False
+
+
+def _asset_exists(site_dir: Path, rel_path: str, verify_local: bool) -> bool:
+    if not rel_path:
+        return False
+    if not verify_local:
+        return True
+    return (site_dir / rel_path.lstrip("/")).is_file()
+
+
+def _daily_show_notes(
+    digest: DailyDigest,
+    base_url: str,
+    *,
+    site_dir: Path | None = None,
+    verify_local: bool = False,
+) -> str:
     lines: list[str] = []
     if digest.podcast_script.summary:
         lines.append(digest.podcast_script.summary)
@@ -60,14 +82,22 @@ def _daily_show_notes(digest: DailyDigest, base_url: str) -> str:
             lines.append(f"   亮点：{it.one_liner}")
         lines.append(f"   原文（{it.source_name}）：{it.primary_url}")
 
-    poster_rel = digest.assets.get("poster_rel")
-    if poster_rel:
+    poster_rel = str(digest.assets.get("poster_rel") or "")
+    if poster_rel and (
+        site_dir is None or _asset_exists(site_dir, poster_rel, verify_local)
+    ):
         lines.append("")
-        lines.append(f"高清早报长图：{_join_public_url(base_url, str(poster_rel))}")
+        lines.append(f"高清早报长图：{_join_public_url(base_url, poster_rel)}")
     return "\n".join(lines)
 
 
-def _weekly_show_notes(weekly: WeeklyDigest, base_url: str) -> str:
+def _weekly_show_notes(
+    weekly: WeeklyDigest,
+    base_url: str,
+    *,
+    site_dir: Path | None = None,
+    verify_local: bool = False,
+) -> str:
     lines = [weekly.overview, "", "【本周 3 大核心趋势】"]
     for idx, t in enumerate(weekly.top_trends, start=1):
         lines.append(f"{idx}. {t.title}：{t.summary}")
@@ -78,10 +108,12 @@ def _weekly_show_notes(weekly: WeeklyDigest, base_url: str) -> str:
         for idx, p in enumerate(weekly.must_see_projects, start=1):
             lines.append(f"{idx}. {p.title} - {p.why_notable} ({p.url})")
 
-    poster_rel = weekly.assets.get("poster_rel")
-    if poster_rel:
+    poster_rel = str(weekly.assets.get("poster_rel") or "")
+    if poster_rel and (
+        site_dir is None or _asset_exists(site_dir, poster_rel, verify_local)
+    ):
         lines.append("")
-        lines.append(f"周报长图：{_join_public_url(base_url, str(poster_rel))}")
+        lines.append(f"周报长图：{_join_public_url(base_url, poster_rel)}")
     return "\n".join(lines)
 
 
@@ -90,7 +122,7 @@ def build_podcast_rss(
     weekly_digests: list[WeeklyDigest],
     output_path: Path,
     settings: Settings,
-    max_episodes: int = 60,
+    max_episodes: int = 45,
 ) -> Path:
     """Build an Apple Podcasts / Xiaoyuzhou / Pocket Casts compliant RSS 2.0 XML."""
     base_url = settings.clean_public_base_url
@@ -135,11 +167,12 @@ def build_podcast_rss(
     cat = ET.SubElement(channel, f"{{{_ITUNES_NS}}}category", {"text": "Technology"})
     ET.SubElement(cat, f"{{{_ITUNES_NS}}}category", {"text": "Tech News"})
 
-    # Combine daily and weekly episodes that have generated MP3s
+    # Combine daily and weekly episodes whose MP3s are available
+    verify_local = _is_inside_dir(output_path, settings.site_dir)
     entries: list[tuple[str, dict[str, Any]]] = []
     for d in daily_digests:
         audio_rel = str(d.assets.get("audio_rel") or "")
-        if not audio_rel:
+        if not _asset_exists(settings.site_dir, audio_rel, verify_local):
             continue
         entries.append(
             (
@@ -148,7 +181,12 @@ def build_podcast_rss(
                     "guid": f"daily-{d.date}",
                     "title": d.podcast_script.title or f"第{d.issue_number}期｜{d.headline}",
                     "summary": d.podcast_script.summary or d.editor_note,
-                    "description": _daily_show_notes(d, base_url),
+                    "description": _daily_show_notes(
+                        d,
+                        base_url,
+                        site_dir=settings.site_dir,
+                        verify_local=verify_local,
+                    ),
                     "pub_date": _rfc2822(d.generated_at, d.date),
                     "audio_url": _join_public_url(base_url, audio_rel),
                     "audio_bytes": int(d.assets.get("audio_bytes") or 0),
@@ -163,7 +201,7 @@ def build_podcast_rss(
 
     for w in weekly_digests:
         audio_rel = str(w.assets.get("audio_rel") or "")
-        if not audio_rel:
+        if not _asset_exists(settings.site_dir, audio_rel, verify_local):
             continue
         entries.append(
             (
@@ -172,7 +210,12 @@ def build_podcast_rss(
                     "guid": f"weekly-{w.week_id}",
                     "title": f"【周末深度】{w.podcast_script.title or w.headline}",
                     "summary": w.podcast_script.summary or w.overview,
-                    "description": _weekly_show_notes(w, base_url),
+                    "description": _weekly_show_notes(
+                        w,
+                        base_url,
+                        site_dir=settings.site_dir,
+                        verify_local=verify_local,
+                    ),
                     "pub_date": _rfc2822(w.generated_at),
                     "audio_url": _join_public_url(base_url, audio_rel),
                     "audio_bytes": int(w.assets.get("audio_bytes") or 0),
