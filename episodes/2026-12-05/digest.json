@@ -1,0 +1,430 @@
+{
+  "date": "2026-12-05",
+  "issue_number": 8,
+  "generated_at": "2026-12-05T07:32:46.874086+08:00",
+  "headline": "台积电再砸千亿美元扩建美厂，Qwen 4 与 748B 模型单卡推理双双破局",
+  "editor_note": "早上好！今日硬核科技焦点密集：阿里开源端侧旗舰 Qwen4 并实现首日全生态覆盖，Axel Engine 实现单张 RTX 4090 运行 748B DeepSeek，而台积电与欧洲诸巨头则掀起新一轮全球算力与芯片军备竞赛。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "阿里开源端侧旗舰 Qwen4-35B-A3B：混合架构与原生百万上下文",
+      "original_title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "通义千问推出生产级下一代混合架构 MoE 模型，具备原生多模态与百万上下文能力。",
+      "key_facts": [
+        "模型主参数约 35B，每个 Token 仅激活约 3.8B 参数，并包含约 20.5B 每层 n-gram 嵌入参数（总计约 56B），采用 Apache-2.0 协议开源。",
+        "支持原生文本、图像和视频输入至文本输出，提供 1M Token 原生上下文窗口，采用 Gated DeltaNet 与稀疏注意力（QSA）混合层设计。",
+        "上线首日即全面支持 transformers、llama.cpp、vLLM、SGLang、MLX 等主流推理部署框架，提供 GGUF、FP8 及 OMLX 等量化版本。"
+      ],
+      "so_what": "以极低的激活参数量（3.8B）实现了多模态长文本推理，极大降低了本地端侧设备运行高性能大模型的算力门槛。",
+      "open_source_angle": "",
+      "primary_url": "https://huggingface.co/blog/qwen4",
+      "source_name": "Hugging Face Blog",
+      "published_at": "2026-12-04T00:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Qwen",
+        "端侧模型",
+        "MoE",
+        "多模态"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "Black Forest Labs 发布 FLUX 3.1 Image：单张编辑仅需 3 秒起价 0.015 美元",
+      "original_title": "Black Forest Labs launches FLUX 3.1 Image with three-second 1-megapixel edits starting at $0.015",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "新一代图像生成与编辑模型发布，100万像素图编辑低至3秒，主打广告一致性。",
+      "key_facts": [
+        "FLUX 3.1 Image 能在 3 秒内生成或编辑 100 万像素图像，并在 15 秒内处理高达 1600 万像素分辨率，外部基准排名提升 14 位。",
+        "Fast 模式百万像素单张成本 1.5 美分，Quality 模式单张 3 美分，支持区域蒙版、精确色号与边界框物体定位，企业可微调并授权商用。"
+      ],
+      "so_what": "大幅降低了多图参考和商业级精修的生成耗时与调用成本，为广告营销与多图角色/商品一致性落地带来高性价比方案。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/black-forest-labs-launches-flux-3-1-image-with-three-second-1-megapixel-edits-starting-at-0-015/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-04T17:56:52+00:00",
+      "extra_sources": [],
+      "tags": [
+        "FLUX",
+        "图像生成",
+        "图像编辑",
+        "商业化"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "Anthropic 公布预训练 Loss 曲线：探讨衡量前沿模型能力的步调准则",
+      "original_title": "Measuring model capabilities for pacing the frontier",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "首席科学家公开 Loss 曲线响应 OpenAI，分析单凭预训练 Loss 设定安全红线的局限。",
+      "key_facts": [
+        "Anthropic 首席科学家 Jared Kaplan 公开其预训练 Loss 曲线，回应 OpenAI 首席科学家关于使用 Loss 设定共同红线来约束前沿开发的倡议。",
+        "指出仅靠 Loss 作为指标存在三大缺陷：忽视大规模强化学习（RL）带来的能力跃迁、容易被规避操控、且可能倒逼实验室向更具风险的 RL 阶段扩张。"
+      ],
+      "so_what": "全球两大头部大模型实验室就 AI 安全边界和自适应防范机制展开实质技术对话，预示着行业在前沿模型评估指标上的博弈走向公开化。",
+      "open_source_angle": "",
+      "primary_url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "source_name": "Anthropic Research",
+      "published_at": "2026-12-04T00:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Anthropic",
+        "OpenAI",
+        "AI安全",
+        "模型评测"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "Google Gemini API 推出会话中途动态指令更新与工具变更功能",
+      "original_title": "Introducing mid-conversation instructions in the Gemini API",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "支持长会话中途更新系统指令和可用工具，且完全保留已有的 Prompt 缓存。",
+      "key_facts": [
+        "Gemini API 通过 Interactions API 开启该功能预览，允许开发者在不失效缓存的前提下更新系统指令（System Instructions）或工具定义。",
+        "彻底解决了多轮长期 Agent 对话中因规则、权限或可用工具动态调整导致必须重新读取全量上下文、进而推高延迟和成本的技术痛点。"
+      ],
+      "so_what": "大幅优化了多轮自主 Agent 的上下文缓存利用率与调用成本，使复杂多阶段 Agent 的长期执行更加经济高效。",
+      "open_source_angle": "",
+      "primary_url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "source_name": "Google AI Blog",
+      "published_at": "2026-12-03T18:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Gemini",
+        "Google",
+        "API",
+        "Agent"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "单张 RTX 4090 运行 748B DeepSeek-v4.1-Flash：Axel Engine 创下单卡壮举",
+      "original_title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+      "section": "open_source",
+      "importance": 5,
+      "one_liner": "借助 468.1 GiB 主机内存，单张 24GB RTX 4090 成功跑通官方未重量化 748B 模型。",
+      "key_facts": [
+        "使用单张激活的 24GB RTX 4090 与一颗 AMD EPYC 9534 处理器，在保留官方 FP8+MXFP4 原始精度下运行 748B 参数模型。",
+        "引擎进程占用 468.1 GiB 主机 RAM，GPU 显存占用 22.7 GB，生成 6,862 Token 用时 91.61 秒，首字延迟 4.50 秒，解码速度达 78.76 tok/s。"
+      ],
+      "so_what": "证明了通过超大主机内存与高效异构推理引擎的配合，消费级旗舰显卡也能承载超大规模 MoE 模型的高吞吐本地推理。",
+      "open_source_angle": "解决了开发者无法在消费级单显卡环境下运行数百亿乃至上万亿参数 MoE 模型的痛点；相比多卡分布式集群极大降低了硬件部署门槛，但需要搭配配备近 500GB 内存的 EPYC 工作站，现阶段对极客和自建服务器开发者具备较强的实用验证价值。",
+      "primary_url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-03T20:30:54+00:00",
+      "extra_sources": [],
+      "tags": [
+        "DeepSeek",
+        "模型推理",
+        "RTX4090",
+        "开源生态"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "Bret Taylor 发起面向 Agent 编程的原型语言 Truss：重构代码形式化验证",
+      "original_title": "[GitHub] finiteloop/truss: Truss is a programming language designed for agent-written software",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "专为 AI Agent 编写软件而设计，将设计重点从人工编写的人机工程转向机器形式化验证。",
+      "key_facts": [
+        "Truss 假设代码完全由 AI Agent 生成而非手工编写，不再追求人机编写便捷性，而是让 Agent 在生成时投入算力与推理来保证持久的正确性。",
+        "核心原子单元为 Contract（契约），对数据结构、函数返回值、内存访问及状态更改等行为提供形式化验证，由不同 Provider 证明并实现契约。"
+      ],
+      "so_what": "代表了软件工程范式的潜在根本转向：未来编程语言可能彻底放弃对人类书写习惯的妥协，全力服务于机器自验证与无 Bug 编译。",
+      "open_source_angle": "解决了传统语言语法设计针对人类打字妥协、Agent 编写容易产生隐蔽 bug 与内存漏洞的痛点；相比 Rust 将形式化验证扩展到内存之外的更广行为；目前项目仍处于初期原型阶段（Prototype），适合语言设计者与 AI 智能体系统研究者尝鲜评估。",
+      "primary_url": "https://github.com/finiteloop/truss",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-04T17:44:13+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Truss",
+        "智能体编程",
+        "形式化验证",
+        "编程语言"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "Rust 版 Pandoc 替代品 Weavon 发布：体积仅 9.3MB 提速高达 50 倍",
+      "original_title": "Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "兼容 99.93% 测试用例的轻量化文档转换神器，无需 TeX 即可内嵌渲染 PDF。",
+      "key_facts": [
+        "基于 Rust 实现，剥离后 ARM64 二进制文件仅 9.26 MB，在 1MB 输入测试中比 Pandoc 3.13 快 15.3 到 49.7 倍，通过了 99.93% 的基线测试。",
+        "v0.2.0 版本新增内嵌 Rust PDF 渲染引擎无需安装 TeX，支持沙盒 WebAssembly 过滤器、MCP 协议集成以及 PyO3/Node-API 原生绑定。"
+      ],
+      "so_what": "彻底消除了文档转换工具链庞大笨重的环境依赖（如巨大体积的 TeX 环境），并大幅提升流水线转换速度与 MCP 工具链集成能力。",
+      "open_source_angle": "解决了现有 Pandoc 运行慢、依赖庞大（需数 GB TeX 才能导出 PDF）的长期痛点；相比原版实现了单文件极小体积和 15~50 倍提速；开发者现可通过一键脚本安装，直接无缝替代现有 `pandoc` 命令或通过 MCP 接入大模型工作流。",
+      "primary_url": "https://github.com/weavon/weavon",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-04T16:03:19+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Rust",
+        "文档处理",
+        "Pandoc",
+        "CLI"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "台积电宣布向亚利桑那晶圆厂追加1000亿美元投资",
+      "original_title": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "台积电启动第五座晶圆厂建设并追加千亿美元，在美总投资攀升至2650亿美元。",
+      "key_facts": [
+        "台积电宣布对亚利桑那芯片制造基地追加1000亿美元投资，在美投资总额已从最初的120亿美元激增至2650亿美元。",
+        "该声明在第五座晶圆厂奠基仪式上宣布，苹果、AMD、博通及高通 CEO 均到场站台，英伟达 CEO 黄仁勋缺席。"
+      ],
+      "so_what": "苹果、高通等科技巨头对先进制程的迫切需求推动台积电加大在美制造布局，全球半导体制造供应链本地化进一步加速。",
+      "open_source_angle": "",
+      "primary_url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
+      "source_name": "TechCrunch AI",
+      "published_at": "2026-12-04T22:07:35+00:00",
+      "extra_sources": [],
+      "tags": [
+        "台积电",
+        "先进制程",
+        "半导体",
+        "供应链"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "亚马逊开源 1.1T MoE 模型 Ergo：在 8x NVIDIA GB10 集群完成推理实测",
+      "original_title": "Amazon Ergo 1.1T MoE Model Running on the 8x NVIDIA GB10 Cluster",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "亚马逊推出开源权重模型 Ergo，激活参数 55B 并支持百万上下文，实测落地 GB10 集群。",
+      "key_facts": [
+        "Amazon Ergo 拥有超过 1.1 万亿参数，采用混合专家架构，每个 Token 仅激活 55B 参数，支持高达 1M Token 的上下文窗口。",
+        "模型因体积庞大无法装入单台 512GB Mac Studio，实测在有效容量近 1TB 的 8x NVIDIA GB10 集群上借助 Arm64 vLLM 实现顺畅推理。"
+      ],
+      "so_what": "亚马逊大举进入万亿级开源权重模型竞争，尽管本地端侧难以运行，但为企业私有化部署和算力集群提供了全新开源主力选项。",
+      "open_source_angle": "",
+      "primary_url": "https://www.servethehome.com/amazon-ergo-1-1t-moe-model-running-on-the-8x-nvidia-gb10-cluster/",
+      "source_name": "ServeTheHome",
+      "published_at": "2026-12-04T19:00:12+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Amazon",
+        "开源大模型",
+        "MoE",
+        "NVIDIA"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "欧盟联手 ASML、西门子等八大工业巨头启动芯片与工业 AI 追赶计划",
+      "original_title": "EU and eight major corporations launch chip and industrial AI push to catch up with the US and China",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "欧盟委员会背书八项重点工程，成立芯片设计公司以追赶中美半导体与工业 AI 差距。",
+      "key_facts": [
+        "欧盟委员会主席冯德莱恩联手 ASML、空中客车、宝马、爱立信、Mistral、诺基亚、SAP 和西门子 CEO 正式背书推进八项产业计划。",
+        "已公开首个项目为工业界资助的芯片设计公司，预计 2028 年为汽车、航空航天、国防与机器人交付首批设计，目标在 2030-2035 年每年为欧洲经济增加高达 1500 亿欧元产出。"
+      ],
+      "so_what": "欧洲传统制造巨头与领先半导体及 AI 公司深度结盟，试图在垂直工业与国防硬核场景中构建自主可控的软硬件生态。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/eu-and-eight-major-corporations-launch-chip-and-industrial-ai-push-to-catch-up-with-the-us-and-china/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-04T17:01:32+00:00",
+      "extra_sources": [],
+      "tags": [
+        "欧洲",
+        "芯片设计",
+        "工业AI",
+        "ASML"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "单卡4090硬刚748B大模型！台积电再砸千亿美金",
+    "style": "dual",
+    "summary": "本期早茶极其硬核！单张RTX4090如何跑通748B大模型？阿里Qwen4端侧旗舰带来哪些惊喜？台积电追加千亿美元建厂释放什么信号？还有谷歌Gemini和FLUX 3.1的降本大招，带你速览今日科技前沿。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "早上好，这里是科技早茶，我是晓晓。今天单张四零九零显卡居然跑通了七千多亿参数的大模型，台积电又砸千亿美元建厂，到底发生了什么？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "晓晓早，听众们早，我是云希。今天圈子确实硬核，从极致的算力榨干到全球芯片军备竞赛，都到了一个新高度。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "咱们先聊最不可思议的。单张二十四吉显存的四零九零，怎么可能跑得动七千四百八十亿参数的深度求索模型？这违背常理啊。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，这事有意思在哪呢。靠的是阿克塞尔异构推理引擎，它向主机借了四百六十八吉的内存，配合AMD处理器协同计算的。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "说白了就是显存不够内存来凑。但这种跨界借用资源的方式，推理速度会不会慢得像蜗牛一样，没法实际落地啊？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "恰恰相反，在未阉割精度的前提下，它解码速度达到每秒七十八个词元，首字延迟才四点五秒。极客用大内存工作站就能跑顶级模型了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这对开发者绝对是大福音。说到本地跑模型，阿里今天开源了端侧旗舰通义千问四，据说原生支持一百万上下文窗口？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，主参数三百五十亿，但因为是混合专家架构，每个词元实际只激活三十八亿参数。算力门槛极低，非常适合端侧。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "激活三十八亿，意味着手机或轻薄本也能轻松跑了。而且它还是原生的多模态，文本图像视频都能吃得下，对吧？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "是的，最良心的是生态覆盖。首日就全面支持各种主流推理框架，量化版本也直接备齐，开发者拿来就能部署，没有真空期。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "硬件算力果然是第一生产力。台积电今天宣布向亚利桑那州芯片基地追加一千亿美元投资，要建第五座晶圆厂了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "他们在美总投资已飙升到两千六百五十亿美元。苹果、高通、博通的首席执行官全去站台了，不过有意思的是，英伟达黄仁勋缺席了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这细节挺耐人寻味的。巨头们对先进制程的渴望深不见底，全球半导体制造供应链的本地化真的是在踩着油门加速。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "同样在提速降本的还有谷歌双子星API，今天推出了杀手级功能，支持在长对话中途动态更新系统指令和可用工具。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "以前智能体在多轮对话里改变规则或工具，不是得把上下文重新读一遍吗？那延迟和成本可是蹭蹭往上涨啊。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "对，这就是痛点。现在谷歌允许你在不失效缓存的前提下更新。这让复杂多阶段智能体的长期运行变得非常经济高效。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "主打高性价比的还有黑森林新发的图像模型，处理一百万像素的图片编辑只要三秒，单张成本才一点五美分。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这对广告营销太友好了。支持区域蒙版和精确色号，能保证多图角色和商品一致性，商业级精修的门槛被彻底打下来了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "好嘞，进入科技快报串烧环节。云希，今天剩下还有什么不容错过的硬核亮点？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "简单串三个。第一，亚马逊开源了一点一万亿参数的混合专家模型。第二，欧盟联手八大工业巨头启动芯片与工业AI追赶计划。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "哇，连欧洲传统制造巨头都开始深度结盟了。那最后一个好玩的开源项目是什么？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "是一个用Rust重写的文档转换工具，体积仅九点三兆，无需安装庞大排版环境就能导出版面，速度比原来快了最高五十倍。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "天下苦笨重工具久矣。今天这期听下来，最大感受就是无论硬件算力还是软件工程，都在被AI逼着疯狂进化。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，全新的算力与效率军备竞赛已经打响。想看具体参数或论文链接，记得点击单集简介或早报长图直达原文，明天见！"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 169,
+    "cluster_count": 166,
+    "selected_count": 10,
+    "enrichment": {
+      "full_text": 8,
+      "readme": 2
+    },
+    "podcast_chars": 1245,
+    "token_usage": {
+      "prompt_tokens": 39270,
+      "output_tokens": 5727,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 30,
+        "failed": 1,
+        "items": 248,
+        "errors": {
+          "极客公园": "ReadTimeout"
+        }
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 15
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 285,
+      "skipped_old": 99,
+      "skipped_recently_published": 17,
+      "after_filter": 169
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-05/podcast.mp3",
+    "audio_duration_sec": 267.58,
+    "audio_bytes": 1605456,
+    "poster_rel": "episodes/2026-12-05/poster.png"
+  }
+}
