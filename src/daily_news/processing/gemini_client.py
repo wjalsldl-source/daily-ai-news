@@ -14,16 +14,25 @@ from daily_news.config import Settings
 logger = logging.getLogger(__name__)
 
 
+_MAX_OUTPUT_TOKEN_CAP = 65536
+
+
+class _TruncatedOutputError(RuntimeError):
+    """Raised when Gemini exhausts maxOutputTokens before emitting complete text."""
+
+
 @dataclass
 class TokenUsage:
     prompt_tokens: int = 0
     output_tokens: int = 0
+    thoughts_tokens: int = 0
     calls: int = 0
     models_used: list[str] = field(default_factory=list)
 
     def add(self, model: str, meta: dict[str, Any]) -> None:
         self.prompt_tokens += int(meta.get("promptTokenCount") or 0)
         self.output_tokens += int(meta.get("candidatesTokenCount") or 0)
+        self.thoughts_tokens += int(meta.get("thoughtsTokenCount") or 0)
         self.calls += 1
         if model not in self.models_used:
             self.models_used.append(model)
@@ -32,6 +41,7 @@ class TokenUsage:
         return {
             "prompt_tokens": self.prompt_tokens,
             "output_tokens": self.output_tokens,
+            "thoughts_tokens": self.thoughts_tokens,
             "calls": self.calls,
             "models_used": self.models_used,
         }
@@ -83,20 +93,46 @@ class GeminiClient:
 
         last_exc: Exception | None = None
         for model in models_to_try:
-            try:
-                text = await self._call_model(
-                    model=model,
-                    system_prompt=system_prompt,
-                    user_prompt=user_prompt,
-                    temperature=temperature,
-                    max_output_tokens=max_output_tokens,
-                    response_mime_type="application/json",
-                    response_schema=response_schema,
-                )
-                return json.loads(_extract_json_text(text))
-            except Exception as exc:
-                last_exc = exc
-                logger.warning("Gemini model [%s] failed: %s", model, exc)
+            cur_max_tokens = max_output_tokens
+            for json_attempt in range(1, 3):
+                finish_reason: str | None = None
+                try:
+                    text, finish_reason = await self._call_model(
+                        model=model,
+                        system_prompt=system_prompt,
+                        user_prompt=user_prompt,
+                        temperature=temperature,
+                        max_output_tokens=cur_max_tokens,
+                        response_mime_type="application/json",
+                        response_schema=response_schema,
+                    )
+                    return json.loads(_extract_json_text(text))
+                except (json.JSONDecodeError, _TruncatedOutputError) as exc:
+                    last_exc = exc
+                    if json_attempt < 2:
+                        next_tokens = min(
+                            _MAX_OUTPUT_TOKEN_CAP, max(cur_max_tokens * 2, 16384)
+                        )
+                        logger.warning(
+                            "Gemini model [%s] returned truncated/invalid JSON "
+                            "(finishReason=%s, max_output_tokens=%d, attempt %d/2): %s; "
+                            "retrying with max_output_tokens=%d...",
+                            model,
+                            finish_reason,
+                            cur_max_tokens,
+                            json_attempt,
+                            exc,
+                            next_tokens,
+                        )
+                        cur_max_tokens = next_tokens
+                        continue
+                    logger.warning(
+                        "Gemini model [%s] failed after JSON retry: %s", model, exc
+                    )
+                except Exception as exc:
+                    last_exc = exc
+                    logger.warning("Gemini model [%s] failed: %s", model, exc)
+                    break
 
         raise RuntimeError(f"All Gemini attempts failed: {last_exc}") from last_exc
 
@@ -110,7 +146,7 @@ class GeminiClient:
         max_output_tokens: int,
         response_mime_type: str,
         response_schema: dict[str, Any] | None,
-    ) -> str:
+    ) -> tuple[str, str | None]:
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY is not configured.")
 
@@ -135,13 +171,32 @@ class GeminiClient:
         if self.proxy:
             client_kwargs["proxy"] = self.proxy
 
+        last_err: Exception | None = None
         async with httpx.AsyncClient(**client_kwargs) as client:
             for attempt in range(1, 4):
-                resp = await client.post(
-                    url,
-                    headers={"x-goog-api-key": self.api_key},
-                    json=payload,
-                )
+                try:
+                    resp = await client.post(
+                        url,
+                        headers={"x-goog-api-key": self.api_key},
+                        json=payload,
+                    )
+                except httpx.RequestError as exc:
+                    last_err = exc
+                    if attempt < 3:
+                        wait_s = 2.0 * attempt
+                        logger.warning(
+                            "Gemini request error (%s: %s, attempt %d/3), retrying in %.1fs...",
+                            type(exc).__name__,
+                            exc,
+                            attempt,
+                            wait_s,
+                        )
+                        await asyncio.sleep(wait_s)
+                        continue
+                    raise RuntimeError(
+                        f"Gemini request failed after 3 attempts ({type(exc).__name__}: {exc})"
+                    ) from exc
+
                 if resp.status_code in (429, 500, 502, 503, 504) and attempt < 3:
                     wait_s = 2.0 * attempt
                     logger.warning(
@@ -178,7 +233,11 @@ class GeminiClient:
                 ]
                 combined = "".join(texts).strip()
                 if not combined:
+                    if finish_reason == "MAX_TOKENS":
+                        raise _TruncatedOutputError(
+                            f"Gemini model [{model}] exhausted MAX_TOKENS before emitting text."
+                        )
                     raise RuntimeError("Gemini returned empty text parts.")
-                return combined
+                return combined, str(finish_reason) if finish_reason is not None else None
 
-        raise RuntimeError("Gemini call exhausted retries.")
+        raise RuntimeError(f"Gemini call exhausted retries: {last_err}")

@@ -156,7 +156,7 @@ async def generate_weekly_digest(
         user_prompt=user_prompt,
         tier="pro",
         temperature=0.55,
-        max_output_tokens=16384,
+        max_output_tokens=32768,
     )
 
     trends = [WeeklyTrend.from_dict(t) for t in (data.get("top_trends") or [])[:3]]

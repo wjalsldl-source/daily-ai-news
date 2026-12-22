@@ -710,3 +710,146 @@ def test_wecom_escaping_and_weekly_markdown() -> None:
     wk_md = format_weekly_for_webhook_markdown(weekly, settings)
     assert "<a href=" not in wk_md
     assert "[Forma](https://github.com/wrong-nebula/forma)" in wk_md
+
+
+def test_gemini_client_retries_on_max_tokens_and_tracks_thoughts(monkeypatch) -> None:
+    import asyncio
+    import httpx
+    from daily_news.processing.gemini_client import GeminiClient
+
+    settings = load_settings()
+    settings.gemini_api_key = "dummy_key"
+    client = GeminiClient(settings)
+    seen_max_tokens: list[int] = []
+
+    async def _mock_post(self, url, **kwargs):
+        max_tok = kwargs["json"]["generationConfig"]["maxOutputTokens"]
+        seen_max_tokens.append(max_tok)
+        if len(seen_max_tokens) == 1:
+            return httpx.Response(
+                200,
+                json={
+                    "usageMetadata": {
+                        "promptTokenCount": 1000,
+                        "candidatesTokenCount": 200,
+                        "thoughtsTokenCount": 3800,
+                    },
+                    "candidates": [
+                        {
+                            "finishReason": "MAX_TOKENS",
+                            "content": {"parts": [{"text": '{"selected": [{"cluster_id":'}]},
+                        }
+                    ],
+                },
+                request=httpx.Request("POST", url),
+            )
+        return httpx.Response(
+            200,
+            json={
+                "usageMetadata": {
+                    "promptTokenCount": 1000,
+                    "candidatesTokenCount": 350,
+                    "thoughtsTokenCount": 2100,
+                },
+                "candidates": [
+                    {
+                        "finishReason": "STOP",
+                        "content": {
+                            "parts": [
+                                {"thought": True, "text": "internal reasoning"},
+                                {"text": '{"selected": [{"cluster_id": "c01"}]}'},
+                            ]
+                        },
+                    }
+                ],
+            },
+            request=httpx.Request("POST", url),
+        )
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", _mock_post)
+    result = asyncio.run(
+        client.generate_json(
+            system_prompt="sys",
+            user_prompt="usr",
+            tier="flash",
+            max_output_tokens=4096,
+        )
+    )
+    assert result == {"selected": [{"cluster_id": "c01"}]}
+    assert seen_max_tokens == [4096, 16384]
+    assert client.usage.thoughts_tokens == 5900
+    assert client.usage.to_dict()["thoughts_tokens"] == 5900
+
+
+def test_gemini_client_retries_when_thoughts_exhaust_tokens_and_on_timeout(
+    monkeypatch,
+) -> None:
+    import asyncio
+    import httpx
+    from daily_news.processing.gemini_client import GeminiClient
+
+    settings = load_settings()
+    settings.gemini_api_key = "dummy_key"
+    client = GeminiClient(settings)
+    calls = {"n": 0}
+    seen_max_tokens: list[int] = []
+
+    async def _fast_sleep(_sec: float) -> None:
+        return None
+
+    async def _mock_post(self, url, **kwargs):
+        calls["n"] += 1
+        max_tok = kwargs["json"]["generationConfig"]["maxOutputTokens"]
+        seen_max_tokens.append(max_tok)
+        if calls["n"] == 1:
+            raise httpx.ReadTimeout("")
+        if calls["n"] == 2:
+            # Thinking consumed 100% of maxOutputTokens -> empty visible text
+            return httpx.Response(
+                200,
+                json={
+                    "usageMetadata": {
+                        "promptTokenCount": 800,
+                        "candidatesTokenCount": 0,
+                        "thoughtsTokenCount": 4096,
+                    },
+                    "candidates": [
+                        {
+                            "finishReason": "MAX_TOKENS",
+                            "content": {"parts": [{"thought": True, "text": "thinking..."}]},
+                        }
+                    ],
+                },
+                request=httpx.Request("POST", url),
+            )
+        return httpx.Response(
+            200,
+            json={
+                "usageMetadata": {
+                    "promptTokenCount": 800,
+                    "candidatesTokenCount": 120,
+                    "thoughtsTokenCount": 1500,
+                },
+                "candidates": [
+                    {
+                        "finishReason": "STOP",
+                        "content": {"parts": [{"text": '{"ok": true}'}]},
+                    }
+                ],
+            },
+            request=httpx.Request("POST", url),
+        )
+
+    monkeypatch.setattr(asyncio, "sleep", _fast_sleep)
+    monkeypatch.setattr(httpx.AsyncClient, "post", _mock_post)
+    result = asyncio.run(
+        client.generate_json(
+            system_prompt="sys",
+            user_prompt="usr",
+            tier="flash",
+            max_output_tokens=4096,
+        )
+    )
+    assert result == {"ok": True}
+    assert calls["n"] == 3
+    assert seen_max_tokens == [4096, 4096, 16384]

@@ -380,7 +380,7 @@ async def curate_with_gemini(
         user_prompt=selection_user_prompt,
         tier="flash",
         temperature=0.2,
-        max_output_tokens=4096,
+        max_output_tokens=16384,
     )
 
     raw_selected = selection_data.get("selected") or selection_data.get("items") or []
@@ -493,7 +493,7 @@ async def curate_with_gemini(
         user_prompt=writing_user_prompt,
         tier="flash",
         temperature=0.3,
-        max_output_tokens=16384,
+        max_output_tokens=24576,
     )
 
     raw_written_items = curation_data.get("items") or []
@@ -541,7 +541,7 @@ async def curate_with_gemini(
         user_prompt=podcast_user_prompt,
         tier="pro",
         temperature=0.72,
-        max_output_tokens=12288,
+        max_output_tokens=24576,
     )
     podcast_script = _parse_podcast_script(
         podcast_data,
