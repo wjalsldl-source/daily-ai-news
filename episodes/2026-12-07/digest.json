@@ -1,0 +1,418 @@
+{
+  "date": "2026-12-07",
+  "issue_number": 10,
+  "generated_at": "2026-12-07T07:32:48.173915+08:00",
+  "headline": "具身基座 Gemini Robotics 2.5 落地，斯坦福解密跨模型潜空间旋转映射",
+  "editor_note": "大家周一好！今天早报覆盖了从前沿表征理论到工业落地的多重突破：斯坦福揭示了仅靠旋转缩放即可跨模型复用隐藏状态；DeepMind 则展示了进入奔驰产线实测的 VLA 新基座。愿硬核进展为你的新一周注入灵感。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "微软发布 MAI Transcribe 2.5 语音识别模型：词错误率降低 23% 且单小时仅 0.10 美元",
+      "original_title": "MAI Transcribe 2.5: The new frontier of speech recognition",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "微软推出高性价比语音识别基座，6 秒即可转写 1 小时音频并支持万级专有词偏差注入。",
+      "key_facts": [
+        "支持 65 种语言与最多 10,000 个专有关键词偏置，处理 1 小时音频耗时在 6 秒以内，定价 0.10 美元/小时",
+        "在此前支持的 60 种语言上词错误率降低 23%，在 FLEURS 64 语种评测中以 4.5% 的平均词错误率排名第一",
+        "重点改进了说话人日志（Diarization）与字级时间戳，强化会议纪要与医患对话问诊场景的归属切分"
+      ],
+      "so_what": "万词级偏置能力让行业专用词库免调优即刻纠错，加上低定价与高吞吐，将显著拉低企业级长音频转录与分析门槛。",
+      "open_source_angle": "",
+      "primary_url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-06T04:03:56+00:00",
+      "extra_sources": [],
+      "tags": [
+        "语音识别",
+        "微软",
+        "ASR",
+        "多语言"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "Agent 记忆系统的“苦涩教训”：基于不可变事件日志的 SQL 检索击败复杂专用架构",
+      "original_title": "The bitter lesson for agent memory",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "研究发现对事件日志直接执行 SQL 搜索的通用方案在多项 Agent 记忆基准中匹配或优于专用系统。",
+      "key_facts": [
+        "实验显示允许智能体在其自身事件日志上直接执行 SQL 查询与搜索，在所有主要记忆基准上均追平或击败了专用记忆系统",
+        "指出传统记忆系统在写入时压缩过早丢失了任务相关信息，而 Agent 自主检索将数据压缩推迟至查询时刻",
+        "提出基于不可变事件日志（Immutable Event Log）与派生视图分层的新型智能体记忆架构，并随底座智能增强持续扩展"
+      ],
+      "so_what": "印证了算力与通用搜索优于人为规则设计的理念，为当下一窝蜂构建复杂向量切片图谱的 Agent 框架提供了简化落地的架构反思。",
+      "open_source_angle": "",
+      "primary_url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-06T00:06:28+00:00",
+      "extra_sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/the-bitter-lesson-lesson-now-applies-to-the-software-that-runs-ai-agents/"
+        }
+      ],
+      "tags": [
+        "AI Agent",
+        "记忆架构",
+        "SQL",
+        "苦涩教训"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "彭博社称苹果或将 App Store 模式延展至 AI Agent，外界担忧难掩架构滞后",
+      "original_title": "Apple could build an App Store for AI agents",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "苹果被曝探索让第三方 App 绑定专用 AI Agent 接入 Siri，继续沿用应用商店分发与生态逻辑。",
+      "key_facts": [
+        "苹果正推进 Siri 转型为全功能智能体，方案或将第三方应用与其专属 AI Agent 捆绑并交由 Siri 统一调用",
+        "此举旨在把 App Store 既有商业分成体系顺延至 AI 时代，避免彻底颠覆既有软件分发渠道",
+        "评论认为其智能家居设备 HomeView 仍杂糅旧系统网格界面，缺乏主动感知的 Agent 原生操作系统设计思维"
+      ],
+      "so_what": "反映出传统移动生态巨头面对原生 Agent 时代“反应用界面”趋势时的策略纠结，第三方开发者的分发入口格局或迎来洗牌。",
+      "open_source_angle": "",
+      "primary_url": "https://www.theverge.com/ai-artificial-intelligence/1051081/apple-ai-agent-app-store",
+      "source_name": "The Verge AI",
+      "published_at": "2026-12-06T19:11:59+00:00",
+      "extra_sources": [],
+      "tags": [
+        "苹果",
+        "Siri",
+        "AI Agent",
+        "App Store"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "腾讯混元团队发布 HYMath 项目：探索开源模型在数学研究中的可靠助手能力",
+      "original_title": "Making open-source models reliable research assistants for mathematicians",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "腾讯团队探索提升开源模型在高等数学推导中的可靠性，在开发者社区引发热烈探讨。",
+      "key_facts": [
+        "腾讯混元（hy.tencent.ai）发布面向数学研究方向的项目主页及技术成果 HYMath",
+        "致力于探索让开源大模型胜任数学工作者的可靠科研助手，相关讨论在 Hacker News 获得超 700 赞关注"
+      ],
+      "so_what": "数学形式化与深度证明是模型前沿推理的核心试金石，开源模型在该领域的突破将为专业科研工具链普及铺路。",
+      "open_source_angle": "",
+      "primary_url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-06T16:04:41+00:00",
+      "extra_sources": [],
+      "tags": [
+        "数学推理",
+        "腾讯混元",
+        "开源助手"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "斯坦福 Plato's Key：无需梯度下降，仅凭旋转与缩放实现跨 LLM 表征互换",
+      "original_title": "Plato's Key-a rotation and a global scale let an LLM use other's representations",
+      "section": "open_source",
+      "importance": 5,
+      "one_liner": "研究发现不同大模型共享几何结构，通过闭式解旋转即可直接置换隐藏状态并迁移事实记忆。",
+      "key_facts": [
+        "在 8 个家族 12 款底座模型（1.5B–27B）上证实，仅靠闭式解旋转和全局缩放即可实现隐藏状态迁移",
+        "事实迁移中位数准确率达 41%，通过旋转还能唤醒接收模型 18% 未能成功回忆的隐蔽记忆（dark memories）",
+        "旋转变换支持链式传递（保留 99% 精度），且仅压缩到 256 个主成分仍可保留 74% 迁移准确率"
+      ],
+      "so_what": "验证了柏拉图表征假说，证明不同模型内隐知识存在通用的低维几何对齐方式，为跨模型潜空间通信提供了全新数学路径。",
+      "open_source_angle": "痛点在于以往模型互通必须重新微调或蒸馏；该方案以极低算力闭式解证实跨架构向量可直接互换，研究者与开发者可直接复现并在多模型协同中试验。",
+      "primary_url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-06T02:30:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "大模型",
+        "表征学习",
+        "潜空间",
+        "斯坦福"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "OpenSSH 合并后量子混合签名支持，引入 ML-DSA 87 与 ECDSA P-384 组合",
+      "original_title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "OpenSSH 便携版主干代码新增抗量子签名算法组合，全面加固未来密钥认证抗破解能力。",
+      "key_facts": [
+        "代码提交在 Makefile、认证文件和密钥处理模块中新增对 libcrux-mlkem-mldsa 依赖与复合签名的支持",
+        "新增支持类型包括 KEY_MLDSA87_P384 及其对应证书，将后量子签名 ML-DSA 87 与传统 ECDSA P-384 绑定",
+        "延续了过渡阶段的经典与抗量子混合策略，防止单层算法弱点危及 SSH 身份验证安全性"
+      ],
+      "so_what": "OpenSSH 持续落地 NIST 后量子密码学标准，混合签名方案在保证兼容现有安全认证的同时提前防御量子计算威胁。",
+      "open_source_angle": "痛点在于旧协议无法抵御未来量子解密威胁；混合方案兼顾当前合规性与未来抗量子能力，系统管理员与开发者可关注上游测试代码并提前验证基础设施兼容性。",
+      "primary_url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-06T05:37:18+00:00",
+      "extra_sources": [],
+      "tags": [
+        "OpenSSH",
+        "后量子密码",
+        "网络安全",
+        "系统底层"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "14 岁开发者开源 Lyra-326M：单张 8GB 消费级显卡完成端到端预训练与对齐",
+      "original_title": "[GitHub] luka0x12/Lyra: A 326M-parameter decoder-only Transformer trained from scratch on 6.4B tokens using a sing",
+      "section": "open_source",
+      "importance": 3,
+      "one_liner": "塞尔维亚少年基于单块 RTX 3060 Ti 从零完成 3.26 亿参数模型 64 亿 Token 训练全流程。",
+      "key_facts": [
+        "基于一块 8GB 显存的 RTX 3060 Ti 与 32GB 内存，耗时 180 小时（总能耗 57 度电）在 64 亿 Token 上完成预训练",
+        "预训练数据采用 FineWeb-Edu（70%）、Cosmopedia v2（20%）和 Python-Edu（10%），验证集困惑度达 10.19",
+        "项目详实记录了 CUDA 图冲突、PyTorch 优化器显存泄漏、检查点回滚等 9 类底层工程踩坑排查实录"
+      ],
+      "so_what": "证明了在极度受限算力下严谨构建完整数据流水线与训练管道的可行性，其踩坑日志对边缘训练及个人开发者极具参考价值。",
+      "open_source_angle": "痛点在于大模型训练门槛高、调试易踩坑；仓库开源了完整指令微调权重 luka0x12/Lyra-326M-Instruct 及轻量终端聊天代码，安装 PyTorch 后即可在普通笔记本直接运行。",
+      "primary_url": "https://github.com/luka0x12/Lyra",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-03T20:44:32+00:00",
+      "extra_sources": [],
+      "tags": [
+        "开源模型",
+        "个人训练",
+        "Transformer",
+        "PyTorch"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "DeepMind 发布 Gemini Robotics 2.5，落地奔驰产线并在 200 项任务提升成功率",
+      "original_title": "DeepMind 推出 Gemini Robotics 2.5：打造更安全、更灵巧、学习速度更快的机器人",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "DeepMind 推出视觉-语言-动作模型，支持精细操控并在奔驰产线实现 96% 成功率。",
+      "key_facts": [
+        "评估覆盖 200 多项任务，任务成功率较前代提升 30% 至 100%，任务完成度提升 20% 至 30%",
+        "在与奔驰合作的汽车套件分拣及混合金属支架分类任务中，Apollo 2 达到 96% 成功率",
+        "具备推理引导避障能力，使障碍物附近安全完成率提升 33%，人员附近提升 43%，并开源基准 ASIMOV-jailbreak"
+      ],
+      "so_what": "展示了 VLA 模型从简单抓取向精细双臂操作及工业复杂场景的实用化推进，同时为具身物理安全提供了专门基准。",
+      "open_source_angle": "",
+      "primary_url": "https://www.infoq.cn/article/BDDoiabRmViHsqQMrfYD?utm_source=rss&utm_medium=article",
+      "source_name": "InfoQ 中文",
+      "published_at": "2026-12-06T11:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "具身智能",
+        "机器人",
+        "VLA",
+        "DeepMind"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "谷歌云在 SC26 展出 C4NX 节点：支持 10TB/s 托管 Lustre 存储超高吞吐",
+      "original_title": "Google Cloud Managed Lustre 10TBps C4NX Node on Display at SC26",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "谷歌展出针对超算集群的 C4NX 硬件架构，单节点配备 8 组网卡/DPU 提供海量存储吞吐。",
+      "key_facts": [
+        "现场展示的 C4NX 节点为 Google Cloud Managed Lustre 方案服务，宣称能为计算集群提供 10TB/s 聚合存储吞吐",
+        "外观包含低速 BMC 管理板与 8 组搭载 SSD 的高规格网卡/DPU 板卡，横向排布并连入主板系统",
+        "主板疑似采用双路 LGA 4677 插槽（匹配第五代至强处理器），搭配 8 通道 DDR5 RDIMM 内存与巨型被动散热模组"
+      ],
+      "so_what": "10TB/s 相当于 200 张 400Gbps 网卡聚合带宽，展现了 AI 超大规模集群中利用专用 IPU/DPU 卸载并重构并行文件系统的硬件演进路线。",
+      "open_source_angle": "",
+      "primary_url": "https://www.servethehome.com/google-cloud-managed-lustre-10tbps-c4nx-node-on-display-at-sc26/",
+      "source_name": "ServeTheHome",
+      "published_at": "2026-12-06T22:09:03+00:00",
+      "extra_sources": [],
+      "tags": [
+        "谷歌云",
+        "高性能计算",
+        "Lustre",
+        "DPU"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "英特尔确认多代酷睿超线程底层缺陷：硅片硬件不予修复，依赖固件缓解",
+      "original_title": "Intel confirms Hyper-Threading flaw in several CPUs",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "英特尔勘误确认 Alder/Raptor/Meteor Lake 芯片存在超线程死锁延迟缺陷，硬件层面无修复计划。",
+      "key_facts": [
+        "缺陷涉及第 12 代至 14 代酷睿（Alder Lake、Raptor Lake）及 Meteor Lake 和部分 Core Ultra 200U 移动处理器",
+        "在特定微架构条件下执行长延迟指令时，同一物理核心内的一个逻辑线程会导致另一个线程执行延迟",
+        "英特尔官方标注为“无硬件修复”（No Fix for silicon），仅建议通过主板与笔记本厂商 BIOS 固件更新进行缓解"
+      ],
+      "so_what": "该缺陷再次暴露了 SMT 共享执行资源的微架构固有风险，也解释了英特尔在近期 Arrow Lake 等新架构中放弃超线程的设计考量。",
+      "open_source_angle": "",
+      "primary_url": "https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-06T07:53:47+00:00",
+      "extra_sources": [],
+      "tags": [
+        "英特尔",
+        "超线程",
+        "CPU",
+        "硬件缺陷"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "斯坦福破解模型潜空间，14岁极客单卡训出大模型",
+    "style": "dual",
+    "summary": "本期早茶带你速览：DeepMind具身大模型进入奔驰产线实测；斯坦福提出柏拉图之钥，仅凭旋转即可置换模型记忆；14岁少年单卡硬核跑通三亿参数模型训练；更有微软高性价比语音基座与英特尔底层缺陷预警。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "大家早上好，欢迎收听科技早茶，我是晓晓。今天内容跨度极大，从斯坦福破解大模型潜空间，到谷歌机器人在奔驰工厂打工，绝对能给你新的一周充点电。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "早上好我是云希。没错，今天不仅有工业界落地的硬核进展，还有被极度压缩算力逼出来的极客奇迹，咱们赶紧来盘一盘。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "先看大厂动作，DeepMind发布了具身基座模型Gemini Robotics 2.5。听说这次直接进到奔驰产线上干活了，这有什么不一样吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "区别大了。这次是视觉语言动作模型在真实工业环境落地。在奔驰汽车套件分拣任务里成功率达到了百分之九十六，而且有了推理引导避障，人员附近干活安全率提升了百分之四十三。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "不仅手更巧，还知道不伤到旁边的工人，这确实是走向实用的关键。说完了具身智能，斯坦福最新搞出来的柏拉图之钥是怎么回事，名字听着挺玄乎的。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这研究很有意思，它证明了不同大模型底层共享着几何结构。以前模型互通得重新微调，现在斯坦福发现，只要通过简单的旋转和全局缩放，就能直接置换隐藏状态。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "等等，意思是不用重新训练，直接把一个模型脑子里的知识，通过旋转缩放塞给另一个模型？听起来有点像科幻电影里的记忆移植啊。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，说白了就是这样。他们在十二款模型上测试，不仅事实迁移准确率达到百分之四十一，还能唤醒接收模型里百分之十八想不起来的隐蔽记忆。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "太神奇了，以后模型交流直接对暗号就行。不过说到算力，今天早报里有个十四岁少年的项目看得我目瞪口呆，这又是怎么个极客法？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这个塞尔维亚少年用单块八G显存的3060Ti显卡，花了一百八十小时，用了五十七度电，从零训出了一个三点二六亿参数的模型，跑通了六十四亿个Token的预训练。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "五十七度电就能训大模型，简直把门槛踩到地板上了。他还把显存泄漏、检查点回滚这些底层踩坑经验全写下来了，对普通开发者绝对是保姆级指南。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错。其实不光训练在返璞归真，智能体记忆架构也在反思。最近有研究指出，直接用传统SQL检索不可变事件日志，效果反而更好。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "诶，现在大家做智能体不都是去搞什么复杂的向量数据库吗？怎么用传统的SQL数据库反而还能赢呢，这也太反直觉了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这是因为传统系统写入时压缩数据容易丢失细节，而直接对日志执行SQL查询，是把压缩推迟到了查询时刻。实验证明这在主要记忆基准上直接击败了专用系统。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "看来算力和通用搜索的暴力美学，还是胜过人为设计的复杂规则。那接下来咱们进入科技快报环节，云希，还有哪些短平快消息？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "微软发布了语音识别基座MAI Transcribe 2.5，转写一小时音频只要六秒，定价才零点一美元，还能免调优注入上万个行业词汇。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这对处理会议纪要的企业能省一大笔钱。最后，英特尔确认了十二到十四代酷睿芯片存在超线程死锁延迟缺陷，而且硬件不打算修复，只能靠刷固件缓解。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这暴露了共享执行资源的微架构风险，难怪英特尔新架构放弃了超线程。大家用这几代芯片的话，记得多留意主板厂商的更新。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "好的，科技的演进总是在打破固有认知。想了解今天这些硬核论文和极客项目的具体细节，欢迎点击单集简介里的早报长图直达原文，我们明天见。"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 87,
+    "cluster_count": 86,
+    "selected_count": 10,
+    "enrichment": {
+      "full_text": 8,
+      "snippet_only": 1,
+      "readme": 1
+    },
+    "podcast_chars": 1239,
+    "token_usage": {
+      "prompt_tokens": 40661,
+      "output_tokens": 5474,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 30,
+        "failed": 1,
+        "items": 248,
+        "errors": {
+          "极客公园": "ReadTimeout"
+        }
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 12
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 282,
+      "skipped_old": 165,
+      "skipped_recently_published": 30,
+      "after_filter": 87
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-07/podcast.mp3",
+    "audio_duration_sec": 248.9,
+    "audio_bytes": 1493424,
+    "poster_rel": "episodes/2026-12-07/poster.png"
+  }
+}

@@ -1,0 +1,431 @@
+{
+  "date": "2026-12-26",
+  "issue_number": 29,
+  "generated_at": "2026-12-26T07:32:21.182075+08:00",
+  "headline": "开源 Agent 自我进化评测出炉，计算机控制与具身规划端侧齐突围",
+  "editor_note": "早安！今天开源与 Agent 领域迎来多项硬核进展：RSIBench 率先量化智能体自我修改代码框架的真实泛化能力，FlashCUA 与混元轻量 MoE 模型则在端侧控制与多模态架构上交出实打实的工程答卷。技术正在飞速落地，祝你阅读愉快。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "英伟达开源 nano-code2video：多智能体从纯代码构建可编辑 3D 物理场景",
+      "original_title": "Nvidia's open-source nano-code2video agent turns code into editable 3D scenes",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "调用 GPT-6.3 Astra 驱动 Blender 建模物理仿真，全新技能模块降本过半。",
+      "key_facts": [
+        "拉力赛演示中多 Agent 完整构建底盘、轮胎物理碰撞及挡风玻璃泥水擦拭等动态效果",
+        "原演示动用 515 个 Agent 运行 33 小时，消耗 62.8 亿 Token 与 4,518 美元成本",
+        "新常驻 nano-skill 从源头精简代码，Token 成本降低 69%，实际开销减少 53%"
+      ],
+      "so_what": "将大模型生成视频从“不可控的像素梦境”推向“完全基于物理引擎的可编辑 3D 资产”，开辟了代码生成内容的新路径。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-25T18:45:28+00:00",
+      "extra_sources": [],
+      "tags": [
+        "3D 生成",
+        "多智能体",
+        "英伟达"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "谷歌发布 Gemini Helium for cyber：专攻防守的高性价比网安模型",
+      "original_title": "Gemini Helium for cyber is Google's latest AI model for cyber defense",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "面向大规模漏洞挖掘与并行子 Agent 调度，补丁生成对齐 Neon 且成本减半。",
+      "key_facts": [
+        "CWE-Bench v2 补丁生成 Pass@1 达 70.5%，逼近 Neon 的 70.7% 但推理成本减半",
+        "WebExploitBench v1.2 漏洞召回率达 47.2%，提示注入攻击成功率仅 1.3%",
+        "仅通过 Gemini Platform API 向审批账户开放，实行 30 天日志留存监管"
+      ],
+      "so_what": "大幅降低了自动化防御与并行安全编排的推演成本，使企业级安全运营中心（SOC）全面 Agent 化更具可行性。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-24T11:46:27+00:00",
+      "extra_sources": [],
+      "tags": [
+        "网络安全",
+        "Gemini",
+        "企业安全"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "Anthropic 更新 Claude 宪法：明确自主 Agent 协作准则并采用 CC0 开源",
+      "original_title": "Updating Claude’s constitution",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "发布 v2 版宪法规范高自主性场景，以 CC0 协议向全球开发者开放复用。",
+      "key_facts": [
+        "针对自主性增强及缺乏人工复核的场景，细化了与其他 AI Agent 协作的行为规范",
+        "宪法直接参与模型对齐训练，用于生成合成数据以及定向行为示例数据集",
+        "全文以 Creative Commons CC0 1.0 协议发布，任何团队均可免许可自由使用"
+      ],
+      "so_what": "为全行业多智能体协同对齐提供了公开的伦理模板，促使模型对齐从黑盒微调走向规则透明化。",
+      "open_source_angle": "",
+      "primary_url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "source_name": "Anthropic News",
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Anthropic",
+        "模型对齐",
+        "AI 宪法"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "DeepMind 发布 MultiVerse 基准：顶级 Agent 仍漏掉近三分之一日常任务",
+      "original_title": "Even top AI agents still miss nearly a third of everyday tasks, new Google Deepmind benchmark finds",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "在高仿 Gmail 与 Slack 等跨服务环境中实测 12 款模型，即便是最优者也频频折戟。",
+      "key_facts": [
+        "构建复刻 Gmail、Slack 等服务的协同沙箱，专门评测跨多工具的真实事务执行力",
+        "包含日程缺失必须主动向用户确认等严苛场景，若根据周期日程主观臆断即判失败",
+        "参测的 12 款大模型中，即使表现最好的系统也在近三分之一的任务上未能完成"
+      ],
+      "so_what": "撕掉了基模型在简单工具调用上的虚假繁荣，揭示出真实职场自动化必须解决“主动澄清与信息缺失处理”瓶颈。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-25T08:00:10+00:00",
+      "extra_sources": [],
+      "tags": [
+        "DeepMind",
+        "基准评测",
+        "办公自动化"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "RSIBench 基准发布：AI 智能体能否自主进化其 Harness 框架？",
+      "original_title": "[论文] RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "section": "open_source",
+      "importance": 5,
+      "one_liner": "首个测试 Agent 在固定权重下自主迭代开源框架并检验未见任务泛化性的基准上线。",
+      "key_facts": [
+        "固定模型权重，智能体依据任务轨迹自主修改开源 Pi harness，经训练集验证后迭代推进",
+        "在终端、环境学习、软件工程及科学四类 100 项任务中，在保留测试集上评估最终表现",
+        "Claude Opus 5 在保留任务取得 +8.33 百分点提升，而 GPT-5.5 仅微增 +0.55 百分点且泛化不均"
+      ],
+      "so_what": "打破了“自改进等于自过拟合”的黑盒，为大模型不依赖重新预训练实现持续工程进化提供了量化标准。",
+      "open_source_angle": "解决了 Agent 进化缺乏严谨未见任务评测的痛点。对比传统 prompt 微调，它直接优化调度 harness 并闭环验证。代码与数据集已开源至 rsigym.org，开发者可直接复现或测试自研模型。",
+      "primary_url": "https://huggingface.co/papers/2612.41450",
+      "source_name": "Hugging Face Daily Papers",
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Agent",
+        "开源基准",
+        "自我改进"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "CMU 开源 FlashCUA：开箱即用的百毫秒级计算机控制系统",
+      "original_title": "FlashCUA is a fast, open-source alternative to OpenAI's Skydive for computer use",
+      "section": "open_source",
+      "importance": 5,
+      "one_liner": "无需专用微调，让开源多模态模型以 100 毫秒步频驱动电脑桌面。",
+      "key_facts": [
+        "Qwen4-35B-A3B 在单张 B300 GPU 上每步响应约 100 毫秒，速度约为 Skydive 的两倍",
+        "采用紧凑指令格式、仅传输屏幕差异区域，并在 GPU 处理前序帧时流水线式捕获下一帧",
+        "在 OSWorld-50 上该模型完成率达 75.8%，四卡 Deepseek-V4.1-Flash 则达 87.6%"
+      ],
+      "so_what": "大幅拉低了实时 GUI 操作的门槛，证明通用视觉语言模型配合极致工程流水线即可叫板专用商业方案。",
+      "open_source_angle": "解决了传统 Computer Use 延迟高、必须重度微调的痛点。通过传输增量截图与精简指令降低开销，系统以 Apache 2.0 协议开源，开发者可直接接入开源 VLM 进行测试，但高频运行开销仍需评估。",
+      "primary_url": "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-25T19:35:47+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Computer Use",
+        "开源工具",
+        "多模态"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "腾讯开源 Hy4.1 Flash：1M 上下文与 12B 激活的端到端 MoE 多模态模型",
+      "original_title": "Hy4.1 Flash",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "总参数 220B 仅激活 12B，融合混合注意力与 0.85B 投机解码草稿模型。",
+      "key_facts": [
+        "原生支持图文输入与 1M 上下文，42 层主干由 1 个稠密层与 41 个 MoE 层构成",
+        "稀疏注意力与滑动窗口以 1:3 交替，低维 LatentMoE 每次激活 512 路由专家中的 16 个",
+        "引入 63.5B 的 Engram N-gram 嵌入表，并内置 0.85B 的 DFly2.1 支持低成本投机解码"
+      ],
+      "so_what": "在长文本和多模态场景下实现了极高的推理吞吐收益，为高性价比私有化部署提供了扎实基座。",
+      "open_source_angle": "解决了百万上下文 MoE 部署算力消耗过大的痛点。结合共享 KV Cache 的投机草稿小模型降低解码延迟，权重与 GGUF 均已公开，兼容 vLLM 和 SGLang，开发者开箱即用。",
+      "primary_url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-25T19:50:33+00:00",
+      "extra_sources": [],
+      "tags": [
+        "MoE",
+        "多模态",
+        "开源模型"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "Cerebras 遭投资者诉讼：晶圆级超大 AI 芯片被指实际损耗远超披露",
+      "original_title": "World’s largest AI chip is wearing out far faster than Cerebras told investors, lawsuit alleges",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "诉讼指控其晶圆级芯片真实老化速度远快于 IPO 文件陈述，引发业界震动。",
+      "key_facts": [
+        "投资者发起诉讼，指控 Cerebras 的晶圆级（wafer-scale）AI 芯片磨损速度远快于其 IPO 文件陈述",
+        "事件直指超大面积晶圆级芯片在长期高负载运行下的可靠性与硬件折旧真实表现"
+      ],
+      "so_what": "晶圆级非标芯片路线在算力密度领先的同时，其长期物理耐久度正遭遇资本与客户的严密审视。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/worlds-largest-chip-is-wearing-out-far-faster-than-cerebras-told-investors-lawsuit-alleges-short-seller-pegs-real-lifespan-at-1-5-to-2-5-years-wafer-scale-system-measured-idling-at-80-percent-of-its-rated-power-versus-20-percent-for-nvidia-gpus",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-25T12:30:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Cerebras",
+        "晶圆级芯片",
+        "硬件风控"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "范式智能开源 4B 端侧规划模型 Phai-E1：支持离线长程机器人决策",
+      "original_title": "范式智能PhanthyMotus接入4B端侧Planner Phai-E1，官方称无网环境可逼近GPT-6.3 Astra级机器人规划",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "4B 参数离线运行，在 LIBERO 基准上将未微调的 Pi0.5 表现拉升至 0.75。",
+      "key_facts": [
+        "后训练覆盖超 10 万条真机与仿真轨迹，通过 MCP 总线接入 Agent 形成异常重规划闭环",
+        "在 LIBERO-Pro 四项子任务平均分由 0.53 提升至 0.75，逼近云端大模型直驱水平",
+        "真机已在 Franka 机械臂完成朝向判断、偏差自纠与积木成词，无云端依赖与人工介入"
+      ],
+      "so_what": "证明小参数端侧模型专注高级任务规划可显著释放通用硬件潜能，为离线具身智能落地铺平了道路。",
+      "open_source_angle": "",
+      "primary_url": "https://www.qbitai.com/2026/12/519396.html",
+      "source_name": "量子位",
+      "published_at": "2026-12-25T03:44:33+00:00",
+      "extra_sources": [],
+      "tags": [
+        "具身智能",
+        "机器人规划",
+        "端侧模型"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "Linux 7.5 精简 67 行代码：AMD Zen 1 至 Zen 4 内存管理提速最高达 8%",
+      "original_title": "AMD Zen 1 to Zen 4 CPUs to get performance boost after 67 lines of Linux code deleted",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "未增添任何新代码，仅凭清理过时冗余逻辑使特定内存操作提速达 8%。",
+      "key_facts": [
+        "Linux 7.5 内核合并优化补丁，通过删除 67 行旧代码改善内存管理",
+        "涵盖 AMD Zen 1 到 Zen 4 架构全系处理器，特定内存管理操作速度提升最高达 8%"
+      ],
+      "so_what": "生动诠释了底层开源系统的重构价值——摆脱历史包袱往往比堆叠复杂优化更具立竿见影的性能收益。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/software/linux/amd-zen-1-to-zen-4-cpus-to-get-performance-boost-after-67-lines-of-linux-code-deleted-certain-memory-operations-up-to-8-percent-faster-with-no-new-code-added",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-25T11:44:57+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Linux内核",
+        "AMD Zen",
+        "底层优化"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "AI自主进化基准出炉，百毫秒级桌面控制系统开源",
+    "style": "dual",
+    "summary": "本期早茶带你速览前沿科技：RSIBench量化AI自我进化能力，FlashCUA实现百毫秒级电脑桌面接管。更有DeepMind揭示智能体职场软肋，英伟达低成本3D生成，以及Cerebras芯片诉讼风波等硬核快报。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "大家早安，我是晓晓。今天是2026年12月26日，欢迎收听科技早茶。今天最硬核的看点，绝对是AI智能体不仅能自己改代码进化，还能以百毫秒级的速度直接接管你的电脑桌面了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "早安我是云希。没错，今天开源社区和智能体领域算是交出了一波实打实的工程答卷。从自我进化评测到端侧控制，全都是奔着落地去的，咱们挨个来盘一盘。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "先说这个听起来有点科幻的RSIBench基准。之前大家都说AI能自我改进，但这到底是不是在盲目过拟合？现在终于有个量化标准来测这事儿了对吧？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，这事有意思在哪呢，RSIBench把大模型的权重锁死，让智能体自己去改开源的调度框架。这就好比不给你换大脑，但让你自己去优化干活的工具和流程。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这类比很贴切。那实测下来各家模型表现怎么样？有没有谁真的靠自己把没见过的任务给做好了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "差距还挺大。在保留测试集上，Claude Opus 5硬是把成绩拉升了8.33个百分点。反观GPT-5.5只微增了0.55个百分点，泛化表现参差不齐。这说明不重新预训练，AI也能持续进化。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "看来自我进化这块Claude暂时领先了。说回我们普通人最关心的，AI帮我们操作电脑这事儿。卡内基梅隆大学开源了一个叫FlashCUA的系统，说是速度极快？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "相当快。它用单张B300显卡跑Qwen4-35B-A3B模型，每步响应只要100毫秒。这速度差不多是OpenAI那个Skydive方案的两倍，直接把图形界面操作的延迟给打下来了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "100毫秒，那基本就是人眼觉得很流畅的无缝操作了。它是怎么做到这么快的？难道不需要专门去搞重度微调吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "说白了就是极致的工程流水线。它只传输屏幕有变化的区域，指令也极度精简，而且显卡处理上一帧的时候，下一帧就已经在抓取了。用通用多模态模型就能直接叫板商业方案。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "听起来AI当打工人指日可待了。不过DeepMind今天发了个MultiVerse基准，好像又给AI泼了盆冷水，说顶级智能体连日常任务都有近三分之一完不成？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "确实。DeepMind搞了个高仿的Gmail和Slack沙箱环境。测试发现，这些AI处理跨工具事务时频频翻车。最致命的弱点就是，遇到信息缺失，它们不会主动去问人类。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "也就是喜欢靠主观臆断去瞎猜对吧？比如日程没写清楚，它就自己脑补个时间，这在真实职场里可是大忌啊。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "一针见血。所以这基准撕破了简单工具调用的虚假繁荣。真实职场的自动化，必须解决主动澄清和信息缺失处理这个瓶颈，不然谁敢把工作真交给它。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "明白，落地还得踩实。再来看看英伟达今天开源的nano-code2video，说是把大模型生成视频从像素梦境，变成了完全基于物理引擎的可编辑3D资产？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这个特别硬核。他们调用GPT-6.3 Astra驱动Blender建模物理仿真。演示里多智能体直接把底盘、轮胎物理碰撞，甚至挡风玻璃擦泥水的动态全给建出来了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "我记得之前有个旧版演示，动用了515个智能体跑了33个小时，消耗了62.8亿Token，光成本就烧了4518美元，这谁用得起啊？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "所以这次新版的常驻技能模块从源头精简了代码。Token成本直接降低了百分之六十九，实际开销减少了百分之五十三。这给代码生成3D内容开辟了新路子。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "成本降下来才是王道。接下来进入咱们的科技快报串烧。Anthropic今天更新了Claude的第二版宪法，明确了多智能体协作准则，而且直接用CC0协议免许可开源了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "硬件圈也有个大瓜。那个做晶圆级超大AI芯片的Cerebras被投资者起诉了，指控他们芯片在长期高负载下的真实老化速度，远快于IPO文件里的陈述，物理耐久度遭遇信任危机。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "哇，这可是重磅炸弹。另外腾讯开源了百万上下文的混元4.1 Flash模型。还有个有趣的，Linux 7.5内核仅删除了67行冗余代码，就让AMD Zen 1到Zen 4的内存管理提速最高达百分之八。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "摆脱历史包袱比堆叠优化更管用。最后谷歌还发了个主攻网安防守的Gemini Helium模型，补丁生成能力逼近Neon，但推理成本减半，企业安全中心全面Agent化又近了一步。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "今天的早茶真是信息量满满，从自我进化的评测，到百毫秒接管电脑，再到删减代码带来的性能飞跃，技术落地的速度比我们想象的还要快。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，无论大模型还是底层硬件，都在朝着更务实、更低成本的方向狂奔。想了解今天这些硬核论文和开源项目的细节，记得去看看早报长图或者单集简介里的原文链接，我们明天见。"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 116,
+    "cluster_count": 115,
+    "selected_count": 10,
+    "enrichment": {
+      "full_text": 6,
+      "abstract": 1,
+      "readme": 1,
+      "snippet_only": 2
+    },
+    "podcast_chars": 1786,
+    "token_usage": {
+      "prompt_tokens": 39066,
+      "output_tokens": 5564,
+      "thoughts_tokens": 5650,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 29,
+        "failed": 2,
+        "items": 240,
+        "errors": {
+          "The Robot Report": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.therobotreport.com/feed/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
+          "极客公园": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.geekpark.net/rss'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+        }
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 9
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 271,
+      "skipped_old": 128,
+      "skipped_recently_published": 27,
+      "after_filter": 116
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-26/podcast.mp3",
+    "audio_duration_sec": 351.91,
+    "audio_bytes": 2111472,
+    "poster_rel": "episodes/2026-12-26/poster.png"
+  }
+}

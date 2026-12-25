@@ -1,0 +1,435 @@
+{
+  "date": "2026-12-11",
+  "issue_number": 14,
+  "generated_at": "2026-12-11T07:34:05.271885+08:00",
+  "headline": "黄仁勋国会听证宣布云系统所有权新规，DeepMind与OpenAI同日竞逐生物计算前沿",
+  "editor_note": "大家早上好！今天科技圈迎来了算力监管与前沿生命科学的双重重磅进展：黄仁勋在国会听证中透露将对区域云服务商保留AI系统所有权以杜绝芯片转运；与此同时，DeepMind推出绘制细胞信号网络的AlphaFold Kinome，OpenAI也发布了攻关冷冻电镜分子重构的基准测试，AI在微观物理与生物世界的渗透正在急剧加速。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "Google DeepMind 发布 AlphaFold Kinome：揭秘细胞激酶调控网络与 1.5 亿项信号预测",
+      "original_title": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "基于 AlphaFold 3 打造，预测激酶如何开关蛋白质以协调细胞决策，助力癌症机制研究。",
+      "key_facts": [
+        "模型专门预测细胞信号酶（激酶）如何对目标蛋白进行磷酸化开关控制，突破此前超95%磷酸化位点未知激酶来源的瓶颈。",
+        "与欧洲生物信息学研究所（EMBL-EBI）合作，在 AlphaFold 数据库中公开发布覆盖人类及5种模式生物的超1.5亿条激酶信号预测。",
+        "同步推出面向 Google Antigravity 的 AlphaFold Kinome Science Skill 科学工具。"
+      ],
+      "so_what": "省去了湿实验中耗时高昂的短肽筛选与生化检测，极大加速了人类对细胞信号通路异常及癌症发病机制的系统性解析。",
+      "open_source_angle": "",
+      "primary_url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "source_name": "Google DeepMind Blog",
+      "published_at": "2026-12-10T13:59:25+00:00",
+      "extra_sources": [],
+      "tags": [
+        "DeepMind",
+        "AlphaFold",
+        "计算生物",
+        "癌症研究"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "谷歌发布语音识别模型 Gemini Transcribe 1：支持8小时长音频与实时88种语言转写",
+      "original_title": "Gemini Transcribe 1",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "推出实时流式与长音频批处理两款专用模型，现已登陆 Google AI Studio 与 API。",
+      "key_facts": [
+        "Gemini Transcribe Live 1 专为实时流式设计，支持88种语言，适配高噪音通话场景与实时语音智能体。",
+        "Gemini Transcribe 1 可批处理最长达8小时的预录音频，具备时间戳生成与多人声分离辨识能力。",
+        "两款模型均允许用户输入至多1000个自定义专有名词词汇以保证拼写准确，且后续将接入 Gemini 应用与 YouTube。"
+      ],
+      "so_what": "长程录音与多语种流式转写的兼顾，降低了开发者构建长时会议总结、呼叫中心智能体及实时视频字幕的接入与工程门槛。",
+      "open_source_angle": "",
+      "primary_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-10T17:17:34+00:00",
+      "extra_sources": [],
+      "tags": [
+        "谷歌",
+        "Gemini",
+        "语音识别",
+        "Speech-to-Text"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "OpenAI 推出 CryoAnalysisBench：GPT-6.2 Astra 可自主重构冷冻电镜分子三维结构",
+      "original_title": "Reconstructing molecular structures with AI",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "AI Agent 脱离 RELION 等专用软件自主编写代码，数小时内完成传统需数周的冷冻电镜结构解析。",
+      "key_facts": [
+        "评估显示 GPT-6.2 Astra 能够从原始显微镜影片自主重构密度图，并根据序列与图谱构建原子模型，水平匹敌人类专家。",
+        "该智能体不依赖 RELION 或 Coot 等成熟专业软件，而是自主编写计算脚本并利用中间结果驱动运动修正、颗粒挑选及密度精炼。",
+        "OpenAI 联手 Ligo Biosciences 构建了 CryoAnalysisBench 基准，部分数据集分析时间由传统数周压缩至数小时。"
+      ],
+      "so_what": "证明了前沿推理大模型具备直接处理生物物理底层原始实验数据的内在推理与科学编程能力，将显著压缩新药靶点研发早期周期。",
+      "open_source_angle": "",
+      "primary_url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "source_name": "OpenAI News",
+      "published_at": "2026-12-10T08:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "OpenAI",
+        "冷冻电镜",
+        "结构生物学",
+        "科学智能体"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "路透社：DeepSeek 计划以约 2500 亿美元估值冲刺上海科创板 IPO",
+      "original_title": "DeepSeek reportedly seeks a $250B valuation in a Shanghai IPO",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "消息称其拟于 2027 年 2 月初提交上市申请，目标年中共挂牌，估值较此前大幅跃升。",
+      "key_facts": [
+        "知情人士称 DeepSeek 内部近期讨论了约 2500 亿美元的上市估值目标，拟选择在上海证券交易所科创板挂牌上市。",
+        "知情人士称其目标是在 2027 年 2 月 6 日农历春节前递交上市申请，并争取在 2027 年年中挂牌，但时间表和估值尚未最终敲定。",
+        "消息人士透露，DeepSeek 曾在 2026 年 10 月完成一轮超 1000 亿元人民币的融资，当时估值超 6000 亿元（约 900 亿美元）。"
+      ],
+      "so_what": "若最终成行，该上市将成为全球公开资本市场对开源大模型原生领军者最具标杆意义的定价事件，同时重塑国内科技股资产配置格局。",
+      "open_source_angle": "",
+      "primary_url": "https://maccus.fr/en/deepseek-ipo-250-billion/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-10T19:11:45+00:00",
+      "extra_sources": [],
+      "tags": [
+        "DeepSeek",
+        "IPO",
+        "科创板",
+        "人工智能融资"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "[论文] CausalViT：突破百万级视觉 Token 的原生因果视觉编码器与高效稀疏方案",
+      "original_title": "[论文] CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
+      "section": "open_source",
+      "importance": 5,
+      "one_liner": "在恒定历史显存下扩展至数百万视觉 Token，配合选择器带来 2.23 倍 LLM Prefill 加速。",
+      "key_facts": [
+        "采用 3:1 混合时空架构，帧内双向交互搭配严格跨帧因果，利用固定大小循环状态的 KDA 传递长程时序上下文。",
+        "两阶段预训练依次使用了 200 亿图文对与 50 亿图文加 100 万小时视频文本数据，在图文理解与长视频评测中领先主流编码器。",
+        "搭配的 PatchSelector 稀疏选择器可在几乎无损精度下剔除 60%~75% 视觉 Token，并在 256K 上下文下带来 2.23 倍 Prefill 提速。"
+      ],
+      "so_what": "解决了超长视频与多轮多模态智能体因历史帧 Token 爆炸导致显存见顶的顽疾，为端侧或云端实时长视频流处理提供了即插即用底座。",
+      "open_source_angle": "痛点在于长视频视觉编码器显存开销随时间线性甚至二次方膨胀。CausalViT 创新结合了定长循环状态与邻近注意力，配合 PatchSelector 剪掉绝大部分冗余 Token，为长视频推理解码大幅降本。目前论文已发布，可追踪其配套主干与蒸馏方案接入自有流水线。",
+      "primary_url": "https://huggingface.co/papers/2612.11463",
+      "source_name": "Hugging Face Daily Papers",
+      "published_at": "2026-12-06T19:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "视觉编码器",
+        "多模态",
+        "稀疏注意力",
+        "长视频推理"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "Meta 与英伟达联合优化 TorchTitan：Vera Rubin NVL72 预训练吞吐达成 4 倍加速",
+      "original_title": "Meta and NVIDIA Accelerate a Muse Spark Open Pretraining Workload 4× on Vera Rubin NVL72 with TorchTitan",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "软硬件协同发力 MoE 负载，软硬件优化各贡献 2 倍提速，配方即将全部开源合并。",
+      "key_facts": [
+        "在开源预训练任务 Muse Spark Open 上，Vera Rubin NVL72 相比最初在 GB300 NVL72 上的 MXFP8 基线实现了 4 倍吞吐提升。",
+        "性能收益来自双重协同：TorchTitan 软件侧优化在 GB300 上带来 2 倍提速，升级至 Vera Rubin NVL72 硬件平台再翻一倍。",
+        "该训练代码与模型权重均开源，软件改进已向上游贡献至 PyTorch 与 TorchTitan，基准配方即将提交合入。"
+      ],
+      "so_what": "验证了新一代整机柜液冷集群在大规模 MoE 跨节点专家分发与低精度计算上的通信效率，为百亿至千亿级开源大模型训练确立了标准化方案。",
+      "open_source_angle": "痛点在于超大规模 MoE 模型训练中的专家路由通信开销与低精度数值稳定性。该方案完全基于开源的 TorchTitan 工具链实现，无需闭源魔改，且相关 Benchmark 配方与补丁将全部合入 PyTorch 主干，开发者可直接复现并在原生集群中使用。",
+      "primary_url": "https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan/",
+      "source_name": "PyTorch Blog",
+      "published_at": "2026-12-10T16:52:32+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Meta",
+        "英伟达",
+        "TorchTitan",
+        "PyTorch"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "[GitHub] MiniMax 开源 MFlashKV：支持 GPU 与昇腾直接读写 NVMe SSD 的算子库",
+      "original_title": "[GitHub] MiniMax-AI/MFlashKV",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "解绑 Linux 文件系统，让加速卡内核以 4 KiB 块级直通 NVMe SSD 处理长上下文 KV Cache。",
+      "key_facts": [
+        "允许加速卡内核直接读写 NVMe SSD 上的 4 KiB 数据块，通过专有内核模块接管控制器并分配独立队列对。",
+        "同时提供对 NVIDIA CUDA（通过 DOCA GPUNetIO 驱动本地 NVMe 或 RoCEv2）与昇腾 950 AIV（通过专用 UDMA 队列）的双平台原生支持。",
+        "两端共用同一套描述符数组与设备端请求计数接口，写入操作直接绕过文件系统以块计数进行覆盖。"
+      ],
+      "so_what": "消除了长文本模型推理时 KV Cache 落盘与读写反复经过主机 CPU 与文件系统协议栈的巨大延迟与内存搬运损耗，利好极长上下文卸载系统架构。",
+      "open_source_angle": "解决了长上下文大模型推理中内存装不下 KV 缓存、传统文件系统 IO 慢的痛点。方案支持在 CUDA 与昇腾芯片上用统一接口裸盘存取 4KiB 块。上手注意：使用前需卸载文件系统并停止现有 IO，测试写入例程会直接覆盖裸盘数据，必须在专用离线 SSD 上运行。",
+      "primary_url": "https://github.com/MiniMax-AI/MFlashKV",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-10T13:56:49+00:00",
+      "extra_sources": [],
+      "tags": [
+        "MiniMax",
+        "KVCache",
+        "NVMe",
+        "CUDA"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "黄仁勋出席美众院情报委员会听证：英伟达将保留区域云系统所有权以防芯片转运",
+      "original_title": "Jensen Huang says Nvidia will ‘retain ownership’ of AI cloud systems to combat chip smuggling",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "英伟达推行合规新框架，向区域云厂商交付系统时将保留所有权并设物理审查。",
+      "key_facts": [
+        "黄仁勋在美众议院情报委员会闭门听证的讲稿中表示，英伟达将对提供给区域云服务商的计算机系统保留所有权。",
+        "新合规框架旨在杜绝转售与转运，提供对系统位置和使用者的可见性，并引入实体设备现场检查机制。",
+        "英伟达将与美国政府合作，且仅在上述新监管框架下向区域云提供商开放其最新的 Vera Rubin 芯片访问权限。"
+      ],
+      "so_what": "该举措标志着算力硬件交付模式从“直接售卖”向“强监管托管”转变，区域云服务商转售受阻，全球先进算力流通链路面临全面收紧。",
+      "open_source_angle": "",
+      "primary_url": "https://www.theverge.com/tech/1054033/jensen-huang-nvidia-house-intelligence-hearing",
+      "source_name": "The Verge AI",
+      "published_at": "2026-12-10T21:28:16+00:00",
+      "extra_sources": [
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/"
+        }
+      ],
+      "tags": [
+        "英伟达",
+        "黄仁勋",
+        "芯片合规",
+        "Vera Rubin"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "Black Forest Labs 收购 mimic robotics 组建机器人部门，打造软硬件全栈系统",
+      "original_title": "Black Forest Labs acquires mimic robotics",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "FLUX 团队吞并苏黎世仿生机械手创企，将推出端到端制造机器人与世界-动作模型。",
+      "key_facts": [
+        "mimic robotics 逾60名员工加入并转为 Black Forest Labs Robotics 独立部门，苏黎世成为该司第三个中心，总员工增至175人。",
+        "双方此前已联合推出基于 FLUX 3 训练的通用操作模型 FLUX-mimic，并已在奥迪工厂完成部署与测试。",
+        "新部门将向制造商交付端到端机器人系统，并通过开源权重、API 及企业专有模型输出 FLUX 物理世界动作模型（World-Action Models）。"
+      ],
+      "so_what": "从生成式文生图/视频跨界杀入具身智能，标志着头部生成式模型团队正加速将多模态先验与灵巧手硬件整合，竞逐工业制造落地。",
+      "open_source_angle": "",
+      "primary_url": "https://www.therobotreport.com/black-forest-labs-acquires-mimic-robotics/",
+      "source_name": "The Robot Report",
+      "published_at": "2026-12-10T21:46:09+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Black Forest Labs",
+        "具身智能",
+        "机器人",
+        "FLUX"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "英伟达展示前沿 AI 结合 Omniverse：GPT-6 Astra 驱动物理仿真场景构建与调试",
+      "original_title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "开发者借由大模型与 GPU 仿真库，5 天、40 美元算力耗费实现复杂多米诺机关模拟。",
+      "key_facts": [
+        "开发者使用 GPT-6 Astra 通过自然语言指令编写模拟代码，并结合 Omniverse 中的 ovnewton（物理）与 ovrtx（渲染）库构建物理交互场景。",
+        "AI 能够根据现有 SimReady 资产自适应调整道具排布，开发者引导模型纠正穿模错误并重新执行碰撞检测测试。",
+        "整个 Quack Café 场景构建历时约5天，在云端 NVIDIA L40S GPU 上耗时22小时，硬件使用成本仅约40美元。"
+      ],
+      "so_what": "前沿语言模型正从写静态代码演进为具备 3D 几何理解与物理因果调试能力的仿真工程师，大幅压缩了游戏关卡设计与机器人环境合成的门槛。",
+      "open_source_angle": "",
+      "primary_url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+      "source_name": "NVIDIA Blog",
+      "published_at": "2026-12-10T17:00:35+00:00",
+      "extra_sources": [],
+      "tags": [
+        "英伟达",
+        "Omniverse",
+        "GPT-6",
+        "物理仿真"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "老黄定云端算力新规，DeepMind与OpenAI决战生物计算",
+    "style": "dual",
+    "summary": "今天的科技早茶带你拆解算力与生物计算双重重磅！英伟达宣布区域云系统所有权新规，算力流通面临强监管；DeepMind与OpenAI同日发布生物大模型，AI自主解析分子结构；更有DeepSeek冲刺科创板的重磅传闻。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "大家早，欢迎收听科技早茶，我是晓晓。今天科技圈迎来了算力监管与生命科学的双重地震，老黄在国会听证会上宣布了云系统所有权新规。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "晓晓早，大家早，我是云希。没错，除了硬件这边的重磅，今天DeepMind和OpenAI还在生物计算前沿直接对垒了。赶紧泡杯咖啡，我们马上开聊。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "先聊聊英伟达。老黄在众议院情报委员会闭门听证上放话，以后提供给区域云服务商的AI系统，英伟达要保留所有权。这到底是怎么回事？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "说白了就是防芯片转运。这个新合规框架不仅保留设备所有权，还要引入现场物理检查。以后想买最新的Vera Rubin芯片，就必须接受这种强监管。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "以前是直接卖服务器，现在变成强监管托管了。这对全球先进算力流通来说，是不是意味着全面收紧？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "一针见血。区域云服务商以后想随便转售算力基本不可能了。英伟达等于把算力最终控制权捏在自己手里，这是硬件交付模式的历史性转折。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "算力是底座，但应用端更让人激动。今天DeepMind和OpenAI在生物计算上简直是神仙打架。DeepMind发布的AlphaFold Kinome，能预测细胞信号了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "对，基于AlphaFold 3打造，专门预测激酶怎么开关蛋白质。他们公开了超1.5亿条信号预测，突破了以往95%磷酸化位点未知来源的瓶颈。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这对普通人来说，是不是意味着科学家研究癌症发病机制时，能省掉大量既费时又昂贵的传统生化检测实验了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "完全正确。等于给细胞内部信号画了超清接线图。这极大加速了人类对细胞异常和癌症发病机制的系统性解析。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "OpenAI这边也没闲着，今天推出了CryoAnalysisBench基准。最夸张的是，GPT 6.2 Astra居然能自主重构冷冻电镜分子结构了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这事有意思在哪呢，这个AI完全不依赖传统专业软件，直接自己写脚本处理显微镜原始数据。原本人类专家要花几周的活，它几个小时搞定。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "几周压缩到几小时！这根本是个不知疲倦的顶尖科学家，新药研发找靶点的时间要被大幅缩短了吧。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，这证明前沿大模型已经具备直接处理底层生物物理数据的推理能力。AI在微观世界的渗透速度远超想象。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "聊完科学，看个震撼的资本消息。路透社爆料，DeepSeek计划以大约2500亿美元估值，冲刺上海科创板IPO。这数字太吓人了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "确实是个天文数字。听说目标在2027年2月初递交申请，争取年中挂牌。去年10月他们融资时估值就已经超过900亿美元了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "要真能按这个估值上市，绝对是全球资本市场对开源大模型领军者的超级标杆事件，国内科技股配置格局都要重塑了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "是的，市场对真正有硬核底座的AI企业给出了极高溢价。接下来几个月，整个创投圈估计都要紧盯着他们了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "接下来是科技快报。谷歌发布了语音识别模型Gemini Transcribe 1，支持8小时长音频和88种语言实时转写。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这对做超长会议总结和呼叫中心智能体的开发者很友好。另外，黑森林实验室收购了仿生机械手创企，要用FLUX 3打造端到端制造机器人了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "大家都抢着做物理世界动作模型啊。最后，MiniMax开源了支持显卡直通固态硬盘的算子库，解决长文本推理缓存慢的痛点，硬核开发者别错过。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错。今天聊到的所有模型细节、论文和开源项目指南，大家可以在单集简介或早报长图中直达原文。我们明天见。"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 180,
+    "cluster_count": 176,
+    "selected_count": 10,
+    "enrichment": {
+      "full_text": 8,
+      "abstract": 1,
+      "readme": 1
+    },
+    "podcast_chars": 1319,
+    "token_usage": {
+      "prompt_tokens": 38007,
+      "output_tokens": 5817,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 30,
+        "failed": 1,
+        "items": 248,
+        "errors": {
+          "极客公园": "ReadTimeout"
+        }
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 10
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 280,
+      "skipped_old": 79,
+      "skipped_recently_published": 21,
+      "after_filter": 180
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-11/podcast.mp3",
+    "audio_duration_sec": 267.0,
+    "audio_bytes": 1602000,
+    "poster_rel": "episodes/2026-12-11/poster.png"
+  }
+}
