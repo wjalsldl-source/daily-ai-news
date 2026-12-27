@@ -1,0 +1,445 @@
+{
+  "date": "2026-12-28",
+  "issue_number": 31,
+  "generated_at": "2026-12-28T07:32:51.871346+08:00",
+  "headline": "OpenAI 挑战数学千禧难题；英伟达 AI 芯片吞噬全球 6%~9% EUV 产能",
+  "editor_note": "大家早！OpenAI 圣诞预印本直指强 BSD 猜想引发数学界震动，而 Epoch AI 最新测算揭示英伟达芯片已占据全球近一成 EUV 光刻产能。从密码学防御到原生内核工程，硬核突破与算力底座正同步重构。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "OpenAI 发布数学预印本：探讨有理数域上椭圆曲线的强 BSD 猜想",
+      "original_title": "Full Birch and Swinnerton-Dyer Conjecture",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "OpenAI 官方数学仓库公开预印本，宣称主导系数公式对有理数域上所有椭圆曲线成立。",
+      "key_facts": [
+        "预印本题为《The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q》，署名为 OpenAI。",
+        "文章指出 BSD 主导系数公式对 Q 上的每个椭圆曲线均成立，并以导子为 389 的 2 阶曲线 E 展开示例推导。",
+        "通过更高整数处的精确样本确定商值，并将中心值评估为算术体积比，从而恢复 L 函数导数相关系数。"
+      ],
+      "so_what": "千年大奖难题 BSD 猜想迎来 AI 实验室的直接冲击，标志着前沿 AI 正在深度介入纯数学最高殿堂的理论突破。",
+      "open_source_angle": "",
+      "primary_url": "https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-27T10:10:21+00:00",
+      "extra_sources": [],
+      "tags": [
+        "OpenAI",
+        "数学猜想",
+        "BSD",
+        "前沿研究"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "Google DeepMind 为 Gemini 上线密码分析防御：严禁用于破解广泛加密算法",
+      "original_title": "Dedicated cryptanalysis safeguards for Gemini",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "DeepMind 更新禁止使用政策并在 Carbon/Neon 模型上限流密码学攻击行为。",
+      "key_facts": [
+        "针对 AI 在密码分析中加速破解主流加密的风险，DeepMind 更新了生成式 AI 禁止使用政策。",
+        "防护机制已部署于最新 Gemini 模型（Carbon 与 Neon），阻断削弱加密底层硬度假设或复杂度假说的行为。",
+        "防御性安全工作不受影响，安全从业者仍可用 Gemini 迁移代码至后量子密码学并调用安全密码库。"
+      ],
+      "so_what": "前沿模型对复杂数学和密码体系的破解潜能促使官方筑起安全高墙，防范针对公钥与网络安全底座的非对称攻击。",
+      "open_source_angle": "",
+      "primary_url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "source_name": "Google DeepMind Blog",
+      "published_at": "2026-12-27T14:50:31+00:00",
+      "extra_sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/"
+        },
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/048/262.htm"
+        }
+      ],
+      "tags": [
+        "Google",
+        "DeepMind",
+        "Gemini",
+        "密码学"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "Mistral AI 遭网络攻击：部分云端 Vibe 沙盒环境被未经授权访问",
+      "original_title": "法国 AI 新星 Mistral 遭网络攻击，部分 Vibe 沙盒环境被入侵",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "黑客入侵 11 月初创建的云端沙盒，可能泄露客户代码、对话及敏感凭据。",
+      "key_facts": [
+        "Mistral AI 于 12 月 24 日通报，不明第三方访问了 2026 年 11 月 3 日至 4 日创建的有限数量 Vibe 沙盒。",
+        "事件波及 Vibe Code 和 Vibe Work，潜在泄露内容包括 GitHub 源码、上传文档、对话记录与 API 密钥等凭据。",
+        "公司建议受影响用户立即撤销并重置所有可能保存在沙盒内的敏感登录令牌与密钥。"
+      ],
+      "so_what": "AI Coding Agent 依赖的云端交互式沙盒成为黑客高价值靶标，云原生执行环境的凭据隔离与权限管控敲响警钟。",
+      "open_source_angle": "",
+      "primary_url": "https://www.ithome.com/1/048/271.htm",
+      "source_name": "IT之家",
+      "published_at": "2026-12-27T23:04:19+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Mistral",
+        "网络安全",
+        "数据泄露",
+        "沙盒安全"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "腾讯推出 Hy World 3：利用代码智能体生成可自由编辑的 3D 世界",
+      "original_title": "Tencent's Hy World 3 turns text or images into editable 3D worlds",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "通过代码 Agent 实现 3D 生成场景中单一物体的移动、替换与场景拼接。",
+      "key_facts": [
+        "Hy World 3 支持从文本、静态图像或全景图生成可探索、可重新布局并相互拼接的 3D 虚拟场景。",
+        "系统引入代码智能体（coding agent），将生成场景中的独立物体转变为可自由移动或替换的实体模型。",
+        "腾讯旨在将该技术应用于游戏开发、VR 以及 AI 具身机器人的虚拟仿真训练环境中。"
+      ],
+      "so_what": "3D 场景生成正由“仅可漫游的死布景”进化为“可交互、可组装的动态资产”，大幅降低具身智能与游戏场景搭建门槛。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-27T09:54:10+00:00",
+      "extra_sources": [],
+      "tags": [
+        "腾讯",
+        "3D生成",
+        "具身智能",
+        "游戏开发"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "PocketNT：在安卓原生进程运行 Windows 程序的轻量用户态 NT 内核",
+      "original_title": "[GitHub] everettjf/PocketNT: A user-mode NT kernel that runs Windows on ARM64 programs natively on Android: no VM, no t",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "无需虚拟机，直接在 Android 上运行原生 ARM64 及转译后的 x64 Windows 软件。",
+      "key_facts": [
+        "PocketNT 作为一个用户态 NT 内核，直接将未修改的 Windows 程序和微软系统 DLL 加载进常规 Android 进程。",
+        "ARM64 代码直接运行在手机 CPU 上，0.2.0 版本更引入 Prism 转译器支持运行 x64 程序与 Direct3D 11 GPU 加速。",
+        "在 Pixel 10 Pro 上实测可启动 Edge、VS Code、LibreOffice、Notepad++ 以及 .NET 10/WPF 等运行环境。"
+      ],
+      "so_what": "打破了移动端与桌面 Windows 应用的虚拟机性能损耗鸿沟，为轻量跨架构移动生产力开拓了极具想象力的系统级路径。",
+      "open_source_angle": "痛点：移动设备运行桌面 Windows 软件传统方案依赖重型虚拟机，性能与资源开销巨大。优势：PocketNT 采用用户态 NT 内核，ARM64 原生直跑、无 VM 开销，支持 Prism 运行 x64 软件并集成安卓窗口管理。上手门槛：目前处于早期 0.2.0 阶段，已在 Pixel 10 Pro 实测验证，可直接下载测试体验。",
+      "primary_url": "https://github.com/everettjf/PocketNT",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-27T21:08:13+00:00",
+      "extra_sources": [],
+      "tags": [
+        "PocketNT",
+        "Android",
+        "Windows",
+        "ARM64"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "Blood-Browser：26MB 单文件无 Chromium 依赖的极速无头浏览器",
+      "original_title": "[GitHub] context-dot-dev/blood-browser: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright,",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "自研 Blood 语言编写，爬取 933 页内存仅需 29MB，内置 MCP 协议服务。",
+      "key_facts": [
+        "完全基于 Blood 语言从零实现，无 Chromium 内核代码，打包仅为单一 26 MB 可执行二进制文件。",
+        "在 933 页爬虫基准中内存占用仅 29 MB（相较无头 Chromium 的 1011 MB 降低 34 倍），耗时缩短至 3.8 秒。",
+        "内建 MCP 服务器支持，可直接无缝对接 Claude Code、Codex 及 Cursor 等 AI Agent 驱动网页交互。"
+      ],
+      "so_what": "颠覆了由臃肿 Headless Chromium 垄断的数据抓取与自动化生态，极低资源占用成为 AI Agent 批量抓取与浏览的首选底座。",
+      "open_source_angle": "痛点：Headless Chromium 动辄消耗数百兆内存，海量 Agent 并发抓取时常导致节点爆内存。优势：单文件 26MB，内存节省 34 倍，启动与渲染速度飞跃，自带 MCP 服务器无缝接入 AI 编码助手。上手门槛：提供 Linux、macOS 与 Windows x64 一键安装脚本，Node 环境亦可直接通过 npx 运行体验。",
+      "primary_url": "https://github.com/context-dot-dev/blood-browser",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-27T17:25:34+00:00",
+      "extra_sources": [],
+      "tags": [
+        "无头浏览器",
+        "Web爬虫",
+        "MCP",
+        "AI工具"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "FTLC：面向 C23 与 C++23 的超快多核原生编译器开源发布",
+      "original_title": "[GitHub] rysana-os/ftlc: FTLC is a C and C++ compiler",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "无第三方依赖、默认全核优化直出机器码，配备原生插件系统与自动修复诊断。",
+      "key_facts": [
+        "全面支持 C23 与 C++23 规范，自带独立运行时与基础库，并经千万级程序与真实项目交叉测试。",
+        "单可执行文件零外部依赖，默认启用优化并在所有 CPU 核心上并发编译，直接输出目标平台机器代码。",
+        "诊断工具提供代码自动修复与 JSON 格式输出，支持以原生运行速度深度融入编译流水线的扩展插件。"
+      ],
+      "so_what": "在 GCC 与 Clang 相对成熟但编译链路日益庞大的当下，新兴编译器以全核极速直出与现代语言支持发起效能革命。",
+      "open_source_angle": "痛点：现代大型 C/C++ 工程在主流编译器下构建耗时过长、工具链依赖复杂。优势：FTLC 零依赖静态打包，默认并行优化并直出机器码，编译极快且内置自动修复 linter 与原生级插件机制。上手门槛：官方提供一键 Shell 脚本下载 x86-64 Linux 等平台预编译二进制，可直接无缝开箱即用。",
+      "primary_url": "https://github.com/rysana-os/ftlc",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-27T13:06:58+00:00",
+      "extra_sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://rysana.com/ftlc"
+        }
+      ],
+      "tags": [
+        "FTLC",
+        "C++23",
+        "编译器",
+        "系统编程"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "Epoch AI 测算：英伟达 AI 芯片占用全球 6%~9% 的 EUV 光刻产能",
+      "original_title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "从 2023 年的约 1% 激增至 2026 年近一成，HBM 内存贡献了 60% 的新增光刻曝光需求。",
+      "key_facts": [
+        "英伟达芯片所需 EUV 曝光量从 2023 年的约 70 万次飙升至 2026 年的 1300 万次，全球占比达 6%~9%。",
+        "新增 EUV 需求中约 60% 来自高带宽内存（HBM），主因是芯片搭载量激增且新型 HBM 深度转向 EUV 工艺。",
+        "英伟达芯片光刻需求增速（2026 年预估 1.7 倍）虽较 2024 年放缓，但仍显著高于全球 EUV 扩产速度（1.25 倍）。"
+      ],
+      "so_what": "AI 算力扩张正在逼近全球先进制程设备的物理制造天花板，单家算力巨头的产能争夺已成为半导体供应链关键约束。",
+      "open_source_angle": "",
+      "primary_url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-27T13:29:24+00:00",
+      "extra_sources": [],
+      "tags": [
+        "英伟达",
+        "EUV",
+        "ASML",
+        "半导体"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "JSON Huang：利用 GPU 并行原语与状态机实现极速 JSON 解析",
+      "original_title": "JSON Huang: an algorithm for parsing JSON on GPUs",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "通过前缀和与一元单子算法，挑战将顺序字符流解析完整迁移至 GPU 执行。",
+      "key_facts": [
+        "算法旨在通过映射（maps）、幺半群（monoids）与前缀扫描（prefix scans）等并行原语，在 GPU 上彻底并行化 JSON 解析。",
+        "针对字符状态判定难题，通过在 GPU 上并行化有限状态机，使各计算线程无需逐字节依赖即可识别字符串边界。",
+        "作者使用自研的 Rust 库 pleasant 实现计算图流水线，并结合 graph.profile() 进行优化以挑战 simdjson 吞吐表现。"
+      ],
+      "so_what": "打破了文本解析只能依赖 CPU 顺序处理的固有范式，为大模型推理与大数据管线中密集的结构化数据吞吐探索全新加速架构。",
+      "open_source_angle": "",
+      "primary_url": "http://chunkofcoal.com/posts/gpu-json/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-27T16:51:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "GPU计算",
+        "JSON解析",
+        "Rust",
+        "并行算法"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "受困能耗瓶颈：数据中心将于 2027 年迎来大模型存内模拟计算芯片",
+      "original_title": "Power-Hungry Data Centers Welcome Analog Chips in 2027",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "Mythic AI 与 EnCharge AI 押注模拟存内计算，破除大模型数据搬运能耗枷锁。",
+      "key_facts": [
+        "Mythic AI 计划于 2027 年推出名为 Vanguard 的数据处理设备，专为大型语言模型繁重工作负载设计模拟计算芯片。",
+        "模拟计算直接在存储单元内执行计算，彻底消除传统冯·诺依曼架构下逻辑与内存芯片间来回搬运数据的能耗瓶颈。",
+        "受制于计算噪声与精度问题，模拟计算此前主要局限在边缘端，如今数据中心的功耗硬约束正倒逼其向大模型中心算力突围。"
+      ],
+      "so_what": "功耗墙正成为大模型数据中心扩展的最大阻力，存内模拟计算有望以极小功耗重塑大模型推理基础架构。",
+      "open_source_angle": "",
+      "primary_url": "https://spectrum.ieee.org/analog-ai-chips",
+      "source_name": "IEEE Spectrum",
+      "published_at": "2026-12-26T15:00:02+00:00",
+      "extra_sources": [],
+      "tags": [
+        "模拟芯片",
+        "存内计算",
+        "数据中心",
+        "Mythic AI"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "OpenAI 死磕千禧数学难题，英伟达吞噬全球光刻产能",
+    "style": "dual",
+    "summary": "本期早茶极度硬核！OpenAI 圣诞预印本直指 BSD 数学猜想，DeepMind 为大模型筑起密码学安全高墙。硬件端，英伟达竟吃下全球近一成 EUV 产能；开源圈更有在安卓原生直跑 Windows 的极客神器。快来一起补充今日科技能量！",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "朋友早，我是晓晓。今天可太硬核了，OpenAI 居然发文死磕数学千禧年难题，而英伟达正悄悄吞噬全球近一成的光刻机产能。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "大家早，我是云希。前沿 AI 正深度介入纯数学殿堂，底层算力也快摸到物理天花板了。咱们今天就聊聊这些硬核突破。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "先说 OpenAI，他们在圣诞节发了篇预印本，直接冲着千年大奖难题 BSD 猜想去了。这跟平时用大模型算数学题是一回事吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "完全不是。这次 OpenAI 宣称 BSD 主导系数公式对有理数域上所有椭圆曲线都成立，还用导子为 389 的 2 阶曲线做了示例推导。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "听着就烧脑。感觉 AI 以前只是做算术，现在直接去攻克数学未解之谜了，标志着前沿研究又上了一个大台阶。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没毛病。通过更高整数处的精确样本确定商值，恢复 L 函数导数相关系数。AI 已经开始自己造顶尖理论工具了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "AI 这么聪明，会不会被用来破解密码？我看到 DeepMind 刚为 Gemini 上线了密码分析防御，严禁破解加密算法。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "晓晓担忧得对。官方在最新 Carbon 和 Neon 模型上限流了密码学攻击，阻断削弱加密底层硬度假设的操作，防范非对称攻击。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "筑起安全高墙是对的，但这不会影响正常的网络安全防护吧？毕竟我们也需要用 AI 来寻找系统漏洞提前打补丁。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "放心，防御性工作不受影响。从业者还是可以用 Gemini 把代码迁移到后量子密码学，或者调用安全密码库。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "聊完软件看硬件。Epoch AI 测算，英伟达的 AI 芯片居然占据了全球百分之六到九的 EUV 光刻产能，这在 2023 年才百分之一。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "数据很恐怖，英伟达需要的曝光量飙升到了 1300 万次。而且新增需求里百分之六十都是高带宽内存 HBM 贡献的。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "为了喂饱大模型，连配套内存都在疯狂消耗光刻机产能。单家巨头的争夺岂不是成了半导体供应链的关键约束？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "确实逼近物理天花板了。英伟达 2026 年预估一点七倍的光刻需求增速，依然显著高于全球 EUV 一点二五倍的扩产速度。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "产能受限，开源倒是有惊喜。今天 GitHub 上的 PocketNT 挺火，号称不用虚拟机，直接在安卓上跑原生 Windows 程序。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这项目很极客，是个用户态 NT 内核，直接把未修改的 Windows 程序加载进安卓进程。零点二点零版本还支持 Prism 转译跑 x64。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "以前用模拟器跑，手机烫得能煎鸡蛋还特别卡。这个原生直跑没有虚拟机开销，真能在手机上顺畅办公吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "体验飞跃。ARM64 代码直接跑在手机 CPU 上，作者在 Pixel 10 Pro 实测，直接启动了 Edge 浏览器和 VS Code。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "以后出门带手机就能敲代码了。进入科技快报，无头浏览器 Blood Browser 单文件 26 兆，爬 933 页内存只要 29 兆，省了 34 倍。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "它无 Chromium 依赖，内置 MCP 协议，是 AI 抓取神器。另外腾讯推出 Hy World 3，用代码智能体生成可自由编辑的 3D 世界。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "做游戏和训练机器人都更方便了。硬件上，Mythic AI 计划在 2027 年推出存内模拟计算芯片，彻底消除数据搬运能耗。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "用极小功耗重塑推理架构。今天聊得挺深，想看 OpenAI 预印本或 PocketNT 源码，记得在早报长图或简介直达原文，明天见！"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 90,
+    "cluster_count": 88,
+    "selected_count": 10,
+    "enrichment": {
+      "full_text": 7,
+      "readme": 3
+    },
+    "podcast_chars": 1337,
+    "token_usage": {
+      "prompt_tokens": 40693,
+      "output_tokens": 5629,
+      "thoughts_tokens": 11880,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 29,
+        "failed": 2,
+        "items": 240,
+        "errors": {
+          "The Robot Report": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.therobotreport.com/feed/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
+          "极客公园": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.geekpark.net/rss'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+        }
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 13
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 275,
+      "skipped_old": 160,
+      "skipped_recently_published": 25,
+      "after_filter": 90
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-28/podcast.mp3",
+    "audio_duration_sec": 250.8,
+    "audio_bytes": 1504800,
+    "poster_rel": "episodes/2026-12-28/poster.png"
+  }
+}
