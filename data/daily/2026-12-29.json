@@ -1,0 +1,448 @@
+{
+  "date": "2026-12-29",
+  "issue_number": 32,
+  "generated_at": "2026-12-29T07:32:49.741167+08:00",
+  "headline": "Claude桌面端暗藏检测模块引风波，美芯片出口新规不经总统签署将直接生效",
+  "editor_note": "早上好！年末科技圈波澜不断：Anthropic桌面客户端暗藏设备检测机制被社区抓包并火速下线；美对华AI芯片出口新规进入10天自动生效倒计时；同时，KV Cache压缩与端侧类脑计算等底层技术迎来了扎实的硬核进展。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "Claude Desktop被曝内置加密设备检测模块，Anthropic火速下线并致歉",
+      "original_title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "社区逆向发现Claude客户端含未公开设备检测代码，官方称用于防刷号并已在更新中移除。",
+      "key_facts": [
+        "逆向分析发现Claude Desktop内置名为Umber Finch的加密模块，服务端解锁后可收集用户设备详情",
+        "Anthropic工程师回应称该模块仅针对部分账号测试以打击账号农场和黄牛，未读取聊天内容，目前已被停用",
+        "受影响版本集中于2026年12月15日至28日期间发布的4个构建分支，版本号20.3155.2已彻底移除该模块"
+      ],
+      "so_what": "商业AI客户端在未告知用户的情况下嵌入设备层检测，极易引发开发者对隐私与供应链安全的信任危机，第三方排查脚本的迅速走红也反映了社区的强烈警惕。",
+      "open_source_angle": "",
+      "primary_url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-28T02:32:15+00:00",
+      "extra_sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://github.com/LayoutXML/Umber-Finch-check"
+        },
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse"
+        }
+      ],
+      "tags": [
+        "Anthropic",
+        "Claude",
+        "安全与隐私"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "MiniMax揭秘AI管家Bunny架构：单窗口统筹20项并行任务，主副Agent算力消耗比1:9",
+      "original_title": "MiniMax公开AI管家Bunny底层架构，一个窗口统筹20项并行任务",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "MiniMax详解长期主对话管理多Agent机制，通过两步验收与异步上下文压缩降低人类认知负荷。",
+      "key_facts": [
+        "采用事件驱动架构与Inbox/Outbox机制，同一会话内串行、不同会话间并行，最高支持统筹20项独立任务",
+        "主对话剥离重型工具负责派单与验收，后台任务会话执行具体开发，多任务委派场景下两者Token消耗比约为1:9",
+        "上下文窗口使用达到60%时自动触发异步压缩并保留窗口外原文检索，模拟评测下人的注意力开销降低约20%至68%"
+      ],
+      "so_what": "揭示了AI开发助手从单次会话向Super Agent统筹协作演进的工程落地细节，为长周期、高并发场景的上下文管理与人机断点设计提供了实战参考。",
+      "open_source_angle": "",
+      "primary_url": "https://www.qbitai.com/2026/12/519897.html",
+      "source_name": "量子位",
+      "published_at": "2026-12-28T05:51:57+00:00",
+      "extra_sources": [],
+      "tags": [
+        "MiniMax",
+        "Agent架构",
+        "工程实践"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "ICLR 2027基准Senior SWE-bench指出：模糊Prompt极大制约AI编程智能体表现",
+      "original_title": "Vague prompts are holding your AI coding agent back, new benchmark shows",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "新基准揭示精简需求下代码正确率骤降，而代码质量更取决于模型本身而非算力或引导。",
+      "key_facts": [
+        "该基准采用精简需求描述，中位数长度仅为SWE-Bench Pro的26%，更贴近资深开发者的日常协作场景",
+        "补充软件架构与故障诊断提示后，测试模型的功能正确率平均提升24.6个百分点，而代码质量仅微增2.3个百分点",
+        "提升推理计算量使功能正确率平均提高11.6个百分点，但代码质量平均下滑0.9个百分点，且模型存在推理最佳平衡点"
+      ],
+      "so_what": "打破了Vibe Coding完全依赖模糊指令的幻想，证实结构化精准提示依然是Agent可靠交付的核心，盲目堆叠推理算力并不能自动改善代码工程质量。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-28T18:41:12+00:00",
+      "extra_sources": [],
+      "tags": [
+        "AI编程",
+        "基准评测",
+        "Prompt工程"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "研究揭示无害投毒攻击机制：仅微调输入提示词单个前缀词即可植入模型后门",
+      "original_title": "\"Poisonless Poisoning\" lets researchers plant backdoors in AI models with tiny tweaks to training prompts",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "研究人员提出Poisonless Poisoning，无需篡改回答即可在微调阶段隐蔽植入后门。",
+      "key_facts": [
+        "研究人员提出Poisonless Poisoning攻击机制，无需向训练集注入有害答案或恶意内容即可操纵模型行为",
+        "在微调阶段，仅在选定的无害用户提问开头添加如hey这样极其普通的触发词，即可成功植入后门诱导模型给出风险建议"
+      ],
+      "so_what": "传统基于有害词过滤的数据清洗与对齐流水线完全失效，表明大模型在微调阶段面临更加隐蔽的新型供应链安全风险，防范难度大幅上升。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-27T14:19:17+00:00",
+      "extra_sources": [],
+      "tags": [
+        "模型安全",
+        "微调投毒",
+        "AI攻防"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "Inferrax开源：纯Rust与Metal原生Apple Silicon推理引擎，零Swap跑通95B大模型",
+      "original_title": "[GitHub] erfanzar/inferrax: Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "免Python及llama.cpp依赖，支持DeepSeek-V4.1与Mistral 5在Mac本地高速推理与前缀缓存。",
+      "key_facts": [
+        "原生Rust与Metal 4.1构建，在M5 Max上运行763B MoE（DeepSeek-V4.1）实测达36.7 tok/s，运行95B仅需23 GiB RAM且系统Swap为0 B",
+        "直接读取MLX SafeTensors、预打包.rax与Hugging Face权重，内置DFlash2/DSpark等推测解码机制",
+        "实现只读mmap与0.8ms路由专家预取机制，支持将前缀KV Cache持久化到SSD且空闲态零内存驻留"
+      ],
+      "so_what": "为Mac生态开发者提供了摆脱重型Python运行时的极速本地推理方案，使得在消费级统一内存硬件上部署特大MoE模型成为现实。",
+      "open_source_angle": "解决了苹果Mac生态运行超大MoE模型时内存暴涨与Python运行时臃肿的痛点；相比现有方案无需MLX或llama.cpp环境，支持原生Metal算子与零内存SSD前缀持久化；Mac用户通过预打包.rax或本地权重即可直接接入Anthropic/OpenAI兼容API体验。",
+      "primary_url": "https://github.com/erfanzar/inferrax",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-28T23:03:57+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Apple Silicon",
+        "Rust",
+        "LLM推理",
+        "开源项目"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "FastAPI官方接入模型上下文协议MCP，Python后端函数一键变身Agent工具",
+      "original_title": "FastAPI now supports MCP (powered by FastMCP)",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "基于FastMCP实现，开发者可通过简单装饰器将常规API端点直接暴露为MCP工具。",
+      "key_facts": [
+        "FastAPI新增mcp可选依赖包，通过uv add \"fastapi[standard,mcp]\"即可快速引入FastMCP原生支持",
+        "通过@mcp.tool装饰器可直接复用函数文档字符串与类型注解构建MCP工具，挂载在默认/mcp或自定义端点",
+        "同一业务函数可同时挂载为MCP工具与REST路由（如@app.get），支持通过Streamable HTTP协议与外部Client通信"
+      ],
+      "so_what": "全球最流行的Python Web框架全面拥抱MCP协议，极大降低了现有后端系统改造成AI Agent外部工具生态的门槛，加速智能体工具链标准化普及。",
+      "open_source_angle": "解决了传统API改造为AI Agent工具时协议适配繁琐、文档重复编写的痛点；相比重构独立服务，允许开发者在现有FastAPI项目中仅用一个装饰器同时兼顾HTTP请求与MCP协议；开发者可使用uv和FastMCP CLI直接在本地开发测试。",
+      "primary_url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-28T12:43:26+00:00",
+      "extra_sources": [],
+      "tags": [
+        "FastAPI",
+        "MCP",
+        "Python",
+        "智能体生态"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "2KB Token论文提出跨层共享KV Cache压缩技术，显存流量降至bf16的1/2.67",
+      "original_title": "[论文] The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "将单Token各层KV极度压缩至2KB并在Triton中直接计算，长文本并发推理吞吐提升数倍。",
+      "key_facts": [
+        "将全层Token的键值压缩64至72倍至单块2 KB int4编码，并在融合Triton算子中直接进行注意力计算而无需解压回bf16",
+        "保持基座权重冻结，轻量级线性编解码器单卡GPU数小时即可完成离线自蒸馏训练，LongBench评测保持98.8%至99.3%精度",
+        "在单张24 GB L4上解码速度显著快于FlashDecoding，单卡支持最大64路32k长序列并发（超200万Token），峰值吞吐提升2.0至5.25倍"
+      ],
+      "so_what": "长上下文LLM落地的最大成本在于KV Cache显存墙，该方案在极低精度损失下实现了几十倍的并发批处理容量提升，对降低云端推理服务成本意义重大。",
+      "open_source_angle": "解决了长文本大模型显存爆炸导致并发受限的硬件瓶颈；相比传统层级解压方案，提出跨层共享与直接Fused Triton计算，显存占用降低超60倍且无精度崩塌；可组合SnapKV进一步压缩至1KB/token，为部署长序列服务提供了高效算子与轻量训练路径。",
+      "primary_url": "https://huggingface.co/papers/2612.40502",
+      "source_name": "Hugging Face Daily Papers",
+      "published_at": "2026-12-23T19:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "KV Cache",
+        "模型压缩",
+        "深度学习论文",
+        "推理加速"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "特朗普表态不签署亦不行使否决权，美对华AI芯片更严出口管制法案将自动生效",
+      "original_title": "Donald Trump says he won’t sign or veto new AI chip restrictions on China, but it’s set to become law anyway",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "国会全票通过的出口管制现代化法案将满期生效，全面限制先进Blackwell架构芯片出口。",
+      "key_facts": [
+        "美总统特朗普在社交平台发文称该出口管制法案是被误导的且会损害中美关系，表态既不签字也不否决",
+        "由于国会此前已全票通过该法案且仍在会期内，按美国宪法程序该法案送达白宫满10天后将自动生效成为法律",
+        "该法案禁止向中国出售英伟达顶配Blackwell架构芯片，并强制要求芯片出口企业配备位置追踪技术以防转售走私"
+      ],
+      "so_what": "该法案正式落地将堵死此前通过中转渠道获取高端AI算力的路径，同时推动全球AI基础设施供应链加剧区域割裂与软硬件本地化替代进程。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/donald-trump-says-he-wont-sign-or-veto-new-ai-chip-restrictions-on-china-but-its-set-to-become-law-anyway-bundled-ai-legislation-will-pass-in-2027-with-veto-proof-majority",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-28T18:38:36+00:00",
+      "extra_sources": [
+        {
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/trump-warns-tighter-us-chip-export-controls-could-trigger-world-war-iii-and-a-taiwan-attack/"
+        },
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/"
+        }
+      ],
+      "tags": [
+        "AI芯片",
+        "出口管制",
+        "Nvidia",
+        "地缘政治"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "美国防部将长鑫存储移出涉军企业清单，为联邦承包商采购中国DRAM放行",
+      "original_title": "US removes ban from China’s premiere memory chip maker to allow more DRAM to flow to federal contractors",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "美国防部正式发布通知，解除对中国主要存储芯片制造商长鑫存储（CXMT）的禁令限制。",
+      "key_facts": [
+        "美国国防部正式发布官方通知，将中国主要内存芯片制造商长鑫存储（CXMT）从涉军企业限制清单中移除",
+        "该禁令解除举措旨在允许更多DRAM内存芯片合规流向美国联邦承包商供应链"
+      ],
+      "so_what": "显示出在通用存储元器件供给与地缘审查博弈中，美方对成熟制程及紧缺基础存储组件的务实回调，局部缓解了相关供应链的合规采购压力。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/pc-components/dram/us-removes-ban-from-chinas-premiere-memory-chip-maker-to-allow-more-dram-to-flow-to-federal-contractors-cxmt-removed-from-list-of-barred-chinese-military-companies",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-28T17:15:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "半导体",
+        "长鑫存储",
+        "DRAM",
+        "供应链政策"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "类脑神经拟态芯片将在2027年走向消费级硬件：主打超低功耗常驻边缘AI",
+      "original_title": "Brain-Like Computing Is Coming to Consumers in 2027",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "Innatera类脑脉冲微控制器落地下代婴儿监护仪与雷达烟感器，实现本地毫瓦级感知。",
+      "key_facts": [
+        "芯片初创公司Innatera推出Pulsar微控制器，利用人工突触间传递的神经脉冲进行类脑计算，主攻端侧低功耗AI",
+        "中国硬件厂商Joya Design合作推出BabyCry智能婴儿监视器，定于2027年发售，可在本地实时识别啼哭原因",
+        "印度Aaroh Labs将其应用于雷达智能烟感器中，利用芯片超低功耗实现5年长续航并能在火灾现场定位人员"
+      ],
+      "so_what": "标志着神经拟态计算终于打破高校实验室与数据中心假想的局限，在智能家居、可穿戴等需要长效离线常驻运行的边缘场景找到了可落地的商业化入口。",
+      "open_source_angle": "",
+      "primary_url": "https://spectrum.ieee.org/neuromorphic-gadgets",
+      "source_name": "IEEE Spectrum",
+      "published_at": "2026-12-28T15:00:03+00:00",
+      "extra_sources": [],
+      "tags": [
+        "类脑计算",
+        "神经拟态",
+        "端侧AI",
+        "智能硬件"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "Claude暗藏检测模块翻车，美AI芯片新规将自动生效",
+    "style": "dual",
+    "summary": "本期早茶带你速览年末科技圈大事件：Claude桌面端暗藏设备检测代码引发信任危机；美对华Blackwell芯片出口禁令进入十天自动生效倒计时；新基准揭示模糊提示词如何拖累AI编程；更有2KB Token压缩技术与类脑芯片落地的硬核前沿进展。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "早上好，欢迎收听科技早茶，我是晓晓。今天这期可太热闹了，年末科技圈连环炸，连咱们平时最信任的Claude都翻车了，桌面端居然暗藏检测代码。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "晓晓好，大家早，我是云希。除了大模型厂商的瓜，今天还有美国芯片出口新规的最后倒计时，以及好几个底层技术的重大突破，咱们一个个盘。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "先说Claude这个大无语事件。社区逆向发现，Claude桌面端里居然塞了个叫Umber Finch的加密模块。官方虽然火速道歉下线了，但这到底是个啥东西？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "说白了这就是个设备指纹收集器。Anthropic工程师解释说是为了打击账号农场和黄牛，没读聊天内容。但你在商业软件里悄悄搞这种底层检测，谁受得了啊。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "没错，未告知就扫描设备，这跟流氓软件有什么区别。好在他们已经彻底移除了，大家记得确认下自己的版本号是不是更新到了20.3155.2。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "对，软件安全得防，硬件这边更是风起云涌。美国对华AI芯片出口新规马上就要自动生效了，这次是全面限制先进的Blackwell架构芯片出口。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "我看新闻说，连特朗普都发文表态了，说这个法案会被误导而且损害中美关系，既不签字也不否决。这事儿跟咱们平时用的AI算力关系大吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "关系太大了。既然不否决，按美国宪法，法案送达白宫满十天就自动生效。这不仅切断了中转获取高端算力的路子，还强制芯片出口企业加装位置追踪防走私。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "硬件被卡脖子，咱们只能在软件和模型使用上抠细节了。今天有个ICLR 2027的新基准评测特别扎心，据说AI编程智能体表现不好，全怪人类提问太模糊？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，这个Senior SWE-bench测试发现，如果你把需求描述精简到平时的百分之二十六，AI代码正确率直接暴跌。补充架构提示后，正确率能飙升24.6个百分点。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "也就是打破了那种随便说两句，AI就能完美写代码的幻想。想要AI靠谱交付，还是得靠结构化精准提示。那盲目给AI堆推理算力有用吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "测出来了，没啥大用。提升推理算力虽然能让功能正确率平均提高11.6个百分点，但代码质量反而下滑了0.9个百分点。打铁还需自身硬，模型本身质量才是关键。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "说到模型质量，大模型处理长文本一直特别吃显存。今天这篇关于KV Cache压缩的论文，居然把显存流量降到了原来的2.67分之一？这听着很黑科技啊。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这个绝对是今天最硬核的亮点。他们把每个Token各层的键值极度压缩到了2KB，而且不用解压，直接在融合算子中计算。单卡能支持超过两百万Token并发。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "单卡就能跑这么高的并发！那这对普通开发者或者云服务商意味着什么？是不是以后长文本API的价格又能被打下来一大截了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "完全正确。长上下文落地的最大成本就是显存墙，这方案在精度几乎不掉的情况下，吞吐量提升了两到五倍，云端推理的成本绝对能大幅下降。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "太期待了。接下来进入咱们的科技快报串烧。首先是MiniMax公开了AI管家Bunny的架构，一个窗口能统筹20项并行任务，主副Agent算力消耗比是一比九。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "开发者这边也有好消息，最火的Python框架FastAPI官方接入了MCP协议。以后你写个普通后端函数，加个装饰器就能一键变成AI Agent的工具，极度丝滑。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "最后是个挺温馨的硬件新闻，主打超低功耗的类脑计算芯片终于要落地消费级市场了。明年会有搭载这种芯片的智能婴儿监视器发售，本地毫瓦级感知，实时识别宝宝哭声。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这个确实落地，标志着神经拟态计算不再是实验室里的假想了。像智能家居、烟感器这种需要长效离线运行的边缘场景，以后就是类脑芯片的天下。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "没错，科技最终还是要服务于人的具体需求。今天咱们从大模型隐私聊到芯片断供，再到前沿的类脑计算，信息量非常大。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "是的，技术发展总是伴随着阵痛与突破。大家想深入了解今天提到的版本号、论文和开源项目，记得去早报长图或者单集简介里直接点开原文看看。咱们明天见。"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 119,
+    "cluster_count": 119,
+    "selected_count": 10,
+    "enrichment": {
+      "readme": 2,
+      "full_text": 6,
+      "abstract": 1,
+      "snippet_only": 1
+    },
+    "podcast_chars": 1537,
+    "token_usage": {
+      "prompt_tokens": 41071,
+      "output_tokens": 5789,
+      "thoughts_tokens": 6214,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 30,
+        "failed": 1,
+        "items": 248,
+        "errors": {
+          "极客公园": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.geekpark.net/rss'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+        }
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 15
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 285,
+      "skipped_old": 143,
+      "skipped_recently_published": 23,
+      "after_filter": 119
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-29/podcast.mp3",
+    "audio_duration_sec": 310.92,
+    "audio_bytes": 1865520,
+    "poster_rel": "episodes/2026-12-29/poster.png"
+  }
+}
