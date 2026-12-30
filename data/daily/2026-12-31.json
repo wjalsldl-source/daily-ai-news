@@ -1,0 +1,406 @@
+{
+  "date": "2026-12-31",
+  "issue_number": 34,
+  "generated_at": "2026-12-31T07:57:16.284715+08:00",
+  "headline": "字节首发4D世界模型SeedWorld，阿里Qwen-Audio-4登顶全球榜",
+  "editor_note": "岁末AI硬核突破频出：空间智能向可编程4D物理演进，具身与语音基座模型在落地工况中持续刷新记录。硬件与架构层面，从32TB/s超大带宽封装到智能体直接修权重，软硬协同正开辟模型迭代的新范式。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "字节跳动推出可编程世界模型SeedWorld，支持交互式4D场景生成",
+      "original_title": "Bytedance launches SeedWorld, a \"programmable world model\" for creating interactive 4D worlds",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "字节跳动发布SeedWorld，支持精准时空控制与物理交互，可直接生成动态4D世界。",
+      "key_facts": [
+        "支持文本、图像、视频、草图及3D形状输入，提供空间、时间和交互事件的独立控制能力。",
+        "通过3D布局与运动路径将静态场景拼接为4D世界，支持视点外推补全与子弹时间定格。",
+        "早期仿真训练已在真机机器人实验中提升成功率，目前以定向邀请形式向企业客户开放。"
+      ],
+      "so_what": "打破了以往纯文本提示词在物理一致性上的局限，为机器人仿真与交互式虚拟生成提供了可精细编程的物理底座。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-30T14:46:24+00:00",
+      "extra_sources": [],
+      "tags": [
+        "世界模型",
+        "空间智能",
+        "具身智能"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "纽约时报披露SpaceX曾采用Anthropic大模型协助训练Grok",
+      "original_title": "SpaceX used Anthropic AI to train Grok",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "媒体爆料马斯克旗下SpaceX曾采购竞争对手Anthropic的AI能力用于训练Grok模型。",
+      "key_facts": [
+        "《纽约时报》报道披露SpaceX曾使用Anthropic的技术协助训练xAI旗下的Grok大模型。",
+        "该事件在Hacker News等社区引发激烈讨论，外界聚焦跨公司模型训练协作与数据使用规范。"
+      ],
+      "so_what": "揭示了头部AI阵营之间错综复杂的技术依赖，在行业竞争加剧背景下，前沿模型蒸馏与外部调用的合规审查或将趋严。",
+      "open_source_angle": "",
+      "primary_url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-30T18:09:34+00:00",
+      "extra_sources": [],
+      "tags": [
+        "大模型训练",
+        "行业动态",
+        "xAI"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "阿里发布Qwen-Audio-4全系列语音模型，合成指标登顶全球第一",
+      "original_title": "阿里发布新一代语音模型Qwen-Audio-4，语音合成登顶全球第一",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "阿里推出Live、TTS与ASR三款语音模型，TTS夺得全球评测榜首，ASR支持153种语言。",
+      "key_facts": [
+        "Qwen-Audio-4-TTS在影视级评测中中文CER仅2.16%、英文WER仅3.69%，位列全球第一。",
+        "Live模型在全双工评测五项夺冠，支持边听边说与语音编程；ASR错误率较上代下降42.2%。",
+        "部分后训练已在平头哥真武810自研AI芯片上完成，单卡每小时可处理465万token与60小时语音。"
+      ],
+      "so_what": "不仅大幅拉低全双工交互与精准克隆的商用成本，更验证了国产算力芯片承载前沿声学大模型端到端训练的可行性。",
+      "open_source_angle": "",
+      "primary_url": "https://www.qbitai.com/2026/12/520085.html",
+      "source_name": "量子位",
+      "published_at": "2026-12-30T06:06:28+00:00",
+      "extra_sources": [],
+      "tags": [
+        "语音模型",
+        "全双工",
+        "国产算力"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "Anthropic调整Opus 5.6数据保留政策，收紧企业级零保留权限",
+      "original_title": "Anthropic limits Zero Data Retention for businesses using Claude Opus 5.6",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "Anthropic将默认30天数据保留政策延伸至Opus 5.6，企业零保留协议面临严格限制。",
+      "key_facts": [
+        "Claude Opus 5.6默认纳入30天数据留存范围，涵盖API、AWS Bedrock、Google Cloud等全渠道。",
+        "官方解释留存旨在检测Best-of-N越狱及APT跨请求攻击，仅授权小团队在告警时复核日志。",
+        "签署ZDR的企业需额外申请豁免或降级使用Opus 5.5，引发部分对数据隐私敏感客户的顾虑。"
+      ],
+      "so_what": "大模型厂商在对抗越狱与前沿安全威胁时，正被迫牺牲部分绝对隐私承诺，企业级安全合规架构迎来新的权衡难点。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-30T11:21:33+00:00",
+      "extra_sources": [],
+      "tags": [
+        "数据安全",
+        "企业服务",
+        "Anthropic"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "开源项目tinydroid发布：仅占50MB内存的高性能Android 11兼容层",
+      "original_title": "[GitHub] zhinea/tinydroid: An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "类似Wine的极轻量Android运行环境，单进程运行无需启动完整系统内核与BIOS虚拟化。",
+      "key_facts": [
+        "运行Android 11应用平均仅需25MB到50MB内存，同款应用相比官方模拟器内存占用从近3GB降至6MB。",
+        "无需开启硬件虚拟化，下载可执行文件后拖拽APK即可直接运行，全面兼容ADB连接与调试指令。"
+      ],
+      "so_what": "极大降低了Android自动化测试与轻量级运行的技术门槛，使开发者无需昂贵硬件即可高密度并发运行安卓环境。",
+      "open_source_angle": "彻底解决了传统模拟器启动慢、硬件虚拟化依赖和数GB内存吞噬的痛点。无需配置复杂虚拟机，个人开发者下载即用，原生支持ADB调试生态。",
+      "primary_url": "https://github.com/zhinea/tinydroid",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-30T23:32:13+00:00",
+      "extra_sources": [],
+      "tags": [
+        "开源项目",
+        "Android",
+        "开发工具"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "PyTorch推TLX算子优化，AMD MI350X运行816B模型延迟最高降61%",
+      "original_title": "Faster Muse Spark Open decoding on AMD MI350X with TLX kernels",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "Meta与PyTorch针对AMD生态推出硬件原生算子，大幅提升超大MoE模型解码吞吐与延迟表现。",
+      "key_facts": [
+        "在8卡AMD MI350X上部署816B参数Muse Spark Open，单token解码延迟在不同Batch下降低19%至61%。",
+        "单GPU输出吞吐量达到官方SGLang 1.0.0的1.26至2.6倍，Batch 1下由13 tokens/s跃升至34 tokens/s。",
+        "在GSM8K、AIME26、GPQA等主流评测基准上严格验证，精度与原生框架相比无任何回归回退。"
+      ],
+      "so_what": "证明了AMD硬件在搭配定制软硬件原生算子后具备承载千亿级前沿MoE的推理实力，推动非英伟达推理生态加速成熟。",
+      "open_source_angle": "针对ROCm平台超大MoE推理算子调度低效痛点，通过硬件原生扩展TLX重写并融合算子，在开源框架SGLang上实现了即插即用的显著性能跃迁。",
+      "primary_url": "https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/",
+      "source_name": "PyTorch Blog",
+      "published_at": "2026-12-30T17:00:07+00:00",
+      "extra_sources": [],
+      "tags": [
+        "PyTorch",
+        "AMD",
+        "MoE推理"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "最新论文探索智能体免梯度修改模型权重：成功恢复78%损坏训练损失",
+      "original_title": "[论文] When Agents Can Rewrite Model Weights",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "研究证实前沿代码Agent无需反向传播梯度，即可直接通过定位并重写权重修复模型缺陷。",
+      "key_facts": [
+        "GPT-6.3在完全免梯度的条件下，通过直接改写权重在12组损坏的强化学习实验中挽回78.2%的分数损失。",
+        "在800M模型上仅编辑约1000个参数权重，即成功消除了生成答案后重复启动的逻辑Bug。",
+        "前代模型GPT-5.6在此任务上几乎完全失败，直接改写权重显现为新一代前沿模型的涌现能力。"
+      ],
+      "so_what": "展示了除数据工程与损失函数优化之外的“第三种模型训练干预手段”，未来多智能体团队或能实时监控并微创修复网络神经元。",
+      "open_source_angle": "直击模型训练故障必须昂贵重训的行业痛点，提出了无梯度编辑权重的全新范式。代码Agent表现出色，为开源社区排查模型局部退化提供了全新探索方向。",
+      "primary_url": "https://huggingface.co/papers/2612.44245",
+      "source_name": "Hugging Face Daily Papers",
+      "published_at": "2026-12-27T19:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "论文解读",
+        "Agent",
+        "模型重构"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "芯动科技展示DRAM-on-Logic芯片，宣称带宽达32TB/s对标16颗HBM4",
+      "original_title": "China's Innosilicon demos shipping DRAM-on-Logic chip with 32 TB/s of bandwidth, matches 16 stacks of HBM4 — mystery client and application kept under wraps",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "国内芯片厂商展示已量产出货的逻辑上叠内存架构，超高带宽对标16颗HBM4堆叠。",
+      "key_facts": [
+        "芯动科技展示了将DRAM直接置于逻辑处理器顶部的3D堆叠芯片，官方宣称内存带宽达32 TB/s。",
+        "该指标宣称匹敌16颗HBM4堆叠带宽水平，目前具体的出货客户与具体业务应用仍处于保密状态。"
+      ],
+      "so_what": "3D晶圆级内存堆叠技术有望打破内存墙瓶颈，若能实现大规模商业落地，将为下一代大算力芯片封装带来全新形态。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/pc-components/dram/chinas-innosilicon-demos-shipping-dram-on-logic-chip-with-32-tb-s-of-bandwidth-matches-16-stacks-of-hbm4-mystery-client-and-application-kept-under-wraps",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-30T13:20:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "芯片硬件",
+        "3D封装",
+        "内存墙"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "博通下一代AI芯片功耗达3000W，引入LiquidJet微射流液冷技术",
+      "original_title": "Broadcom's upcoming AI chip packages to consume 3,000W",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "博通即将推出的下一代AI XPU封装功耗逼近3000瓦，采用定制微射流冷板压制热点。",
+      "key_facts": [
+        "博通下一代AI计算芯片封装整体功耗预计将高达3000W，面临极高的局部发热与散热挑战。",
+        "Frore Systems专为该3000W芯片定制开发了多级LiquidJet微射流液冷板，定向抑制芯片核心极端热点。"
+      ],
+      "so_what": "AI芯片热设计功耗已迈入数千瓦区间，传统风冷与普通水冷触及物理极限，微射流等前沿定向液冷正成为算力集群刚需。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/pc-components/liquid-cooling/broadcoms-upcoming-ai-chip-packages-to-consume-3-000w-ai-xpus-pack-6-000-mm2-of-stacked-silicon-and-12-hbm-stacks-frores-multistage-liquidjet-coldplates-step-in-to-cool-extreme-hotspots",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-30T12:40:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "芯片硬件",
+        "数据中心",
+        "先进散热"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "小米发布通用机器人基座模型Xiaomi-Robotics-2，工厂连续作业20小时",
+      "original_title": "小米发布Xiaomi-Robotics-2，走向真实世界的通用机器人基座模型",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "小米发布开箱即用具身基座模型，在权威评测夺冠并在汽车产线无间断折叠3294个料箱。",
+      "key_facts": [
+        "在RoboCasa365国际基准评测中以69.2%平均成功率斩获Non-agentic组第一，较前代大幅飞跃。",
+        "支持200+开放任务零样本泛化；在小米汽车超级工厂两台机器人连续20小时作业折叠3294个料箱。",
+        "针对复杂新任务仅需20%微调数据即可追平π0.5等模型全量数据表现，示范时长缩减至2小时。"
+      ],
+      "so_what": "实测证明了具身专用基座在真实产线节拍和长时稳定性上具备通用大模型难以替代的优势，具身智能正式从演示走向工业落地。",
+      "open_source_angle": "",
+      "primary_url": "https://www.qbitai.com/2026/12/520099.html",
+      "source_name": "量子位",
+      "published_at": "2026-12-30T07:52:09+00:00",
+      "extra_sources": [],
+      "tags": [
+        "具身智能",
+        "机器人",
+        "工业制造"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "字节4D世界模型登场，AI智能体竟能给自己做微创手术？",
+    "style": "dual",
+    "summary": "2026岁末科技圈大招频出！字节发布4D世界模型，阿里语音大模型登顶全球；更有AI智能体免梯度修复权重，以及三千瓦功耗芯片挑战散热极限。本期带你速览软硬件前沿突破。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "早上好，欢迎收听科技早茶。今天是2026年最后一天，岁末的AI圈可是大招频出，从字节的4D世界模型，到能给自己做手术的AI智能体，今天绝对硬核。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错晓晓。而且软硬件协同完全是新玩法了，三千瓦功耗的芯片你敢信？咱们赶紧来盘一盘这些年底的重磅炸弹。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "先看字节刚发的SeedWorld。之前大家都在卷文生视频，它直接叫可编程世界模型，还支持交互式4D场景生成。这跟普通人用的视频生成有什么区别？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "区别太大了。以前的文生视频说白了就是连环画，不符合物理规律。SeedWorld能把静态场景拼成4D世界，能独立控制空间和时间，还能搞子弹时间。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "也就是说它生成的不是死视频，而是能互动的虚拟世界？这要是用在机器人训练上，简直是给它们建了个超逼真的物理训练场啊。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，一针见血！它打破了纯文本在物理一致性上的局限，早期仿真训练已经在真机实验里提升了成功率，不过目前只定向邀请企业客户。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "期待早日公测。说到落地，阿里新发的Qwen Audio 4全系列语音模型大出风头。听说它的TTS语音合成拿下了全球评测榜首？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "是的，中文错误率仅百分之二点一六。最硬核的是，部分后训练是在平头哥自研的真武810芯片上完成的，单卡每小时能处理四百六十五万个token。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "哇，国产算力直接承载前沿声学大模型的端到端训练了，这给国产芯片商用打了一剂强心针。接下来这篇学术论文更神奇，智能体免梯度修改模型权重？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "对，以前模型坏了得花大价钱重训。现在GPT6.3能在免梯度条件下，直接改写约一千个参数，就挽回了百分之七十八点二的分数损失，消除了逻辑Bug。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这听起来就像是医生不打麻药，直接微创修复了大脑神经元啊！太神奇了。不过AI这么聪明，算力硬件也得跟上。博通下一代AI芯片功耗逼近三千瓦？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "是的，传统风冷根本压不住。所以他们引入了微射流液冷板技术，专门定向压制核心极端热点。以后这种前沿定向液冷就是算力集群的刚需了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "赶上两个大功率电吹风了。还有芯动科技展示的逻辑上叠内存架构，带宽达到每秒三十二TB，直接对标十六颗HBM4，看来打破内存墙指日可待。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错。说到省硬件，开源社区有个叫tinydroid的项目火了，只要五十兆内存就能跑安卓11，相比官方模拟器近3个G的占用，直接降到了六兆。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "简直是打工人的省钱利器。另外八卦一下，纽约时报爆料SpaceX竟然采购了竞争对手Anthropic的AI能力来训练Grok？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "哈哈，头部AI阵营的技术依赖错综复杂。不过Anthropic刚把Opus5.6的数据保留政策收紧到默认三十天，企业零保留协议受限了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "安全合规确实难权衡。最后提一句，小米的机器人基座模型在汽车工厂连续折叠了三千多个料箱，PyTorch也让AMD跑千亿模型延迟大降。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "无论是具身智能进厂打工，还是非英伟达推理生态的加速成熟，都说明AI正在飞速落地真实世界。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "聊得太开心了，2026年科技圈的硬核突破实在太多，感谢大家这一整年的陪伴。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "祝大家新年快乐。今天聊到的技术细节，大家可以去单集简介里点击长图直达原文，咱们明年见！"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 134,
+    "cluster_count": 133,
+    "selected_count": 10,
+    "enrichment": {
+      "snippet_only": 3,
+      "full_text": 5,
+      "readme": 1,
+      "abstract": 1
+    },
+    "podcast_chars": 1234,
+    "token_usage": {
+      "prompt_tokens": 40809,
+      "output_tokens": 5146,
+      "thoughts_tokens": 11090,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 31,
+        "failed": 0,
+        "items": 256,
+        "errors": {}
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 9
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 287,
+      "skipped_old": 132,
+      "skipped_recently_published": 21,
+      "after_filter": 134
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-31/podcast.mp3",
+    "audio_duration_sec": 254.42,
+    "audio_bytes": 1526544,
+    "poster_rel": "episodes/2026-12-31/poster.png"
+  }
+}
