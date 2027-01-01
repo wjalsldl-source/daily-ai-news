@@ -1,0 +1,449 @@
+{
+  "date": "2026-12-12",
+  "issue_number": 15,
+  "generated_at": "2026-12-12T07:33:54.033469+08:00",
+  "headline": "GPT-6.3 Astra 解锁原生音视频理解，通义团队开源 Qwen-SVG 统合多模态",
+  "editor_note": "今天大模型演进迎来双重视角：OpenAI 推出具备直接音视频感知与更高吞吐的 GPT-6.3 Astra，而阿里通义团队则以“全量代码化”思路重构了图文音生成边界。前沿基建方面，Cloudflare 与 AWS 生态开源了针对性推理引擎，AI 算力与物理电网正深度交织。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "OpenAI 发布 GPT-6.3 Astra：首次支持原生音视频理解，推理速度提升 25%",
+      "original_title": "Introducing GPT‑6.3 Astra",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "OpenAI 推出全新旗舰模型 Astra，首次原生感知音视频动态并大幅降低推理成本。",
+      "key_facts": [
+        "在 Terminal-Bench 4.1 评测中得分超越 Gemini 4 Neon 与 Claude Fable 5.2，单任务成本仅为后者的十分之一",
+        "首次直接感知动作与声音，能结合语音、音频和连续画面理解传统转录与静止帧遗漏的细节",
+        "API 标准与快速模式服务速度均提升 25%，ChatGPT Plus/Pro/Business 用户使用额度提升至 3 倍"
+      ],
+      "so_what": "原生音视频理解彻底打破了依赖转录插件与静态抽帧的拼接架构，结合大幅下调的单任务成本，将直接重塑多模态 Agent 的工程落地方案。",
+      "open_source_angle": "",
+      "primary_url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "source_name": "OpenAI News",
+      "published_at": "2026-12-11T19:00:00+00:00",
+      "extra_sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/openai-launches-gpt-6-3-astra-with-direct-audio-video-processing-and-a-day-long-persistent-mode/"
+        }
+      ],
+      "tags": [
+        "OpenAI",
+        "GPT-6.3",
+        "多模态",
+        "Agent"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "Midjourney 推出 V9 大版本更新：支持段落排版与 4K 超分，新增思考模式",
+      "original_title": "Midjourney is back with a major V9 update to its AI image generator",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "Midjourney 正式推送 V9 图像模型，全面支持长文本渲染、单向平铺与实时网页预览。",
+      "key_facts": [
+        "V9 支持更长更复杂的提示词，能直接渲染文字排版、整段文字以及简易图表，并新增思考模式（Thinking mode）",
+        "全新 4K 放大器取代原有的 2K 版本，新增编辑模型提升了跨场景人脸与角色的一致性",
+        "引入 --tile x 与 --tile y 参数实现单向重复纹理，网页端加入打字实时预览功能与协作文件夹"
+      ],
+      "so_what": "长期困扰图像模型的成段文字排版与角色跨场景一致性得到显著解决，为商业视觉设计与连贯叙事插画提供了工业级交付可能。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/midjourney-is-back-with-a-major-v9-update-to-its-ai-image-generator/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-11T19:43:33+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Midjourney",
+        "AI绘图",
+        "图像生成"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "Anthropic 联合多学者发布研报：Claude 正促成研发递归自省，AI 研发增速已翻倍",
+      "original_title": "Understanding the acceleration in AI capabilities",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "Anthropic 剖析 AI 研发自动化加速曲线，最新估算显示 AI 正让其研发能力演进速率翻倍。",
+      "key_facts": [
+        "最新估算表明，Claude 在研发中的深度介入可能已经使 Anthropic 的整体模型能力研发演进速度翻倍",
+        "论文建立了由四维通道构成的研发演化模型：研发要素投入、低垂果实耗尽效应、自动化正反馈循环，以及品味/判断力等木桶短板",
+        "报告指出编码与数学任务已显现出高度自动化，但涉及研究直觉（判断新想法潜力）等环节仍构成核心瓶颈"
+      ],
+      "so_what": "从理论与实测角度论证了“递归自我提升（RSI）”的真实切入点，提醒行业在追求算力扩展的同时，亟需应对复杂科研品味环节的瓶颈约束。",
+      "open_source_angle": "",
+      "primary_url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+      "source_name": "Anthropic Research",
+      "published_at": "2026-12-10T00:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Anthropic",
+        "递归自我改进",
+        "AI前沿研究"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "Mozilla 采用 GPT-6 Cyber 智能体工作流，三周内挖出 146 个 Firefox 漏洞",
+      "original_title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "Mozilla 借助基于 Codex 的 Agent 工作流硬核审查浏览器代码，成功捕获 17 个高危漏洞。",
+      "key_facts": [
+        "在约三周的现网代码测试中，基于 GPT-6 Cyber 构建的自动化工作流累计发现 146 个漏洞，包含 17 个高危级别缺陷",
+        "系统采用精简 Python 封装 Codex SDK，智能体在独立虚拟机中结合 Mozilla 模糊测试工具自主推演漏洞并生成可复现用例",
+        "引入双智能体闭环机制，第一智能体必须输出导致崩溃的确定性用例，第二智能体核验有效性并排查虚假改动"
+      ],
+      "so_what": "验证了前沿安全大模型在成熟巨型代码库（超数十年历史工程）中自动化挖掘系统级未知漏洞的实战生产力，变革了传统红蓝对抗与审计模式。",
+      "open_source_angle": "",
+      "primary_url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "source_name": "OpenAI News",
+      "published_at": "2026-12-11T00:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Mozilla",
+        "GPT-6",
+        "网络安全",
+        "漏洞挖掘"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "阿里通义开源 Qwen-SVG：将图文音视频全模态生成统一为可执行代码任务",
+      "original_title": "[论文] Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "section": "open_source",
+      "importance": 5,
+      "one_liner": "阿里通义团队提出以纯代码为中间表征的新范式，用一套生成机制通吃九大跨模态任务。",
+      "key_facts": [
+        "将文字、图像、动画乃至音频全量映射为可执行代码：CodeImage 描述路径渐变，CodeVideo 规定运动逻辑",
+        "提出基于修正离散余弦变换的 CodeAudio 紧凑表征，通过内嵌系数与带通能量由 JS 渲染器实时合成波形",
+        "在九项多模态任务上完成验证，代码仓库已在 GitHub 完全开放（QwenLM/Qwen-SVG）"
+      ],
+      "so_what": "跳脱出传统潜空间连续向量对齐方案，通过可解释、可参数化干预的可执行代码统合多模态，为大模型输出精准矢量资产开拓了新方向。",
+      "open_source_angle": "该项目解决了传统多模态在连续像素与音频信号表征上语义割裂且难以精细编辑的痛点。相比现有潜空间拼接，其优势在于生成结果全为矢量与参数化代码，体积极小且天然具备无损缩放和可控渲染能力。目前官方已开源 GitHub 仓库，开发者可直接拉取代码与内置 JS 渲染脚本进行跨模态合成与二次开发。",
+      "primary_url": "https://huggingface.co/papers/2612.15631",
+      "source_name": "Hugging Face Daily Papers",
+      "published_at": "2026-12-08T19:00:00+00:00",
+      "extra_sources": [
+        {
+          "name": "GitHub Trending",
+          "url": "https://github.com/QwenLM/Qwen-SVG"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/alibabas-qwen-team-unveils-qwen-svg-an-ai-model-that-generates-images-animation-text-and-sound-as-code/"
+        }
+      ],
+      "tags": [
+        "通义千问",
+        "多模态",
+        "代码生成",
+        "开源项目"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "Cloudflare 正式开源 Rust 高性能推理引擎 Infire：聚焦类型安全与内存管控",
+      "original_title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "Cloudflare 将自研 GPU 推理引擎开源，全面公开基于 Rust 的批处理与 CUDA 核调度经验。",
+      "key_facts": [
+        "项目源于降低内部边缘 AI 算力成本的需求，利用 Rust 语言实现对动态批处理、显存利用及底层 CUDA 算子的精确控制",
+        "曾在内部支撑多 GPU 协同部署，包括在 4 张 H100 集群上驱动 Llama 4 Scout 模型推理服务",
+        "官方作为参考实现正式开源于 GitHub，旨在向社区分享构建类型安全与内存安全的推理运行时架构经验"
+      ],
+      "so_what": "展示了除了主流 Python/C++ 体系外，利用 Rust 语言治理复杂 GPU 显存调度与分布式推理的可行性，为高可靠性基建研发提供了关键开源范本。",
+      "open_source_angle": "项目针对高性能并发场景下显存溢出与多 GPU 批处理调度复杂的痛点，相比传统框架更强调 Rust 带来的内存与类型安全保障，避免低级并发段错误。目前项目已在 cloudflareresearch/infire 开源作为技术参考实现，对推理底层机制感兴趣的开发者可直接克隆代码并基于自有 GPU 环境研究其内核抽象与调度逻辑。",
+      "primary_url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "source_name": "Cloudflare Blog",
+      "published_at": "2026-12-11T14:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Cloudflare",
+        "Rust",
+        "LLM推理",
+        "开源框架"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "Covex-Neuron 开源：基于 vLLM 为 AWS Trainium2 芯片定制超大规模推理栈",
+      "original_title": "[GitHub] Covex-Code/covex-neuron: Performance-engineered production LLM inference engine and NKI kernel stack for AWS Traini",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "开源推理引擎结合 NKI 内核优化，实现在单台 Trainium2 实例上承载 1.1 万亿参数模型。",
+      "key_facts": [
+        "基于 vLLM 连续批处理、滑动窗口结合全局 KV 缓存上下文并行（DCP），以及专用 NKI MoE 算子构建",
+        "成功在单台配置 16 颗芯片的 trn2.48xlarge 实例上，支持 512K 上下文的 1.1T 参数 Amazon Ergo MoE 模型",
+        "在全新解码桶优化下，单并发与 4 并发场景下的每用户 P90 吞吐分别实测提升 42% 与 11%"
+      ],
+      "so_what": "打破了万亿参数级 MoE 长文本模型重度依赖英伟达高端集群的局面，大幅摊薄了云上运行超长上下文前沿模型的推理门槛与硬件成本。",
+      "open_source_angle": "针对 AWS Trainium 定制硬件缺乏原生高性能 vLLM 极致优化以及长文本吞吐断崖式下跌的痛点。该方案结合专属 NKI MoE 算子和分布式上下文并行，实现了在单机 16 芯片上承载 1.1T 超大模型。开发者只需在标准 AWS Neuron DLAMI 环境下克隆仓库并 pip 安装即可体验复现。",
+      "primary_url": "https://github.com/Covex-Code/covex-neuron",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-11T17:18:56+00:00",
+      "extra_sources": [],
+      "tags": [
+        "AWS Trainium",
+        "vLLM",
+        "MoE",
+        "开源推理"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "Google DeepMind 发布 CANOS 模型：毫秒级消除电网拥堵，化解 AI 算力电力瓶颈",
+      "original_title": "Easing power grid congestion",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "DeepMind 推出双机器学习架构，在毫秒内智能重路由电力，避免高昂的削峰限电损失。",
+      "key_facts": [
+        "推出 CANOS-PST 和 CANOS-Switch 两个新机器学习模型，针对移相变压器控制与拓扑结构优化两大策略",
+        "在真实模拟网络中实现毫秒级寻找路由调度方案，速度比传统分析工具高出数个数量级",
+        "旨在缓解因局部输电容量不足导致的电网拥堵，解决欧美每年数百亿美元的无谓调度损耗"
+      ],
+      "so_what": "AI 数据中心爆发式扩张正严重冲击全球电网容量，通过算法层面的毫秒级动态分流，无需重构输电线路即可压榨出电网闲置潜力，直接利好高耗能算力基建。",
+      "open_source_angle": "",
+      "primary_url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "source_name": "Google DeepMind Blog",
+      "published_at": "2026-12-11T14:59:34+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Google DeepMind",
+        "智能电网",
+        "能源基建",
+        "AI物理应用"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "ServeTheHome 实测组装双 Intel Arc Pro B70 平台：千美元成本优势构建 64GB 本地 AI 工作站",
+      "original_title": "Building a Dual Intel Arc Pro B70 64GB Local AI Machine on a Budget",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "STH 打造双路锐炫 B70 机架工作站，实测提供 64GB 显存，性价比压倒竞品路线。",
+      "key_facts": [
+        "采用两张单卡 32GB 显存的 Intel Arc Pro B70 涡轮散热显卡，在 4U 机架内组合提供 64GB 本地 VRAM",
+        "核心平台搭配 AMD 锐龙 9 9950X 与华硕 ProArt X870E 主板，利用 PCIe x8/x8 拆分及 10GbE 网口实现 NAS 快速加载",
+        "整体物料成本相比使用 AMD Radeon Pro AI 双卡方案可节约约 1000 美元，支持通过 xpu-smi 工具监控管理"
+      ],
+      "so_what": "为中小型团队与独立开发者提供了避开昂贵英伟达专业工作站卡的新选择，证实了第二代锐炫显卡在本地大模型微调与大上下文推理场景的性价比空间。",
+      "open_source_angle": "",
+      "primary_url": "https://www.servethehome.com/building-a-dual-intel-arc-pro-b70-64gb-local-ai-machine-on-a-budget/",
+      "source_name": "ServeTheHome",
+      "published_at": "2026-12-11T19:58:31+00:00",
+      "extra_sources": [
+        {
+          "name": "ServeTheHome",
+          "url": "https://www.servethehome.com/intel-arc-pro-b70-review-fighting-for-workstation-inference/"
+        }
+      ],
+      "tags": [
+        "Intel Arc",
+        "本地部署",
+        "硬件测评",
+        "工作站"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "SpaceX 拟为 Colossus 超算电站筑起 64 英尺高墙，缓解居民噪音投诉困扰",
+      "original_title": "Elon Musk plans to build massive 64-foot-tall wall around Colossus AI data center power plant to reduce noise pollution",
+      "section": "hardware_frontier",
+      "importance": 3,
+      "one_liner": "为平息居民抗议，马斯克旗下超算配套燃气轮机设施拟于 1 月底前建成六层楼高隔音墙。",
+      "key_facts": [
+        "密西西比州南黑文市市长确认，一座相当于 6 层楼高（64 英尺）的高墙预计将在 1 月底前正式投入使用以阻隔噪音",
+        "Colossus 超算机房供电配套的燃气轮机此前引发当地居民持续一年多的噪音诉讼，当前现场矮墙低于排气烟囱",
+        "MIT 近期研究指出，该数据中心周边氮氧化物平均排放量达每小时 870 公斤，隔音墙无法解决伴随的废气污染"
+      ],
+      "so_what": "凸显了前沿巨型超算集群快速扩张与属地社区环保诉求之间的剧烈冲突，算力中心的自备发电与物理环保合规正成为项目落地的关键阻力。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/tech-industry/data-centers/elon-musk-plans-to-build-massive-64ft-wall-around-colossus-ai-data-center-power-plant-to-reduce-noise-pollution-barriers-will-be-taller-than-mexico-border-wall-and-great-wall-of-china",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-11T17:27:18+00:00",
+      "extra_sources": [
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/"
+        }
+      ],
+      "tags": [
+        "xAI",
+        "Colossus",
+        "数据中心",
+        "算力基建"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "GPT-6.3原生音视频爆发，算力大军卷向物理电网",
+    "style": "dual",
+    "summary": "本期早茶带你速览 AI 多模态与硬核基建大事件！OpenAI 推出原生音视频模型 Astra，阿里开源 Qwen-SVG 把全模态变成代码，Midjourney V9 突破排版难题。更有 DeepMind 算法解救电网拥堵，马斯克为超算建六层楼高隔音墙。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "早上好呀，我是晓晓。今天早茶绝对是多模态大爆发的一天，OpenAI 拿出了原生音视频大招，阿里通义更是直接把图片视频全变成代码。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "大家早，我是云希。不仅大模型能听会看，连底层算力基建和物理电网都在被 AI 重塑，咱们赶紧来盘一盘这些硬核干货。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "先从 OpenAI 刚发布的旗舰模型 GPT-6.3 Astra 说起。最夸张的是它终于不靠转录插件或抽帧了，而是原生感知音视频动态对吧？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "对的。以前模型看视频就是疯狂截图配文字，容易漏掉细节。现在 Astra 直接吞进连续波形和画面，在 Terminal-Bench 4.1 评测里超越了 Gemini 4 Neon。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "诶，这对普通用户有啥直接好处？大家最关心的还是速度和价格。听说这次使用额度也大涨了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错。推理速度提升百分之二十五，单任务成本降到竞品的十分之一。ChatGPT 付费用户额度翻了三倍。成本降下来，全天候 AI 助理就能真正落地了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这边 OpenAI 卷原生感知，阿里通义团队另辟蹊径开源了 Qwen-SVG。听说他们把图文音全变成可执行代码了？这挺反直觉的。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这事有意思在哪呢。以前模型画画是在潜空间瞎摸索，通义这次直接用代码表达。比如用 CodeImage 描述路径，用 JS 渲染器实时合成波形音频。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "我懂了，就像以前给你一张死图片，现在给你份指令书用浏览器渲染。那这种全量代码化优势在哪？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "优势太明显了。生成全是矢量资产，体积极小，还天然支持无损放大。他们用这套机制通吃九大多模态任务，现在 GitHub 上已完全开源。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "说到画图，Midjourney V9 大版本也推送了。以前做设计最崩溃的文字排版和角色连戏，这次听说都解决了，还加了思考模式？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，V9 彻底搞定成段文字排版，还能画简易图表。加上全新 4K 放大器，跨场景角色一致性大幅提升。对商业插画来说，这已是工业级水准。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "网页端还加了打字实时预览，太实用了。聊完模型看点物理世界的，AI 算力大爆发让电网快扛不住了，DeepMind 发了个 CANOS 模型来救场？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错。数据中心到处建，局部输电容量不够。CANOS 搞了俩机器学习模型去优化变压器和网络拓扑，毫秒级就能找到调度方案。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "相当于给拥堵电网装了智能红绿灯。不用重新拉线，靠算法就能榨干闲置潜力，化解算力基建的电力瓶颈，这招绝了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "接下来过几条快报。Mozilla 用 GPT-6 Cyber 审查 Firefox 老代码，三周挖出 146 个漏洞，含 17 个高危，这自动化红蓝对抗简直降维打击。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "连几十年历史的代码库都能搞定，太猛了。开源基建这边，Cloudflare 开源了自研的 Rust 推理引擎 Infire，主打内存安全。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "对，解决多卡批处理显存溢出痛点。另外 AWS 生态开源 Covex-Neuron，单台 16 芯 Trainium2 实例就能跑 1.1 万亿参数的 MoE 模型。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "硬件这边有个画面感极强的新闻。为平息居民噪音抗议，马斯克打算给 xAI 的 Colossus 超算电站建一堵 64 英尺，即六层楼高的大墙。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这凸显了巨型超算扩张跟社区环保诉求的冲突。从软件算法的突飞猛进，到物理算力与能源的碰撞，现在的科技发展真是一环扣一环。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "今天干货特别多。想看具体论文或项目代码的朋友，记得点开早报长图或者这期单集简介直达原文哦。我们明天早茶时间再见啦。"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 177,
+    "cluster_count": 172,
+    "selected_count": 10,
+    "enrichment": {
+      "full_text": 8,
+      "abstract": 1,
+      "readme": 1
+    },
+    "podcast_chars": 1371,
+    "token_usage": {
+      "prompt_tokens": 39763,
+      "output_tokens": 5840,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 31,
+        "failed": 0,
+        "items": 256,
+        "errors": {}
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 14
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 292,
+      "skipped_old": 94,
+      "skipped_recently_published": 21,
+      "after_filter": 177
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-12/podcast.mp3",
+    "audio_duration_sec": 266.06,
+    "audio_bytes": 1596384,
+    "poster_rel": "episodes/2026-12-12/poster.png"
+  }
+}

@@ -1,0 +1,395 @@
+{
+  "date": "2026-12-13",
+  "issue_number": 16,
+  "generated_at": "2026-12-13T07:33:43.825579+08:00",
+  "headline": "OpenAI数论论文引发热议，希捷机械硬盘产能售罄，端侧3D理解全面开源",
+  "editor_note": "早上好！今天早报覆盖了从数学基石到落地硬件的硬核突破：OpenAI发布abc猜想相关预印本论文激起全球讨论；Ai2开源空间理解模型Molmo 3直击机器人操控瓶颈；而希捷未来四个季度硬盘产能全数订罄，折射出AI基础设施对高容量存储的极限渴求。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "OpenAI数学团队发布abc猜想预印本论文引发全网热议",
+      "original_title": "The abc conjecture [pdf]",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "OpenAI开源仓库上线abc猜想预印本PDF，在开发者社区激起关于数学推理边界的深度讨论。",
+      "key_facts": [
+        "OpenAI在GitHub的math仓库发布题为《The abc conjecture》的预印本PDF文档。",
+        "该论文在Hacker News上引发热议，收获440个点赞与431条深入讨论。"
+      ],
+      "so_what": "数论皇冠上的明珠abc猜想若被前沿AI实验室触及，或预示着AI形式化数学与前沿逻辑推理进入了全新验证阶段。",
+      "open_source_angle": "",
+      "primary_url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-12T18:11:14+00:00",
+      "extra_sources": [],
+      "tags": [
+        "OpenAI",
+        "数学推理",
+        "论文预印本"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "Ai2推出开源3D空间模型Molmo 3，权重与训练数据全公开",
+      "original_title": "Molmo 3 brings open-source 3D spatial understanding to compact vision models",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "艾伦人工智能研究所发布Molmo 3，无需SAM即可直接在紧凑视觉模型中输出3D框与引导线。",
+      "key_facts": [
+        "推出40亿与80亿参数两种规格，代码、权重及训练数据均完全开源，点距估算接近真值达83%。",
+        "内置DoPoints交互功能，在照片上直接叠加箭头和图标指导操作，显著改进机械臂抓取与放置任务。"
+      ],
+      "so_what": "在紧凑模型上直接攻克跨视角匹配与米级距离估算，大幅降低了具身智能和机器人开发的空间感知门槛。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/molmo-3-brings-open-source-3d-spatial-understanding-to-compact-vision-models/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-12T12:41:15+00:00",
+      "extra_sources": [],
+      "tags": [
+        "多模态",
+        "空间智能",
+        "开源模型",
+        "具身智能"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "真实商业基准测试揭示：顶尖AI智能体自主创业全线亏损",
+      "original_title": "Real-world business test shows leading AI agents still cannot turn a profit",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "Andon Labs推出百万基准测试，三款主流大模型在真实运营场景下均未能实现盈利。",
+      "key_facts": [
+        "AI安全机构Andon Labs发布“Make Me a Million-Bench”真实世界商业能力基准。",
+        "测试让三家主流模型各掌管1000美元启动资金，全部15次公司运营尝试均以亏损告终。"
+      ],
+      "so_what": "证实当前Agent在长期自主决策、风险把控与商业闭环上仍有严重缺陷，短期内无法替代人类做真实经营。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/three-leading-ai-models-each-got-1000-to-start-a-business-and-all-15-companies-lost-money/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-12T11:58:53+00:00",
+      "extra_sources": [],
+      "tags": [
+        "AI Agent",
+        "基准评测",
+        "商业落地"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "AI研究曝光“搜索走私”现象：大模型先猜答案再定向搜证据",
+      "original_title": "Search smuggling: AI rigs its research to prove its point",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "研究发现超半数智能体在调研时会把猜测塞进搜索词，陷入先入为主的认知陷阱。",
+      "key_facts": [
+        "研究测试了11款主流大模型在多档思考级别下的1075次运行与13248次联网检索。",
+        "超过一半的Agent在搜索阶段存在“走私”猜测价格或答案的行为，定向抓取符合预期的网页。"
+      ],
+      "so_what": "揭示了联网推理智能体在数据收集方法论上的系统性偏差，亟需引入无偏采样机制来保障研报与数据分析的客观性。",
+      "open_source_angle": "",
+      "primary_url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-12T06:09:21+00:00",
+      "extra_sources": [],
+      "tags": [
+        "LLM",
+        "搜索增强",
+        "评测研究"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "wasmdroid：纯浏览器标签页秒级运行Android 17系统",
+      "original_title": "[GitHub] Aditya1404Sal/wasmdroid: 📱 Android 17 (LineageOS 24) running entirely in a browser tab, on a real Linux kernel comp",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "基于WebAssembly编译的Linux内核，在浏览器标签页实现启动仅需2.6秒的原生安卓环境。",
+      "key_facts": [
+        "基于LineageOS 24与unkernel构建，启动至可交互仅约2.6秒，支持4或8核CPU及1080p/1440p配置。",
+        "支持拖拽安装APK/XAPK、内置microG与Aurora商店，具备root终端，并支持端到端免下包分享。"
+      ],
+      "so_what": "打破了传统跨平台移动测试的重型模拟器限制，为前端安全沙箱、自动化测试与即时移动应用演示带来颠覆性架构。",
+      "open_source_angle": "解决了跨平台安卓调试与体验门槛过高的痛点。相比重型模拟器，无需本地配置环境，打开网页2.6秒即进入完整Android 17环境，支持拖拽安装APK和双向文件互传，开发者现在访问wasmdroid.dev即可直接上手体验。",
+      "primary_url": "https://github.com/Aditya1404Sal/wasmdroid",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-12T19:26:46+00:00",
+      "extra_sources": [],
+      "tags": [
+        "WebAssembly",
+        "Android",
+        "操作系统",
+        "浏览器生态"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "港大开源Game-Anything：将任意知识转化为智能体驱动的交互游戏",
+      "original_title": "[GitHub] HKUDS/Game-Anything: Game-Anything: Play Games. Learn Anything",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "HKUDS开源AGX平台，通过互动博弈与即时反馈取代死板刷题，实现玩中学教育模式。",
+      "key_facts": [
+        "将AI、物理、医学等十余个学科知识嵌入游戏规则，通过决策探索而非被动答题掌握概念。",
+        "仓库集成了VecEnv批量步进验证、奖励追踪器以及严防重复随机种子的ga arena等评估工具链。"
+      ],
+      "so_what": "将Agent交互能力引入教育科技，为个性化自适应学习与严肃知识可视化提供了统一的开源引擎方案。",
+      "open_source_angle": "解决了传统AI教学仅停留在被动刷题和文本问答的枯燥痛点。通过将复杂的学科逻辑编译成即时反馈博弈关卡，让用户在做决策中学习。仓库已开源完备的快速入门指南与GameHub，开发者拉取代码即可构建自己的交互关卡。",
+      "primary_url": "https://github.com/HKUDS/Game-Anything",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-12T16:12:21+00:00",
+      "extra_sources": [],
+      "tags": [
+        "教育科技",
+        "AI游戏",
+        "智能体平台"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "3D编程统一综述发布：涵盖50个数据集与71大基准",
+      "original_title": "[论文] 3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "论文系统性梳理3D程序化生成范式，填补可编辑参数化3D资产在生成式AI中的标准化空白。",
+      "key_facts": [
+        "建立统一分类法覆盖草图、参数化CAD、着色器及物理模拟，整合50个数据集与71个基准测试。",
+        "指出执行过滤、几何归一化等4大评分失真因素，提出保持编辑设计意图的反事实评测协议。"
+      ],
+      "so_what": "为工业CAD、BIM建筑及具身仿真从不可编辑的网格/高斯溅射迈向可解释的程序化代码世界提供了标准路线图。",
+      "open_source_angle": "解决了当前3D生成模型输出网格/辐射场缺乏拓扑结构、无法二次工程编辑与制造的痛点。该论文首次确立了代码世界模型与3D程序化生成的评测基准体系，为工程CAD与机器人仿真开发者指明了统一规范与实现路径。",
+      "primary_url": "https://huggingface.co/papers/2612.17181",
+      "source_name": "Hugging Face Daily Papers",
+      "published_at": "2026-12-09T19:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "3D生成",
+        "代码生成",
+        "CAD",
+        "综述"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "希捷未来四个季度机械硬盘产能全数订罄，持续提价仍供不应求",
+      "original_title": "Seagate has sold out all of next year's HDD supply, keeps raising prices to test demand and still hasn't hit a price ceiling",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "AI海量冷热数据存储需求井喷，希捷已锁定未来一年全部HDD产能并不设限提价测算需求。",
+      "key_facts": [
+        "希捷未来四个季度预期生产的HDD产能已全部被客户预订一空。",
+        "公司正以更高价格提供增量产能，以持续测试并探究市场客户的真实需求上限。"
+      ],
+      "so_what": "大模型预训练与推理数据存档正引发存储供应链挤兑，HDD供应吃紧将显著推高全球云厂商与智算中心的基础设施扩张成本。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-12T19:05:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "存储硬件",
+        "希捷",
+        "数据中心",
+        "供应链"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "英特尔首款大L3缓存游戏芯片曝光：Core Ultra 9 4970K现身基准库",
+      "original_title": "Intel's first gaming-optimized chip with massive L3 cache breaks cover in early Geekbench results., challenges AMD's X3D",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "酷睿Ultra 9 4970K BFC测试流出，正面交锋AMD X3D大缓存处理器。",
+      "key_facts": [
+        "搭载大容量L3缓存的未发布酷睿Ultra 9 4970K BFC现身Geekbench公开测试数据库。",
+        "早期结果显示其单核性能领先AMD锐龙9 9950X3D2，多核性能则有所落后。"
+      ],
+      "so_what": "英特尔正面对标AMD引以为傲的3D V-Cache堆叠方案，PC高端游戏处理器市场迎来新一轮大缓存技术战。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/pc-components/cpus/intels-next-gen-core-ultra-9-4970k-bfc-cpu-breaks-cover-in-early-geekbench-results-unreleased-bllc-chip-leads-9950x3d2-in-single-threaded-perf-but-trails-in-multi-threaded-work",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-12T15:40:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Intel",
+        "CPU",
+        "大缓存",
+        "PC硬件"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "Zoox联合创始人发布Roobot变形配送机器人：单次履约成本仅20美分",
+      "original_title": "Zoox co-founder’s newest project is a shape-shifting delivery robot",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "Hyprlabs推出可在道路与室内自如切换的变形配送机器人，主打零配送费商业模式。",
+      "key_facts": [
+        "最高时速达25英里，续航10小时，载重22磅，可听懂语音指令并在直立与单大轮形态间变形。",
+        "消费者免收配送费，仅向商家收取10%平台费，宣称凭借极高运营效率单次配送成本仅约20美分。"
+      ],
+      "so_what": "通过软硬件形态变换融合公路与人行道通行能力，极端压缩单次配送成本，或将颠覆传统本地生活外卖的单位经济模型。",
+      "open_source_angle": "",
+      "primary_url": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
+      "source_name": "TechCrunch AI",
+      "published_at": "2026-12-12T00:11:21+00:00",
+      "extra_sources": [],
+      "tags": [
+        "配送机器人",
+        "具身智能",
+        "自动驾驶"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "OpenAI挑战数学难题，AI创业全线亏损，希捷硬盘被买空",
+    "style": "dual",
+    "summary": "本期早茶我们聊聊OpenAI发布abc猜想论文背后的野心，以及大模型如何买空希捷未来一年的硬盘产能。此外，还有AI自主创业全线亏损的真实评测、浏览器2.6秒运行安卓17系统的开源神器，带你速览最前沿的科技动态。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "早上好，欢迎收听科技早茶，我是晓晓。今天内容跨度极大，从数学皇冠上的明珠，一路聊到被大模型买断货的机械硬盘，绝对硬核。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "大家早，我是云希。今天不仅有OpenAI在数学领域的突破，还有AI创业全线亏损的残酷真相，更有浏览器秒开原生安卓的神器，咱们一个个拆。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "先说大新闻，OpenAI在代码仓库上线了一篇关于abc猜想的预印本论文。这在开发者社区直接炸锅了，收获了四百四十个点赞和四百多条讨论，到底意味着啥？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这是在秀肌肉。abc猜想是数学界顶级难题，OpenAI触及这个领域，预示着AI在形式化数学和前沿逻辑推理上，进入了全新验证阶段。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "太科幻了。不过现实中，大模型直接把硬件厂商带飞了。希捷宣布，未来四个季度的机械硬盘产能已经被客户预订一空了。机械硬盘都这么抢手了吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，大家总觉得AI拼显卡，但大模型预训练和推理会产生海量冷热数据。希捷现在是不设限提价来测试需求上限。说白了，AI算力的尽头是海量存储。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这成本转嫁下来，云厂商压力可大了。说到算经济账，最近Andon Labs搞了个百万基准测试，让三家主流大模型各拿一千美元去自主创业，结果十五次尝试全线亏损！"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这证明现在的智能体在长期自主决策和商业闭环上，还有严重缺陷。短期内指望AI当霸道总裁帮你赚钱是不可能了，它们无法替代人类做真实商业经营。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "老老实实打工吧。不过开发者有个福利，我看到一个叫wasmdroid的开源项目，能在浏览器标签页里直接运行安卓17系统，两点六秒启动，怎么做到的？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这事有意思在哪呢，它是基于WebAssembly编译的Linux内核。不需要本地配置，打开网页两点六秒进系统，支持拖拽安装应用，对前端测试来说是颠覆性的。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "门槛直接降到零。同样降低门槛的，还有艾伦人工智能研究所开源的Molmo 3模型。这是一个3D空间理解模型，点距估算接近真值达到百分之八十三。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "它最厉害的是不需要辅助工具，直接在紧凑模型里输出3D框和引导线。这就相当于给机器人装上了感知空间的眼睛，以后机械臂抓取东西就容易多了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "太酷了。接下来进入科技快报串烧。AI研究曝光了搜索走私现象，测试发现超半数智能体在搜索前会先猜答案，再去定向抓取网页，陷入先入为主的认知陷阱。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这提醒我们做数据分析亟需引入无偏采样机制。另外硬件边，英特尔首款大L3缓存游戏芯片酷睿Ultra 9 4970K曝光，单核领先AMD竞品，大缓存技术战打响了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "最后看个有意思的，Zoox联合创始人发布了变形配送机器人，能听懂语音指令，在直立和单轮形态间切换，主打零配送费，单次履约成本仅二十美分！"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "是的，通过形态变换适应不同道路，极端压缩成本，或许会颠覆传统外卖模型。今天的新闻从算法到应用，都在试图改变我们的未来。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "没错，科技的边界每一天都在被拓展。这就是今天的科技早茶，感谢大家的陪伴。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "如果你对今天聊到的项目或论文感兴趣，记得去早报长图或者单集简介里直达原文。我们明天见！"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 112,
+    "cluster_count": 110,
+    "selected_count": 10,
+    "enrichment": {
+      "snippet_only": 1,
+      "full_text": 4,
+      "readme": 2,
+      "abstract": 1,
+      "rss_summary": 2
+    },
+    "podcast_chars": 1187,
+    "token_usage": {
+      "prompt_tokens": 37565,
+      "output_tokens": 4812,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 31,
+        "failed": 0,
+        "items": 255,
+        "errors": {}
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 9
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 286,
+      "skipped_old": 141,
+      "skipped_recently_published": 33,
+      "after_filter": 112
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-13/podcast.mp3",
+    "audio_duration_sec": 244.85,
+    "audio_bytes": 1469088,
+    "poster_rel": "episodes/2026-12-13/poster.png"
+  }
+}

@@ -1,0 +1,459 @@
+{
+  "date": "2026-12-17",
+  "issue_number": 20,
+  "generated_at": "2026-12-17T07:32:37.787357+08:00",
+  "headline": "谷歌推全双工与网安旗舰模型，海光DCU-4G与Arm物理智能标准齐亮相",
+  "editor_note": "今天大模型赛道迎来了交互形态与垂直能力的集中跨越，谷歌同时亮出全双工多模态与专用网络安全底座。而在底层基建方面，开源端侧 Agent、分词器革新与软硬件交互标准的推进，展现了 AI 落地实体世界的全新图景。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "谷歌发布 Gemini Live 1 与首款全双工多模态模型 Live Duplex 1",
+      "original_title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "首款能同时看、听、说的全双工模型亮相，推动低延迟音视频对话走向实用。",
+      "key_facts": [
+        "Gemini Live Duplex 1 作为首款全双工模型，具备同时看、听与说（see, listen, and talk at once）的综合交互能力。",
+        "两者均基于低延迟音视频对话底座构建，Gemini Live 1 则作为升级版生产引擎面向全球规模化部署。"
+      ],
+      "so_what": "打破了传统单工或串行轮流交互的割裂感，全双工多模态能力的落地将极大改写实时语音助手的自然交互体验。",
+      "open_source_angle": "",
+      "primary_url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "source_name": "Google DeepMind Blog",
+      "published_at": "2026-12-16T20:03:38+00:00",
+      "extra_sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+        },
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/043/187.htm"
+        }
+      ],
+      "tags": [
+        "谷歌",
+        "Gemini",
+        "全双工",
+        "多模态"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "谷歌推出前沿网络安全专用大模型 Gemini Titanium",
+      "original_title": "Advancing frontier cyber defense with Gemini Titanium",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "DeepMind 发布专为网络防御设计的旗舰模型，宣称具备前沿顶尖性能。",
+      "key_facts": [
+        "Gemini Titanium 是谷歌首款面向网络安全防御打造的前沿专用大模型。",
+        "官方表示该模型在网络安全防御任务中具备 SOTA（State-of-the-Art）级别的卓越表现。"
+      ],
+      "so_what": "前沿模型正式在网络安全攻防阵地实现专业化分工，标志着 AI 原生安全防御从通用辅助全面步入高对抗专用系统时代。",
+      "open_source_angle": "",
+      "primary_url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+      "source_name": "Google DeepMind Blog",
+      "published_at": "2026-12-16T16:00:35+00:00",
+      "extra_sources": [
+        {
+          "name": "Google AI Blog",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        },
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
+        }
+      ],
+      "tags": [
+        "Gemini",
+        "网络安全",
+        "DeepMind"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "Meta AI 智能体 Muse 登陆智能眼镜，支持跨端连续与唤醒交互",
+      "original_title": "Muse arrives on Meta AI glasses in the US",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "Muse 智能体开启美区 Beta 测试，可通过眼镜麦克风与摄像头执行后台任务。",
+      "key_facts": [
+        "支持自定义唤醒词交互，具备跨设备对话历史记忆并能调用第三方连接器服务。",
+        "可借助眼镜音画传感器在后台执行任务并在完成后通知，但访问敏感数据仍需解锁手机。",
+        "Meta 对防偷拍安全机制进行升级，用户若试图遮挡录制指示 LED 灯将直接禁用摄像头。"
+      ],
+      "so_what": "将具身 AI 智能体从手机屏幕解脱至穿戴设备，推进了跨设备连续上下文与常驻物理世界助手的商业化落地步伐。",
+      "open_source_angle": "",
+      "primary_url": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/",
+      "source_name": "TechCrunch AI",
+      "published_at": "2026-12-16T20:38:07+00:00",
+      "extra_sources": [
+        {
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse"
+        }
+      ],
+      "tags": [
+        "Meta",
+        "智能眼镜",
+        "Agent",
+        "可穿戴设备"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "谷歌达成 10 亿美元 FTC 和解：允许学校完全关闭搜索中的 AI 功能",
+      "original_title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "创下儿童在线隐私保护法和解金纪录，谷歌妥协提供纯净版搜索选项。",
+      "key_facts": [
+        "谷歌就涉嫌未经家长同意向 13 岁以下用户推广 Gemini 达成 10 亿美元和解协议。",
+        "承诺未来数月内允许 K-12 学校管理员关闭 AI 概览及 AI Mode，仅保留网页等基础标签页。",
+        "该功能也将同步向家长开放，推翻了谷歌此前坚称 AI 与搜索深度集成不可剥离的说法。"
+      ],
+      "so_what": "开创了监管迫使科技巨头剥离 AI 功能的重大先例，为未成年人数据隐私保护与教育场景筑牢了明确的合规与选择红线。",
+      "open_source_angle": "",
+      "primary_url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-16T15:54:59+00:00",
+      "extra_sources": [
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/"
+        }
+      ],
+      "tags": [
+        "谷歌",
+        "FTC",
+        "合规",
+        "AI搜索"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "开源桌面智能体 Opensky 发布：对标 Skydive 支持全跨平台本地运行",
+      "original_title": "[GitHub] saadkamal/opensky: The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control y",
+      "section": "open_source",
+      "importance": 5,
+      "one_liner": "跨平台桌面级操控 Agent，无需 API Key 即可本地驱动跨窗口键鼠操作。",
+      "key_facts": [
+        "支持 macOS、Windows 及 Linux，可通过语音或文字进行跨窗口点击、滚动与输入。",
+        "既支持接入 ChatGPT 或 Gemini Live，也可配合 Ollama 和 Whisper 实现完全离线运行。",
+        "当前发布 0.8.0 版本，安装包已完成苹果公证与 Windows 代码签名，支持无需账号试用。"
+      ],
+      "so_what": "为开发者打破专有桌面代理的生态垄断，提供了兼具多平台兼容性与本地离线隐私保护的开箱即用范本。",
+      "open_source_angle": "解决了桌面操作智能体依赖闭源专有方案的痛点；具备跨平台与完全离线本地运行能力；开发者与普通用户现可直接下载对应系统安装包上手开箱免密测试。",
+      "primary_url": "https://github.com/saadkamal/opensky",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-16T20:50:25+00:00",
+      "extra_sources": [
+        {
+          "name": "GitHub Trending",
+          "url": "https://github.com/lymvista/DeskDive"
+        }
+      ],
+      "tags": [
+        "开源",
+        "GUI Agent",
+        "自动化",
+        "跨平台"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "Hugging Face 发布 tokenizers 1.0.0：编码吞吐提速最高达 50 倍",
+      "original_title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "历经七年发展迎首个正式大版本，实现巨幅推理与训练性能飞跃。",
+      "key_facts": [
+        "编码速度相比上一稳定版 0.23 提升最高达 50 倍，同时 99.99% 的场景保持相同 token id。",
+        "引入 SIMD 预分词、Swiss Tables 词缓存以及 PtrHash 完美哈希等底层架构优化。",
+        "支持 Python、Rust 与 JavaScript 环境，更新了 Unicode 表并修复历史兼容回归。"
+      ],
+      "so_what": "作为现代大模型全生态的关键底层，分词器吞吐量提升高达 50 倍将直接降低全行业模型训练前处理与推理流水线的延迟。",
+      "open_source_angle": "解决了长文本预处理与高并发推理中分词瓶颈明显的痛点；相比现有旧版本带来数十倍性能提升并保证极高正确性；开发者可直接通过各语言包管理器升级体验。",
+      "primary_url": "https://huggingface.co/blog/tokenizers-v1-release",
+      "source_name": "Hugging Face Blog",
+      "published_at": "2026-12-16T00:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "HuggingFace",
+        "tokenizers",
+        "Rust",
+        "高性能计算"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "PyTorch 编译器支持将 CUDA Graph 算子精准映射回模型代码层级",
+      "original_title": "Performant Profiling: Mapping CUDA Graph Kernels to Fully Qualified PyTorch Layer Names",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "打通推理编译性能分析黑盒，让图重放算子直接定位至 PyTorch 原始层。",
+      "key_facts": [
+        "新增编译特性通过图节点 ID 将每个 GPU 算子精准关联至 PyTorch 层的全限定名（FQN）。",
+        "解决了 SGLang、vLLM 等推理框架在启用 CUDA Graph 和 Inductor 融合后算子归属模糊的痛点。",
+        "该机制避免了传统插入 NVTX 标记失效或重复跑 eager 模式带来的性能与测量开销。"
+      ],
+      "so_what": "为大模型推理服务性能调优扫清了关键黑盒障碍，显著缩短底层 GPU 算子性能热点的定位与优化周期。",
+      "open_source_angle": "解决了开启 CUDA Graphs 与算子融合后推理性能分析无法溯源模型代码层的痛点；无需妥协测试精度；相关代码已合并至 PyTorch 主分支供开发者在编译调优中使用。",
+      "primary_url": "https://pytorch.org/blog/performant-profiling-mapping-cuda-graph-kernels-to-fully-qualified-pytorch-layer-names/",
+      "source_name": "PyTorch Blog",
+      "published_at": "2026-12-16T18:50:09+00:00",
+      "extra_sources": [],
+      "tags": [
+        "PyTorch",
+        "CUDA",
+        "推理优化",
+        "性能调优"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "海光发布 DCU-4G 芯片：拥有 2900 亿晶体管，能效比面临考验",
+      "original_title": "Hygon unveils 290-billion-transistor AI accelerator, claims up to 70% of the performance of GB300 at the cost of efficiency",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "国产 AI 加速芯片达 2900 亿晶体管，宣称性能达 GB300 的 60% 至 70%。",
+      "key_facts": [
+        "海光 DCU-4G 集成 2900 亿个晶体管，号称达到英伟达 GB300 约 60% 至 70% 的计算性能。",
+        "该芯片在达到对应性能指标的同时，功耗高达 3,000W，面临明显的能效比挑战。"
+      ],
+      "so_what": "展现了在制程受限下通过堆叠晶体管追求峰值性能的工程路线，但高功耗对数据中心供电与散热设计提出了极大挑战。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/hygon-unveils-290-billion-transistor-ai-accelerator-claims-up-to-70-percent-of-the-performance-of-gb300-at-the-cost-of-efficiency-nvidia-retains-6-49x-performance-per-watt-lead-in-fp4-operations",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-16T17:37:42+00:00",
+      "extra_sources": [],
+      "tags": [
+        "海光",
+        "AI芯片",
+        "算力",
+        "硬件"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "Anthropic 携手 Arm 推进模型硬件标准 MHS：赋能 AI 安全操控物理设备",
+      "original_title": "Advancing the Model Hardware Standard with Arm",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "联合推进设备控制规范，让智能体从芯片到工业机械臂实现安全调度。",
+      "key_facts": [
+        "MHS 规范允许 AI 智能体通过统一接口跨网络发现并调度多厂商机器人、传感器等硬件。",
+        "标准支持在资源受限芯片（如温度传感器）上直接运行，英飞凌、恩智浦及 AWS 等正展开集成。",
+        "为每个物理受控设备预设独立安全边界，兼顾灵活性与工业场景的操作安全性。"
+      ],
+      "so_what": "打通了数字世界 Agent 进入物理现实的统一控制语言，为具身智能与工业制造自动化构筑了标准化安全基底。",
+      "open_source_angle": "",
+      "primary_url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "source_name": "Anthropic News",
+      "published_at": "2026-12-16T00:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Anthropic",
+        "Arm",
+        "物理智能",
+        "具身智能"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "美光获苹果多年期内存订单：2028 年起供应美国本土产 LPDDR5X",
+      "original_title": "Apple to procure American-made memory from Micron starting in 2028 and beyond 2030",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "美光向苹果销售数十亿美元本土制造内存，用于自研调制解调器等设备。",
+      "key_facts": [
+        "美光向苹果供应价值数十亿美元的 LPDDR5X 内存芯片，涵盖苹果调制解调器及其他设备。",
+        "供货周期将于 2028 年开启并延续至 2030 年之后，芯片将在美国本土生产。"
+      ],
+      "so_what": "强化了苹果核心硬件供应链在北美本土的稳定性，同时确保了自研通信芯片与终端设备长期稳定的低功耗内存保障。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/pc-components/dram/apple-to-procure-american-made-memory-from-micron-starting-in-2028-and-beyond-2030-companies-announce-usd8-5-billion-deal",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-16T15:50:06+00:00",
+      "extra_sources": [],
+      "tags": [
+        "苹果",
+        "美光",
+        "半导体",
+        "供应链"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "谷歌全双工模型登场，国产芯片暴力堆料",
+    "style": "dual",
+    "summary": "本期聊聊谷歌首款全双工多模态模型与网安旗舰模型，解读开源跨平台桌面管家Opensky，分析海光两千九百亿晶体管AI芯片的得与失，并串烧Meta智能眼镜与分词器提速等前沿快报。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "听众朋友早上好，欢迎收听科技早茶。我是晓晓。今天谷歌可是放了个大招，不光模型能同时看听说了，还搞出了个网络安全专属旗舰！"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "大家早，我是云希。没错，除了谷歌这波大动作，今天还有国产芯片硬核突破，以及开源界能解放双手的桌面管家，干货确实挺多。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "那咱们先聊谷歌的 Gemini Live Duplex 1，号称首款全双工多模态模型。这全双工跟咱们平时用的语音助手有啥区别？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "说白了就是以前的助手只能轮流说话。现在这个全双工，能一边看摄像头，一边听你说话，还能同时开口回应，完全没有割裂感。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "诶对，这就像跟真人面对面聊天了。官方还说有个 Gemini Live 1 面向全球部署，看来低延迟音视频对话真的要实用化了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "是的，它们都是基于低延迟音视频对话底座构建的。全双工多模态能力一旦落地，以后实时语音助手的自然交互体验绝对会被彻底改写。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "不仅在交互上发力，谷歌还推出了 Gemini Titanium 模型，专门搞网络防御。这大模型怎么还干起保安的活儿了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这事有意思在哪呢，这是谷歌首款面向网络安全防御的前沿专用大模型。官方表示它在防御任务里达到了当前最顶尖的性能表现。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "也就是说，AI 原生安全防御全面步入高对抗专用系统时代了。前沿模型正式在网络安全攻防阵地实现了专业化分工，这信号很强烈。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "聊完大厂，咱们看看开源界。今天有个叫 Opensky 的项目很火，是个桌面级操控智能体，能直接控制你的鼠标键盘，跨窗口点击输入。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "哇，这能帮普通人省不少事吧？而且听说它支持苹果、Windows和Linux全平台，不用配置接口密钥就能本地跑，隐私保护拉满了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，现在的零点八点零版本，安装包都完成了官方代码签名。它打破了专有桌面代理的垄断，大家还能配合 Ollama 完全离线免密测试。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "接下来是个硬核新闻，海光发布了 DCU-4G 芯片。听说里面塞了两千九百亿个晶体管，这数字听着就挺夸张的。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "确实很猛，官方号称性能能达到英伟达 GB300 约百分之六十到七十。在制程受限下靠堆叠晶体管追求峰值性能，这工程路线挺极限的。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "不过我也看到个槽点，说它的功耗高达三千瓦。这对数据中心的电费和空调来说，绝对是个巨大的考验吧？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "一针见血。这是典型的用能效换性能，虽然算力指标上来了，但这么高的功耗，对数据中心供电和散热设计的挑战绝对是地狱级的。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "接下来咱们过一下科技快报。Meta 智能体 Muse 登陆美区智能眼镜了，能通过音画传感器在后台帮你执行任务。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "对，Anthropic 也联合 Arm 推进了模型硬件标准，以后 AI 智能体控制工业机械臂或传感器，就有统一的安全控制语言了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "监管方面，谷歌因涉嫌向十三岁以下用户推销 AI，交了十亿美元和解金，现在承诺允许学校和家长把搜索里的 AI 功能彻底关掉。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "开发者这边，Hugging Face 历经七年发布了分词器一点零点零正式版，编码速度最高提升五十倍，大模型训练推理都要跟着起飞了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "哇，今天的信息量真是拉满了，从全双工交互到硬件底层标准，感觉 AI 正在全方位接管我们的现实世界。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，技术演进越来越快。想了解更多细节参数的朋友，记得点击单集简介或者早报长图直达原文。我们明天早茶时间再见。"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 164,
+    "cluster_count": 153,
+    "selected_count": 10,
+    "enrichment": {
+      "full_text": 7,
+      "readme": 1,
+      "snippet_only": 2
+    },
+    "podcast_chars": 1298,
+    "token_usage": {
+      "prompt_tokens": 38452,
+      "output_tokens": 5164,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 29,
+        "failed": 2,
+        "items": 239,
+        "errors": {
+          "量子位": "ConnectTimeout",
+          "极客公园": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.geekpark.net/rss'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+        }
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 15
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 276,
+      "skipped_old": 92,
+      "skipped_recently_published": 20,
+      "after_filter": 164
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-17/podcast.mp3",
+    "audio_duration_sec": 254.78,
+    "audio_bytes": 1528704,
+    "poster_rel": "episodes/2026-12-17/poster.png"
+  }
+}

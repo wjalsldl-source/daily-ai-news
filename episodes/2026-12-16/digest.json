@@ -1,0 +1,458 @@
+{
+  "date": "2026-12-16",
+  "issue_number": 19,
+  "generated_at": "2026-12-16T07:32:34.084253+08:00",
+  "headline": "英伟达据报暂停对华供应四款AI芯片，GPT-6.3 Astra与端侧扩散引擎齐发",
+  "editor_note": "早上好！今日科技界迎来地缘算力与技术创新的双重震荡。一边是英伟达传出收紧对华四款合规芯片供货，另一边多模态创作与端侧 Agent 迎来爆发，浏览器端甚至已能纯本地跑通音视频扩散模型。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "GPT-6.3 Astra展露2D/3D创作潜能，代码结合图像模型驱动动画生成",
+      "original_title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "GPT-6.3 Astra通过代码编排与图像生成模型，展现出惊人的视觉创作与3D建模能力。",
+      "key_facts": [
+        "在Sora退役后，Astra主要通过代码编排配合图像生成工具实现动画与建模输出。",
+        "实测显示其具备极强的视觉美学理解，但跨会话记忆机制会隐式注入个人历史偏好。",
+        "社区与一线游戏开发者对其在2D动画、3D资产建模上的极高完成度反响强烈。"
+      ],
+      "so_what": "证明大模型正在摆脱单一端到端生成视频路线，转向以推理与代码编排驱动资产渲染的新范式。",
+      "open_source_angle": "",
+      "primary_url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-15T00:41:50+00:00",
+      "extra_sources": [
+        {
+          "name": "爱范儿",
+          "url": "https://www.ifanr.com/1701553?utm_source=rss&utm_medium=rss&utm_campaign"
+        },
+        {
+          "name": "爱范儿",
+          "url": "https://www.ifanr.com/1701500?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ],
+      "tags": [
+        "GPT-6.3",
+        "多模态",
+        "3D建模",
+        "OpenAI"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "DeepMind发布前沿决策模型Gemini Decision 2，维持0.10美元百万Token单价",
+      "original_title": "Gemini Decision 2: A frontier decision model",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "DeepMind推出速度更快的前沿决策模型，原生支持多模态输入且保持高性价比定价。",
+      "key_facts": [
+        "在Artificial Analysis决策指数上提升13分，原生支持文本、图像、音视频及PDF。",
+        "推理速度优于初代模型，输入价格仍维持在每百万Token仅0.10美元。",
+        "已在Google AI Studio与企业版Gemini中同步上线开放调用。"
+      ],
+      "so_what": "决策型智能体基础设施进一步压低运行成本，多模态混合决策任务的工业化落地门槛大幅降低。",
+      "open_source_angle": "",
+      "primary_url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+      "source_name": "Google DeepMind Blog",
+      "published_at": "2026-12-15T09:55:26+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Gemini",
+        "DeepMind",
+        "决策模型",
+        "多模态"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "DeepMind上线音乐协创模型Lyria 4，支持录音重写与分轨替换",
+      "original_title": "Lyria 4: Evolving music generation into co-production",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "Lyria 4将AI音乐生成带入专业录音室协作级别，支持按音轨灵活替换与局部重写。",
+      "key_facts": [
+        "专为音乐人协同设计，支持基于现有真实音频素材重构乐曲、重写特定片段或替换乐器分轨。",
+        "具备录音室级别音质与深度音乐结构理解力，已接入Google Flow Music、AI Studio与Gemini API。"
+      ],
+      "so_what": "音乐生成正从“整首随机抽卡”转向模块化可控编曲，加速渗透进数字音乐工作流。",
+      "open_source_angle": "",
+      "primary_url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+      "source_name": "Google DeepMind Blog",
+      "published_at": "2026-12-15T18:01:30+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Lyria",
+        "音乐生成",
+        "DeepMind",
+        "音频制作"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "Anthropic披露智能体扩展法则：内部Agent数量达员工数8倍",
+      "original_title": "Evidence from scaling agents at Anthropic",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "Anthropic内部运行超4.3万个Agent，提出团队扩展定律以量化智能体协同提速效益。",
+      "key_facts": [
+        "截至2026年10月常驻Agent达4.3万个，相比5300名员工呈8:1规模，75%的Agent按10人以上团队协作。",
+        "耗时超一周的长期开放式任务产出占比达70%，百智能体协作在抗体设计中将耗时缩短约一半。",
+        "定义了“团队扩展因子”，证明扩大Agent团队规模能以微小算力增幅大幅提速复杂研发。"
+      ],
+      "so_what": "揭示了多智能体网络在软件研发与生物制药中的组织化扩张路径，Agent协作正从单兵迈入军团化。",
+      "open_source_angle": "",
+      "primary_url": "https://www.anthropic.com/institute/scaling-agents",
+      "source_name": "Anthropic Research",
+      "published_at": "2026-12-15T00:00:00+00:00",
+      "extra_sources": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-agents-at-anthropic-now-outnumber-employees-8-to-1-companys-43-000-agent-workforce-finishes-multi-year-projects-in-months-and-generates-99-percent-of-internal-messages"
+        }
+      ],
+      "tags": [
+        "Anthropic",
+        "Agent扩展",
+        "群体智能",
+        "Claude"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "开源桌面Agent框架Freefall：语音流式边说边操作，支持任意大模型",
+      "original_title": "[GitHub] walidboulanouar/freefall: The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent fo",
+      "section": "open_source",
+      "importance": 5,
+      "one_liner": "Freefall作为OpenAI Skydive的开源替代，实现边听边动的高性能桌面人机交互。",
+      "key_facts": [
+        "支持macOS 14+（Windows/Linux预览），流式读取屏幕与语音，在说话的同时即刻启动规划与操作。",
+        "采用快慢决策双模型架构，轻量决策模型快速判断，大模型负责整体长远规划。",
+        "全面解耦模型端，可连接OpenAI、Anthropic、Gemini、OpenRouter或本地部署模型。"
+      ],
+      "so_what": "为开发者提供不受单一大厂生态绑定的全功能桌面智能体实现，大幅提升本地OS自动化的响应速度。",
+      "open_source_angle": "痛点在于闭源桌面Agent延迟高且锁定生态。Freefall凭借快慢模型双路解耦实现边说边操作，支持主流商用及本地模型。macOS可通过一行脚本或Homebrew一键安装体验。",
+      "primary_url": "https://github.com/walidboulanouar/freefall",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-15T22:02:16+00:00",
+      "extra_sources": [],
+      "tags": [
+        "开源Agent",
+        "GUI自动化",
+        "macOS",
+        "人机交互"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "Hugging Face推出Diffusers.js：纯WebGPU端侧跑通图影音生成",
+      "original_title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "无需后端服务器与API Key，在浏览器内依靠WebGPU本地跑通图像、视频与音乐扩散模型。",
+      "key_facts": [
+        "首发适配257个优化WebGPU内核，覆盖Qwen-Image 2.1、FLUX.3 Klein、Wan 2.1及ACE-Step 1.5等8大模型族。",
+        "支持safetensors、GGUF等原始权重直读免转换，在JS端原生还原LoRA、调度器与PyTorch随机种子。",
+        "数据完全保留在客户端GPU，提供无构建工具直接调用的CDN与npm预览包。"
+      ],
+      "so_what": "端侧AI向重载扩散模型迈出关键一步，使高隐私、零服务器成本的多媒体Web应用构建成为可能。",
+      "open_source_angle": "彻底打破端侧扩散模型依赖服务端的算力痛点，通过手写WebGPU内核消除格式转换壁垒。开发者通过npm安装预览包或HTML script标签直接引入即可在浏览器端运行推理。",
+      "primary_url": "https://huggingface.co/blog/diffusersjs",
+      "source_name": "Hugging Face Blog",
+      "published_at": "2026-12-15T00:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Diffusers.js",
+        "WebGPU",
+        "端侧AI",
+        "Hugging Face"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "自进化长程智能体框架Omega：TypeScript驱动多Agent协作与抗崩溃持久化",
+      "original_title": "[GitHub] future-agi/omega: Next-generation open-source framework for long-running, self-improving autonomous AI agent",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "专为常驻、自进化智能体团队打造的TS框架，具备跨会话容灾与动态资源调度能力。",
+      "key_facts": [
+        "原生设计抵御运行时崩溃，支持长时间跨越数周运行，通过租约机制与工作流状态实现任务自愈。",
+        "内置免向量库的超长记忆层、400个开源连接器以及虚拟MCP路由，号称减少82.04%的上下文Prompt开销。",
+        "核心库由TypeScript编写，同时提供零依赖Python客户端与LangGraph等生态适配层。"
+      ],
+      "so_what": "将Agent开发重点从单次Prompt问答推进到具备生命周期管理与自我调优的生产级自治系统。",
+      "open_source_angle": "解决传统Agent难以跨周长程存活且容易崩盘的痛点。提供任务拆解、结构化辩论与记忆重建能力，支持Node.js 22.18+环境运行，并提供完备的TUI和Python客户端供快速对接。",
+      "primary_url": "https://github.com/future-agi/omega",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-15T23:30:24+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Omega",
+        "TypeScript",
+        "长程智能体",
+        "MCP"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "路透社称英伟达暂停向中国供应L20等四款合规AI芯片，并取消RTX Pro 5500出货",
+      "original_title": "Nvidia reportedly pauses AI chip shipments to China",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "英伟达据报暂停多款中国合规AI芯片供应，并取消国内科技巨头预订的算力显卡交付。",
+      "key_facts": [
+        "消息指英伟达暂停向中国市场供应包括L20、RTX Pro 5000和RTX Pro 6000D在内的四款合规算力产品。",
+        "取消12月小批量交付新开发的RTX Pro 5500芯片计划，直接影响字节跳动、阿里巴巴和腾讯超350亿美元采购意向。",
+        "此前英伟达亦据报因美方跨国算力管制政策暂停向部分东南亚国家出货芯片。"
+      ],
+      "so_what": "算力合规边界持续收紧，不仅波及中国头部互联网企业的算力扩建，也将深刻重塑全球AI硬件供应链格局。",
+      "open_source_angle": "",
+      "primary_url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/",
+      "source_name": "TechCrunch AI",
+      "published_at": "2026-12-15T15:11:14+00:00",
+      "extra_sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/nvidia-halts-shipments-of-four-us-compliant-ai-chips-to-china/"
+        }
+      ],
+      "tags": [
+        "英伟达",
+        "算力出口",
+        "AI芯片",
+        "算力供应链"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "comma.ai正式发布openpilot 1.0：全端到端控制转向加速，支持335款车型",
+      "original_title": "OpenPilot 1.0",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "历经十年演进迎来1.0正式版，基于千万分钟人类驾驶数据实现转向与加减速端到端闭环。",
+      "key_facts": [
+        "彻底放弃硬编码规则，仅靠单一端到端模型统一控制转向、油门与刹车，适配26个品牌的335款在售车型。",
+        "硬件通过comma four设备可5分钟即插即用，新增非激活状态下常驻运行的视觉疲劳瞌睡检测。",
+        "官方基准评测对比显示，其在NVIDIA自动驾驶基准上超越了NVIDIA Alpamayo与Qwen-Drive等开源竞品。"
+      ],
+      "so_what": "标志着消费级开源端到端自动驾驶进入工业成熟期，存量燃油车及新能源车均可低成本升级高阶智驾能力。",
+      "open_source_angle": "",
+      "primary_url": "https://blog.comma.ai/openpilot1.0/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-15T19:14:36+00:00",
+      "extra_sources": [],
+      "tags": [
+        "自动驾驶",
+        "openpilot",
+        "端到端",
+        "comma.ai"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "2026年CXL量产现状盘点：Meta投入生产，微软处于预览，池化落地仍极有限",
+      "original_title": "The state of CXL in 2026: What’s in production, and what isn’t",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "CXL互联技术进入量产分水岭，目前仅头部云厂商在小范围落地内存扩展与池化。",
+      "key_facts": [
+        "Meta已正式在生产环境中规模部署CXL内存扩展方案，微软目前处于技术预览阶段。",
+        "阿里云针对CXL池化内存展开了有限规模发布，整体池化商用落地案例在全球仍极度稀缺。"
+      ],
+      "so_what": "数据中心在大模型训练与高并发场景下对大内存互联需求紧迫，但CXL规范的全面成熟与标准化部署仍需时日。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/pc-components/dram/the-cxl-state-of-play-in-2026-ddr4-returns-to-servers-no-certified-switches-yet-and-memory-pooling-limited-to-one-confirmed-deployment",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-15T22:11:52+00:00",
+      "extra_sources": [],
+      "tags": [
+        "CXL",
+        "内存池化",
+        "数据中心",
+        "硬件架构"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "英伟达AI芯片断供危机，AI军团与端侧大爆发",
+    "style": "dual",
+    "summary": "本期盘点英伟达四款合规AI芯片对华暂停供应的深远影响，深度解析GPT-6.3 Astra的3D创作潜力、Freefall桌面端边听边动体验，以及Anthropic如何用四万AI军团颠覆研发效率。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "早上好，欢迎收听科技早茶，我是晓晓。今天信息量爆表，一边是英伟达收紧对咱们的芯片供货，另一边端侧智能体迎来爆发。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "大家早，我是云希。这不仅是算力地缘震荡，更是技术路线大洗牌，连浏览器都能纯本地跑通音视频模型了，赶紧盘一盘。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "先说重磅硬件消息。路透社爆料，英伟达暂停向中国供应L20等四款合规AI芯片，这是怎么回事？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "影响可太大了。除了L20，RTX Pro 5000和6000D都停了，原计划十二月交付的5500也直接取消，口子越收越紧。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "早报说直接影响字节、阿里和腾讯超三百五十亿美元的采购。国内大厂搞大模型岂不是要卡脖子？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，短期会逼着国内巨头转向国产算力替代。这不仅阻碍大厂扩建，更在重塑全球AI硬件供应链格局。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "算力只能见招拆招。看软件这边，GPT6.3 Astra成新主力了，听说它接班Sora搞起了3D创作？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这事有意思在哪呢，它证明大模型正摆脱端到端直接生成视频的路线。现在靠代码编排配合图像模型实现动画和建模。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "像给AI配了程序员加美术指导？听说它有跨会话记忆，会偷记个人偏好，会不会细思极恐？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "确实，展现极高审美的同时会隐式注入偏好。不过开发者对它在2D动画和3D建模的完成度评价极高，这就是未来生产力。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "今天开源界也有大招。Freefall桌面智能体火了，号称是OpenAI Skydive开源平替，到底强在哪？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "痛点抓得准，闭源Agent延迟高还绑生态。它能流式读取屏幕和语音，边说话边操作，真正做到边听边动。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "也就是说我边说整理桌面，它话音没落就开始拖拽了？而且支持各种大模型，不用绑死在一家？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "完全正确。它用快慢双模型架构，轻量模型快速决策，大模型长远规划。完全解耦，苹果电脑一行代码就能装。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这种Agent确实香。不过Anthropic披露的数据更吓人，内部运行四万三千多个Agent，是员工八倍？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这就是团队扩展定律。百分之七十五的Agent按十人以上团队协作。抗体设计任务里，上百个Agent能把时间缩短一半。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "以前觉得AI是单兵，现在变军团作战了。是不是以后软件研发，拼的就是谁家AI员工多、组织能力强？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "就是这个逻辑。只要微增算力，扩大Agent团队就能大幅提速研发。多智能体网络正迈入真正的军团化。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "接下来是快报环节。Hugging Face出了个Diffusers.js，在浏览器就能本地跑模型了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "对，纯靠浏览器WebGPU跑通八大模型族，不用服务器和API Key，数据全留本地，零成本且隐私拉满。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这对开发者太友好了！另外自动驾驶开源项目openpilot发布1.0版，靠端到端模型控制转向加减速，适配三百多款车。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，消费级智驾进入成熟期。最后提一嘴DeepMind，发了每百万Token一毛钱的决策模型，还上线能分轨替换的AI音乐模型。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "今天科技圈太疯狂，无论是算力重构还是AI军团崛起，都在告诉我们，技术落地速度远超想象。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "唯一能做的就是保持关注。大家想看评测数据或开源链接，记得去早报长图或单集简介直达原文。下期见！"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 176,
+    "cluster_count": 170,
+    "selected_count": 10,
+    "enrichment": {
+      "full_text": 7,
+      "readme": 2,
+      "snippet_only": 1
+    },
+    "podcast_chars": 1215,
+    "token_usage": {
+      "prompt_tokens": 38172,
+      "output_tokens": 5243,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 29,
+        "failed": 2,
+        "items": 242,
+        "errors": {
+          "The Robot Report": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.therobotreport.com/feed/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
+          "极客公园": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.geekpark.net/rss'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+        }
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 15
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 279,
+      "skipped_old": 86,
+      "skipped_recently_published": 17,
+      "after_filter": 176
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-16/podcast.mp3",
+    "audio_duration_sec": 253.66,
+    "audio_bytes": 1521936,
+    "poster_rel": "episodes/2026-12-16/poster.png"
+  }
+}

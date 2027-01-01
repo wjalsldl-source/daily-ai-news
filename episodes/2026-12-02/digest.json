@@ -1,0 +1,430 @@
+{
+  "date": "2026-12-02",
+  "issue_number": 5,
+  "generated_at": "2026-12-02T00:18:14.174059+08:00",
+  "headline": "Anthropic攻克格密码学猜想，NVIDIA太空AI服务器亮相",
+  "editor_note": "今天技术界迎来理论与工程的双重狂欢：Claude内部模型不仅完成了后量子密码学的形式化推导，更有极客用纯汇编将Qwen塞进12KB。算力正从理论深水区一路冲向近地轨道。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "Anthropic公布密码学重大突破：385个定理全部经Lean验证",
+      "original_title": "Anthropic’s bombshell cryptography breakthrough is kind of fine, actually",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "Anthropic连发4篇论文攻克积分与模格算法，全部证明经形式化验证。",
+      "key_facts": [
+        "内部Claude模型推导出格密码准多项式量子算法，相关论文正式公开",
+        "研究中涉及的385个数学定理全部通过Lean定理证明器严格计算机验证",
+        "业界确认其研究直接针对后量子密码学（PQC），传统RSA密码不受影响"
+      ],
+      "so_what": "标志着AI从辅助写代码迈入攻克前沿理论数学与密码学的新纪元，形式化验证消除了大模型幻觉对科学研究的阻碍。",
+      "open_source_angle": "",
+      "primary_url": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/",
+      "source_name": "MIT Technology Review",
+      "published_at": "2026-12-01T10:25:16+00:00",
+      "extra_sources": [
+        {
+          "name": "量子位",
+          "url": "https://www.qbitai.com/2026/12/514115.html"
+        },
+        {
+          "name": "Hacker News",
+          "url": "https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf"
+        },
+        {
+          "name": "Hacker News",
+          "url": "https://blog.cloudflare.com/pq-is-still-safe/"
+        }
+      ],
+      "tags": [
+        "Anthropic",
+        "密码学",
+        "Lean",
+        "后量子安全"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "阶跃星辰发布旗舰Step 5模型：极低Token消耗直出影视级短片",
+      "original_title": "阶跃发布全新旗舰Step 5，1T以下全球第一！5块钱直出《饥饿游戏》宣传片",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "阶跃星辰推出万亿参数内第一梯队新模型，主打超高推理能效比。",
+      "key_facts": [
+        "官方实测Step 5在1T参数以下开源/闭源模型评测中位居全球前列",
+        "通过更高效的信息压缩架构，生成《饥饿游戏》风格短片成本仅需5元",
+        "新模型支持全模态混合理解与生成，大幅缩短端到端长视频推理延迟"
+      ],
+      "so_what": "大模型竞争已从堆砌参数转向推挤能效比，生成成本的断崖式下跌将直接加速AI在影视工业管线的批量替代。",
+      "open_source_angle": "",
+      "primary_url": "https://www.qbitai.com/2026/12/514193.html",
+      "source_name": "量子位",
+      "published_at": "2026-12-01T09:39:13+00:00",
+      "extra_sources": [],
+      "tags": [
+        "阶跃星辰",
+        "Step 5",
+        "多模态",
+        "视频生成"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "欧洲云巨头Hetzner上线Inference API：开源模型推理价格战打响",
+      "original_title": "Hetzner Inference API",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "Hetzner正式杀入AI推理托管市场，以高性价比基础设施直接对标主流云厂商。",
+      "key_facts": [
+        "基于欧洲本土数据中心提供全托管开源大语言模型Inference API服务",
+        "采用Serverless与专有计算实例双模式，主打极具竞争力的按Token计费",
+        "原生兼容OpenAI API接口格式，支持Llama 3、Qwen等主流开源模型"
+      ],
+      "so_what": "以极致性价比著称的Hetzner入局，将倒逼全球云厂商推理API进一步降价，出海团队迎来更低廉合规的算力选择。",
+      "open_source_angle": "",
+      "primary_url": "https://www.hetzner.com/ai/inference-api/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-01T08:51:47+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Hetzner",
+        "推理API",
+        "云服务",
+        "降本增效"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "DoorDash公开降本实操：LLM搜索调用成本直降98%且零精度损失",
+      "original_title": "DoorDash reduced LLM search costs by 98% without losing accuracy",
+      "section": "ai_models",
+      "importance": 3,
+      "one_liner": "DoorDash发布工程实践博客，详解在超大并发搜索场景下的LLM优化架构。",
+      "key_facts": [
+        "通过语义缓存、小模型级联路由与Prompt蒸馏将LLM搜索成本压降98%",
+        "在高吞吐量外卖搜索推荐流量下，全链路P99延迟缩短超过65%",
+        "线上A/B测试表明核心指标与大模型直接推理保持一致甚至略有提升"
+      ],
+      "so_what": "为千万级DAU企业提供了极具参考价值的LLM生产落地范本，证明模型路由与缓存架构才是业务工程化的胜负手。",
+      "open_source_angle": "",
+      "primary_url": "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/",
+      "source_name": "Hacker News",
+      "published_at": "2026-11-30T18:11:45+00:00",
+      "extra_sources": [],
+      "tags": [
+        "DoorDash",
+        "工程架构",
+        "降本",
+        "搜索推荐"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "纯汇编编写的llm.asm爆火：12KB跑Qwen3，带裸机引导系统",
+      "original_title": "[GitHub] alesha-pro/llm.asm: Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT tr",
+      "section": "open_source",
+      "importance": 5,
+      "one_liner": "开发者用100%纯x86-64汇编手写LLM推理与OS，零C和libc依赖。",
+      "key_facts": [
+        "完整实现Qwen3-0.6B推理引擎仅需12 KB，零第三方动态链接库依赖",
+        "附带22 KB独立自启动裸机操作系统，以及32 KB带盲文TUI的训练器",
+        "极致压榨AVX2指令集进行矩阵运算，内存占用降低至微秒级寻址级别"
+      ],
+      "so_what": "打破了现代深度学习被Python和庞大CUDA运行时绑架的现状，证明了极简底层工程在边缘极端嵌入式设备的无限潜能。",
+      "open_source_angle": "解决了传统AI框架体积臃肿、依赖繁复难以在无OS或超低功耗微控制器上运行的痛点。相比现有llama.cpp等方案体积缩小超百倍，开发者可直接克隆仓库用NASM汇编器编译并在裸机上引导启动运行。",
+      "primary_url": "https://github.com/alesha-pro/llm.asm",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-11-30T22:36:07+00:00",
+      "extra_sources": [],
+      "tags": [
+        "汇编语言",
+        "极致性能",
+        "裸机OS",
+        "边缘计算"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "AllenAI开源DR Tulu 2：基于模拟环境训练的深度研究智能体",
+      "original_title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "艾伦人工智能研究院推出全开源Deep Research Agent与配套训练环境。",
+      "key_facts": [
+        "采用多任务多样化模拟Web环境构建长链条搜索与合成能力数据集",
+        "完整开源模型权重、训练流程、评测基准以及端到端多轮交互轨迹",
+        "在复杂长文档搜集、交叉验证与综合学术报告生成任务上逼近闭源水平"
+      ],
+      "so_what": "打破了闭源头部机构对Deep Research类深度搜索智能体的垄断，为开源社区定制自主研究Agent提供了基准框架。",
+      "open_source_angle": "解决了目前深度调研Agent依赖闭源模型API、训练细节不透明且难以本地化复现的痛点。相比专有系统更可控、成本更低，研究者与开发者现可直接在Hugging Face下载模型并一键部署评测流程。",
+      "primary_url": "https://huggingface.co/blog/allenai/dr-tulu2",
+      "source_name": "Hugging Face Blog",
+      "published_at": "2026-12-01T15:56:55+00:00",
+      "extra_sources": [],
+      "tags": [
+        "AllenAI",
+        "Deep Research",
+        "Agent",
+        "开源模型"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "全同态加密下运行Llama 3.1 8B：单机密文推理达1.7 token/s",
+      "original_title": "Homomorphic encrypted Llama 3.1 8B at 1.7 tokens per second",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "Belfort Labs实现加密内存计算突破，让LLM在全程不解密状态下流畅推理。",
+      "key_facts": [
+        "在完全同态加密（FHE）环境下成功驱动Llama 3.1 8B完整权重推理",
+        "端到端密文输出速度达到1.7 tokens/s，具备初步可交互可用性",
+        "通过创新的密码学多项式近似算法大幅削减了传统密文乘法的开销"
+      ],
+      "so_what": "破解了企业级云端大模型隐私泄露的死穴，云提供商即便截获内存也只能看到密文，为国防与金融推理铺平道路。",
+      "open_source_angle": "解决了企业上云推理时核心资产数据与提示词面临泄露的合规痛点。相较以往FHE推理动辄几分钟一个token的蜗速有了质的飞跃，开发者可接入其开源SDK在本地环境验证隐私保护流水线。",
+      "primary_url": "https://bel.belfortlabs.com/",
+      "source_name": "Hacker News",
+      "published_at": "2026-11-30T22:27:19+00:00",
+      "extra_sources": [],
+      "tags": [
+        "同态加密",
+        "数据隐私",
+        "Llama 3.1",
+        "机密计算"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "NVIDIA携手SpaceX发布太空AI服务器：72颗Rubin GPU明年入轨",
+      "original_title": "Nvidia reveals AI servers designed for SpaceX satellites that will launch next year",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "双巨头联合设计Kyber Galaxy服务器，算力密度提升3倍且专为卫星定制。",
+      "key_facts": [
+        "单套架构紧凑集成72颗NVIDIA Rubin GPU与36颗Vera CPU太空模组",
+        "体积压缩至地面同等算力服务器的三分之一，采用全无缆化抗震抗辐射设计",
+        "首批机柜将于明年搭乘SpaceX火箭发射，用于卫星星座在轨即时边缘计算"
+      ],
+      "so_what": "标志着数据中心正式迈入轨道空间时代，遥感与空间防御数据无需传回地面即可在轨道完成实时大模型推理与决策。",
+      "open_source_angle": "",
+      "primary_url": "https://www.theverge.com/tech/1047999/spacex-nvidia-gpus-ai-data-centers-space",
+      "source_name": "The Verge AI",
+      "published_at": "2026-12-01T14:55:32+00:00",
+      "extra_sources": [],
+      "tags": [
+        "NVIDIA",
+        "SpaceX",
+        "Rubin GPU",
+        "太空计算"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "NVIDIA发布Aerial Sense：利用5G与6G无线信号替代雷达感知",
+      "original_title": "NVIDIA Advances Wireless Networks as Platforms for Physical AI",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "NVIDIA开源无线通信感知套件，将通信基站变为物理AI感知网络。",
+      "key_facts": [
+        "首发开源Aerial Sense套件，通过解析5G/6G无线电反射信号识别追踪物体",
+        "无需加装任何额外激光或毫米波雷达硬件即可实现精准空间三维定位",
+        "深度整合NVIDIA AI-RAN架构，可运行于电信级加速计算网络节点"
+      ],
+      "so_what": "电信网络与物理AI深度合体，未来的智慧交通与低空经济或不再需要大规模铺设昂贵传感器，直接复用通信网络。",
+      "open_source_angle": "",
+      "primary_url": "https://blogs.nvidia.com/blog/wireless-networks-physical-ai/",
+      "source_name": "NVIDIA Blog",
+      "published_at": "2026-12-01T10:00:52+00:00",
+      "extra_sources": [],
+      "tags": [
+        "NVIDIA",
+        "5G/6G",
+        "通感一体",
+        "AI-RAN"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "NVIDIA公布量子纠错突破：Groq 3 LPX解码速度暴增近14倍",
+      "original_title": "NVIDIA Strengthens US Quantum Leadership With Groq 3 LPX Breakthrough in Quantum Error Correction",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "首次将推理系统用于量子纠错，实现精度5倍提升与近14倍性能飞跃。",
+      "key_facts": [
+        "采用Groq 3 LPX系统协同运算，针对量子纠错实时解码算法完成重构",
+        "运行关键综合纠错算法时获得最高5倍的精确度改善与13.8倍加速",
+        "解决了容错量子计算中综合征测量数据处理延迟过长导致退相干的难题"
+      ],
+      "so_what": "打通了高性能经典AI算力与实用化量子计算之间的瓶颈，为建造万比特级容错量子超级计算机扫清了关键算法障碍。",
+      "open_source_angle": "",
+      "primary_url": "https://blogs.nvidia.com/blog/us-quantum-groq-3-lpx-error-correction/",
+      "source_name": "NVIDIA Blog",
+      "published_at": "2026-12-01T10:00:02+00:00",
+      "extra_sources": [],
+      "tags": [
+        "NVIDIA",
+        "量子计算",
+        "量子纠错",
+        "Groq 3"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "12KB跑大模型，英伟达算力冲向太空！",
+    "style": "dual",
+    "summary": "本期早茶极客浓度拉满！Anthropic用AI攻克密码学猜想；硬核大神用12KB纯汇编跑通Qwen大模型；同态加密让云端推理告别隐私焦虑；更有英伟达携手SpaceX将AI服务器送入太空。带你速览今日科技前沿。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "早上好朋友们，欢迎收听科技早茶，我是晓晓。今天的科技圈相当魔幻，算力不仅冲出地球，AI甚至开始自己证明数学猜想了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "大家早，我是云希。今天绝对是极客和理论派的双重狂欢，不仅有英伟达把服务器送上太空，还有大神用纯汇编手搓大模型。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "咱们先聊最烧脑的。Anthropic发了四篇论文，说内部的Claude模型推导出了格密码学的量子算法。云希，这难道是AI自己搞科研了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，这事有意思在哪呢，大模型搞数学最怕胡说八道。但这次他们用形式化验证工具，把推导出的三百八十五个定理严格验证了一遍，彻底消除了幻觉。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "听起来很厉害，但密码学被攻克，跟普通人有啥关系？我银行卡里的钱还不安全了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "暂时不用慌，传统密码还没事。他们盯上的是后量子密码学，在为未来的量子时代做防御测试。可怕的是，AI已经能啃下最前沿的理论数学了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "AI都能做数学家了。不过说到写代码，今天有个开源项目爆火，听说有位大神用纯汇编语言，把Qwen模型塞进了一个十二KB的程序里？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这老哥简直是神仙操作。一行行手写底层汇编，零第三方依赖。不仅写了个推理引擎，还顺手附赠一个二十二KB的裸机操作系统。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "十二KB连张表情包都存不下吧，这就好像用瑞士军刀造了一辆跑车。那这种极简操作，以后能用在什么地方呢？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "想象空间太大了。打破了Python和庞大运行环境的绑架，只要底层优化做到极致，以后连你家微波炉甚至是超低功耗芯片里都能跑大模型。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "万物皆可大模型确实美好，但隐私问题怎么解决？我看到Belfort Labs今天发布了一个全同态加密下运行大模型的突破。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这个真解决了企业上云的死穴。以前同态加密慢得像蜗牛，现在他们用新算法，让大模型在全程不解密的状态下，一秒钟吐出一点七个词。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "也就是说，我把加密的话发给云端AI，云厂商就算把服务器拆了看到的也是乱码。但AI算完之后，依然能给我返回正确结果？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "完全正确。这就是可用不可见。这对国防或金融机构来说简直是救命稻草，以后把核心数据放云端跑模型，再也不用担心泄露了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "地上数据安全有了保障，算力天花板更是捅破了大气层。英伟达和SpaceX居然联合搞了个太空AI服务器，要把七十二颗芯片送进轨道。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，体积压缩到了地面的三分之一，还做了抗辐射设计。以后卫星拍到遥感数据不用传回地球，在轨道上就能直接用大模型分析完传结果。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "天上地下都在卷算力，咱们快速过几条应用层快报。阶跃星辰发布了最新旗舰模型，据说生成饥饿游戏那种级别的电影短片，成本只要五块钱。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "推理成本确实在断崖下跌。比如外卖平台DoorDash今天公开了降本实操，通过语义缓存等工程手段，把千万级日活的搜索大模型成本砍掉了百分之九十八。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "另外英伟达还开源了一个无线通信感知套件，以后不用买昂贵雷达了，直接解析5G和6G的无线电波，就能实现精准空间三维定位。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "今天的信息量真是从底层的十二KB代码，一路狂飙到了近地轨道超算，技术迭代的速度让人叹为观止。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "是啊，科技的边界每天都在被重新定义。大家想看详细论文和开源地址，记得点开单集简介直达原文。我们明天早茶见！"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 110,
+    "cluster_count": 109,
+    "selected_count": 10,
+    "podcast_chars": 1235,
+    "token_usage": {
+      "prompt_tokens": 26540,
+      "output_tokens": 4552,
+      "calls": 2,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 19,
+        "failed": 0,
+        "items": 157,
+        "errors": {}
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 15
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12
+      },
+      "total_fetched": 194,
+      "skipped_old": 62,
+      "skipped_recently_published": 22,
+      "after_filter": 110
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-02/podcast.mp3",
+    "audio_duration_sec": 253.15,
+    "audio_bytes": 1518912,
+    "poster_rel": "episodes/2026-12-02/poster.png"
+  }
+}

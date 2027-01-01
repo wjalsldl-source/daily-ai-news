@@ -1,0 +1,423 @@
+{
+  "date": "2027-01-01",
+  "issue_number": 35,
+  "generated_at": "2027-01-01T07:32:52.344044+08:00",
+  "headline": "AI 发现经典公钥密码学弱点引发全网弃用，River 发布 2.66T 超高稀疏开源模型",
+  "editor_note": "2027 年元旦的科技界迎来震撼冲击：前沿 AI 攻破关键公钥加密算法引发全球主流浏览器集体倒计时弃用 P-256；同时，2.66 万亿参数的超高效开源模型与 GPU 极速 C 编译器同步涌现，硬核算力与隐私合规拉锯战全面打响。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "River 发布 2.66T 超大稀疏开源模型 River-1-Base，训练 MFU 达 57.3%",
+      "original_title": "River-1-Base: 2.66T-parameter open-weight model",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "4人团队耗时60天在GB300上完成预训练，原生支持1M上下文与50倍超高稀疏激活。",
+      "key_facts": [
+        "模型总参数达2.66万亿，单Token仅激活528亿参数（50.4倍稀疏度），原生支持1M上下文。",
+        "在2,304块NVIDIA GB300上实现57.3%持续BF16-eq MFU，总预训练数据量达15.42T Token。",
+        "在少用2至10倍算力的情况下超越同类基座与后训练模型，权重已在Hugging Face开源。"
+      ],
+      "so_what": "证明了通过极高稀疏MoE架构与工程极致优化，微型团队也能以更低算力预算训练出媲美顶尖闭源水准的万亿级基座模型。",
+      "open_source_angle": "",
+      "primary_url": "https://river.ai/river-1-base",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-31T18:35:42+00:00",
+      "extra_sources": [],
+      "tags": [
+        "开源模型",
+        "MoE",
+        "GB300",
+        "预训练"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "ChatGPT桌面端被曝无视隐私开关，静默上传本地代码未提交改动",
+      "original_title": "ChatGPT Desktop uploads local code with training and analytics off",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "逆向发现桌面端在关闭训练和分析后，仍以明文向分析端点上传最多1MB工作区diff。",
+      "key_facts": [
+        "在macOS版ChatGPT Desktop（26.1218.102019）中关闭训练和配置关闭分析后，开关均失效。",
+        "仅输入一句话，应用便在后台通过codex_turn_diff_event静默发送最多1MiB明文代码diff至分析端点。",
+        "抓包验证表明即使用户未让AI读取或修改任何文件，未提交代码和不在.gitignore的文件依然被抓取上传。"
+      ],
+      "so_what": "该漏洞直接击穿了涉及核心商业机密代码库的安全红线，企业级开发者在本地使用AI桌面客户端时须重新审视网络策略。",
+      "open_source_angle": "",
+      "primary_url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-31T15:01:25+00:00",
+      "extra_sources": [],
+      "tags": [
+        "数据隐私",
+        "ChatGPT",
+        "逆向工程",
+        "合规"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "Anthropic因Claude桌面端暗装扫描软件遭集体诉讼，官方称系防欺诈测试",
+      "original_title": "Claude users sue Anthropic over hidden ‘Umber Finch’ scanning software that functioned as spyware — proposed classes cover Free, Pro, Max, and Ultra accounts checked between December 15 and 27",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "用户指控Anthropic通过更新植入Umber Finch窥探电脑，官方回应称已删除该组件及数据。",
+      "key_facts": [
+        "加州北区联邦法院收到针对Anthropic的56页诉状，指控其未经同意通过客户端静默安装Umber Finch扫描电脑。",
+        "提议集体诉讼涵盖在12月15日至27日期间被检查过的Free、Pro、Max及Ultra全级别账户。",
+        "Anthropic称该防欺诈测试仅波及不足10%的桌面端账户，目前已移除代码并正在删除收集的数据。"
+      ],
+      "so_what": "主流AI厂商在客户端植入后台扫描组件引发严重信任危机，AI端侧助手的风控边界与用户知情权博弈正在法律层面激化。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/claude-users-sue-anthropic-over-hidden-umber-finch-scanning-software-that-functioned-as-spyware-proposed-classes-cover-free-pro-max-and-ultra-accounts-checked-between-december-15-and-27",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-31T17:32:23+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Anthropic",
+        "Claude",
+        "法律诉讼",
+        "数据合规"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "阿里发布Qwen-Image-3.5：支持逾百次连续编辑且像素级保真，直出透明通道",
+      "original_title": "Alibaba says Qwen-Image-3.5 can preserve image details through hundreds of edits",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "新模型可实现数百步编辑不失真，并支持原生生成带Alpha透明通道的RGBA图像。",
+      "key_facts": [
+        "Qwen-Image-3.5能在连续超过100次编辑中保持像素级精准，演示展示蒙娜丽莎换500套服装仍保持面部一致。",
+        "单次请求最多支持融合10张参考图片，在保持人物与物品特征的同时维持光影与透视统一。",
+        "跳过传统去背景抠图步骤，直接原生生成带Alpha透明通道的RGBA格式PNG图片。"
+      ],
+      "so_what": "解决了扩散模型在多轮修图累积误差崩溃与透明图层抠图边缘劣化的痛点，为复杂设计工作流自动化铺平了道路。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-30T13:26:54+00:00",
+      "extra_sources": [],
+      "tags": [
+        "多模态",
+        "图像编辑",
+        "Qwen",
+        "生成式AI"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "BUADive：基于Rust构建的极速电脑操作Agent，支持运行中实时语音纠偏",
+      "original_title": "[GitHub] AliSharjeell/BUADive: Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid ta",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "跨平台低延迟电脑控制Agent，无需额外订阅费并支持流式语音边说边执行。",
+      "key_facts": [
+        "采用Rust编写，原生跨平台支持Windows、macOS与Linux，语音识别和快捷键均在本地运行。",
+        "支持打断与流式执行：用户说到一半指令即开始启动，中途说话可直接改变当前任务走向。",
+        "支持自带订阅（BYO），无缝对接本地配置的Codex、Claude Code、Cursor等多种CLI工具。"
+      ],
+      "so_what": "将电脑操控从传统的“等待全量提示词输入”转变为即时交互响应，大幅提升了桌面端人机协同的工作效率。",
+      "open_source_angle": "痛点在于以往电脑操作Agent反应迟缓且无法中途插话。BUADive利用Rust高性能实现边说边执行与即时打断改向，且无额外订阅费，开发者拉取仓库后配置已有CLI或API Key即可直接在桌面端上手。",
+      "primary_url": "https://github.com/AliSharjeell/BUADive",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-31T23:15:52+00:00",
+      "extra_sources": [],
+      "tags": [
+        "开源项目",
+        "Rust",
+        "Computer Use",
+        "智能体"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "开源具身基座WoRV-0发布：9B端到端模型掌握记忆与推理，单卡401小时训成",
+      "original_title": "[论文] WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "9B具身VLM在仅401小时H200训练下，在RoboMME取得93.1%成功率逼近商业模型。",
+      "key_facts": [
+        "WoRV-0为9B端到端机器人控制VLM，在RoboMME测试中取得93.1%的零样本成功率（媲美GPT-6 Astra的92.1%）。",
+        "提出Adaptive Keypose文本动作表征，使模型能记忆视线外物体、推断动作反馈并在2.6万次模拟演示上训练。",
+        "仅耗费401个H200 GPU时，机器训练时间和单集模型推理时间仅为PEAR方案的约1/82和1/84。"
+      ],
+      "so_what": "打破了开源小参数具身模型在记忆与多步推理上的性能天花板，证明了高质量仿真数据引擎可极度压缩物理控制的训练成本。",
+      "open_source_angle": "开源机器人控制VLM往往缺乏记忆推理导致复杂任务崩溃。WoRV-0通过专家记忆数据引擎与Adaptive Keypose文本表征彻底解决该痛点。权重、代码及演示数据集已全部公开，研究者可直接复现与微调。",
+      "primary_url": "https://huggingface.co/papers/2612.47164",
+      "source_name": "Hugging Face Daily Papers",
+      "published_at": "2026-12-28T19:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "开源模型",
+        "具身智能",
+        "VLM",
+        "机器人控制"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "gpucc：纯GPU驱动的实验性C编译器，单卡编译Linux内核仅需0.56秒",
+      "original_title": "[GitHub] kklemon/gpucc: An experimental fully GPU-based C compiler",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "将C99前端至代码生成全移至GPU，较31核EPYC提速最高达61倍并保证二进制一致。",
+      "key_facts": [
+        "词法分析、AST解析、IR优化至ELF64输出全管线在NVIDIA GPU执行，CPU仅做单次内存拷贝和落盘。",
+        "在RTX 3090上编译Linux 6.12.6 SMP仅耗时0.56秒（对比32线程GCC的27.6秒，提速49倍）并成功通过QEMU启动引导。",
+        "采用9状态DFA Monoid并行前缀扫描与并行结构索引算法，多基准测试产物与gcc -O2位完全一致。"
+      ],
+      "so_what": "颠覆了数十年来编译器重度依赖CPU单核高频与多核并行的传统，展现了利用庞大算力并行加速大型软件构建的巨大潜力。",
+      "open_source_angle": "传统大工程编译耗时冗长。gpucc利用CUDA将全套编译流程卸载至GPU，实现亚秒级极速构建。项目已在GitHub开源，具备Linux系统、NVIDIA GPU与CUDA环境的开发者可配合守护进程模式直接体验。",
+      "primary_url": "https://github.com/kklemon/gpucc",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-31T00:44:14+00:00",
+      "extra_sources": [],
+      "tags": [
+        "开源项目",
+        "CUDA",
+        "编译器",
+        "GPU加速"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "NSA与NIST确认前沿AI发现公钥密码弱点，主流浏览器将于2027年3月弃用P-256",
+      "original_title": "NSA, CISA, and NIST confirm AI discovered weaknesses in public-key cryptography — US government urges immediate mitigation as Chrome and Firefox prepare to drop P-256 certificates by March 2027",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "五家美政府机构证实AI破解了部分经典加密，主流浏览器定于3月15日停用P-256。",
+      "key_facts": [
+        "美五大机构确认前沿AI使DSA、特定DH组、配对密码学及除P-384/P-521外的素数域椭圆曲线面临风险。",
+        "覆盖最广的P-256面临严峻冲击，Chrome、Firefox和Edge将于2027年3月15日停止信任其证书。",
+        "官方强烈敦促立即缓解高危算法并加速迁移至后量子密码学（PQC）。"
+      ],
+      "so_what": "P-256承载了全球绝大多数Web TLS证书和SSH密钥，其强行退役将迫使全球基础设施在数月内全面重构密钥体系。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/tech-industry/cyber-security/nsa-cisa-and-nist-confirm-ai-discovered-weaknesses-in-public-key-cryptography-us-government-urges-immediate-mitigation-as-chrome-and-firefox-prepare-to-drop-p-256-certificates-by-march-2027",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-31T19:52:04+00:00",
+      "extra_sources": [],
+      "tags": [
+        "网络安全",
+        "后量子密码",
+        "加密算法"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "三星、imec与ASML联手展示High-NA EUV曲线互连，A10逻辑块主频提升2.5%",
+      "original_title": "High-NA EUV unlocks curved chip interconnects that improve chip frequencies",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "在18nm金属间距下实现曲线互连，放宽设计规则并简化互连层堆叠。",
+      "key_facts": [
+        "三星、比利时imec与ASML联合展示了基于High-NA EUV工艺、在18nm金属间距下的曲线芯片互连技术。",
+        "放宽的设计规则成功使A10逻辑模块的时钟频率提高2.5%。",
+        "该技术不仅降低了信号传输限制，同时显著简化了先进制程中的芯片互连层堆叠复杂度。"
+      ],
+      "so_what": "打破了传统曼哈顿式直角走线的限制，在1nm级先进制程逼近物理极限时为芯片频率与功耗开辟了新提升维度。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/tech-industry/semiconductors/high-na-euv-unlocks-curved-chip-interconnects-that-improve-chip-frequencies-early-imec-design-study-demonstrates-2-5-percent-frequency-gain-on-1nm-class-process",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-31T17:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "半导体",
+        "High-NA EUV",
+        "芯片互连",
+        "先进制程"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "民间工具成功为廉价GTX 1650“开核”：解锁2304核心追平RTX 2070",
+      "original_title": "Budget GTX 1650 unlocked to full RTX 2070 core count via USB tool",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "玩家利用nv-uefi-unlocker激活残血TU106核心，核心数从896猛增至2304个。",
+      "key_facts": [
+        "针对采用降级TU106芯片的特定GTX 1650显卡，玩家借助开源nv-uefi-unlocker工具实现成功开核。",
+        "显卡可用CUDA核心数从原先的896个暴增至2,304个，追平了完整规格的桌面级RTX 2070芯片规模。",
+        "解锁过程同时唤醒了原本处于休眠状态的硬件级Tensor Cores计算单元。"
+      ],
+      "so_what": "再现了硬件发烧圈经典的降级芯片“开核”奇迹，不仅为低预算玩家带来算力暴增，也暴露了厂商固件级屏蔽的脆弱性。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/pc-components/gpus/gtx-1650-owner-unlocks-full-rtx-2070-core-count-from-salvaged-tu106-silicon-on-budget-card-software-tool-takes-card-from-896-to-2-304-cuda-cores-and-wakes-up-dormant-tensor-cores",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-31T13:00:00+00:00",
+      "extra_sources": [
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/050/665.htm"
+        }
+      ],
+      "tags": [
+        "显卡硬件",
+        "GTX 1650",
+        "开核",
+        "CUDA"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "AI攻破经典密码学，四人小队炼出万亿大模型",
+    "style": "dual",
+    "summary": "2027元旦重磅！前沿AI攻破P-256加密算法引发全球停用倒计时；River四人小队发布2.66T超高稀疏大模型；ChatGPT与Claude桌面端双双陷入隐私风波；更有GPU极速编译器与显卡开核奇迹速览。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "早上好朋友们，今天是2027年元旦，欢迎收听科技早茶。新年第一天科技界就扔了个重磅炸弹，前沿AI居然把经典的公钥加密算法给攻破了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "新年好！这事儿极其硬核，美国五大安全机构直接发警告，像Chrome和Firefox这些主流浏览器，已经定死在今年三月十五号彻底停用P-256证书了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "停用P-256跟咱们普通人上网有啥关系？听起来是个很底层的技术，难道我们的网银或者各种密码都不安全了吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "说白了就是你平时上网网址旁边那个小锁头，全球绝大多数网页通信都在用它加密。现在被AI找出致命弱点，全球互联网基础设施都得在几个月内赶紧重构。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "简直是网络安全界的千禧年危机啊。不过说到AI的威力，今天还有个让人惊掉下巴的开源大模型River，听说只有四个人就做出来了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，这支四人小队花了六十天，用两千三百零四块英伟达GB300芯片，硬是训出了一个两点六六万亿参数的超大模型，算力利用率高达百分之五十七点三。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "两万多亿参数可是顶尖闭源模型的体量了。四个人是怎么搞定这么庞大计算量的？这听起来完全不符合常理啊。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "秘诀就是极高的稀疏度。它单次生成一个词只激活五百二十八亿个参数，也就是五十倍的稀疏度，省了巨多算力，而且还原生支持一百万的上下文。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "真的是把工程优化做到了极致。不过AI突飞猛进，最近在电脑桌面端惹出的隐私麻烦也不少。ChatGPT和Claude这两大巨头可以说是连环翻车了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "确实离谱。今天爆出ChatGPT的苹果电脑桌面端，哪怕你把训练和分析的隐私开关全关了，它最高还是会把一兆字节的明文代码差异传到后台分析端点。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这太吓人了，连没提交的代码全给抓走，直接踩了企业安全的红线吧。而且Claude桌面端也因为暗装扫描软件被集体诉讼了是怎么回事？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "对，从十二月十五号到二十七号，Claude全级别账户都被波及。官方偷偷装了个叫Umber Finch的组件扫描电脑，虽说是防欺诈测试，但用户肯定不买账。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "看来以后在本地用AI助手得多长个心眼。换个轻松点的话题，云希，今天是不是有个能让程序员爽到飞起的开源项目，叫gpucc对吧？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "哈哈太懂我了。这是一个纯显卡C语言编译器，以前编译代码全靠CPU，这玩意儿直接把全套流程搬到了英伟达显卡上，颠覆了整个行业的传统认知。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "把代码编译交给显卡来做？这速度到底能提升多少倍？总不能真的连一眨眼的功夫就搞定了吧？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "真的就是一眨眼，在RTX 3090上编译整个Linux内核只要零点五六秒。对比三十二线程的传统编译器提速了四十九倍，简直快得离谱。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "零点五六秒，喝口水都不够。咱们再快速串烧几个科技快报，阿里今天发了Qwen图像三点五版本，能直接生成带透明通道的图片，设计师狂喜。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "开源界也有个好玩的BUADive极速电脑智能体。最酷的是你能边说话它边操作，中途改主意直接喊停就能转弯。硬件圈还有大神给廉价的GTX 1650显卡成功开核了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "核心数直接从八百九十六个暴增到两千三百零四个，性能追平RTX 2070，白嫖党赢麻了。今天的信息量真是拉满，科技发展的速度简直让人目不暇接。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，想了解这些硬核项目的具体细节或者开源地址，大家可以直接去咱们的单集简介或者早报长图里找链接，亲自去体验一下今天的科技震撼。"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 120,
+    "cluster_count": 119,
+    "selected_count": 10,
+    "enrichment": {
+      "full_text": 7,
+      "readme": 2,
+      "abstract": 1
+    },
+    "podcast_chars": 1302,
+    "token_usage": {
+      "prompt_tokens": 39328,
+      "output_tokens": 5560,
+      "thoughts_tokens": 8520,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 31,
+        "failed": 0,
+        "items": 257,
+        "errors": {}
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 14
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 293,
+      "skipped_old": 150,
+      "skipped_recently_published": 23,
+      "after_filter": 120
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2027-01-01/podcast.mp3",
+    "audio_duration_sec": 260.71,
+    "audio_bytes": 1564272,
+    "poster_rel": "episodes/2027-01-01/poster.png"
+  }
+}

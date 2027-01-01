@@ -1,0 +1,474 @@
+{
+  "date": "2026-12-09",
+  "issue_number": 12,
+  "generated_at": "2026-12-09T07:32:46.108891+08:00",
+  "headline": "谷歌发布分层图像模型对标PS，Anthropic严防大模型破译加密算法",
+  "editor_note": "早上好！今天 AI 圈迎来重磅分水岭：谷歌推出支持图层与矢量编辑的 Nano Banana 3，直指专业设计生产力；与此同时，Anthropic 正式封禁 Claude 用于破解现行及后量子加密，AI 安全红线再次收紧。开源与硬件生态同样火爆，让我们一探究竟。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "谷歌发布 Nano Banana 3：支持图层拆分与矢量导出的专业图像模型",
+      "original_title": "Google takes aim at Photoshop with its new Nano Banana 3 image model",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "谷歌推出可将图像拆解为 3-6 个独立图层并导出可编辑 SVG 的专业图像模型。",
+      "key_facts": [
+        "Nano Banana 3 支持将图像自动拆分为 3 至 6 个独立图层，并能生成 RGBA PNG 透明背景与可编辑 SVG 矢量图。",
+        "用户无需重新生成整张图即可独立修改对象、文字和背景，默认生成 1K 分辨率，原生支持 2K 并可超分至 8K。",
+        "已在全球各级服务铺开，覆盖 Gemini、Google Docs 等，并正接入 Adobe Firefly、Figma Weave、ComfyUI 和虚幻引擎。"
+      ],
+      "so_what": "该模型跳出了单纯根据 Prompt 生成扁平位图的传统范式，直击专业设计痛点，极大提升了精准创意控制与工作流修改效率。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/google-takes-aim-at-photoshop-with-its-new-nano-banana-3-image-model/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-08T19:18:26+00:00",
+      "extra_sources": [
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/"
+        },
+        {
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator"
+        },
+        {
+          "name": "Hacker News",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+        }
+      ],
+      "tags": [
+        "多模态",
+        "图像生成",
+        "设计工具",
+        "Google"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "Anthropic 更新使用政策：全面禁止利用 Claude 从事破解加密算法研究",
+      "original_title": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "因大模型暴露出破译密码潜能，Anthropic 紧急封禁 Claude 寻找现代与后量子加密漏洞。",
+      "key_facts": [
+        "Anthropic 更新使用规范，禁止利用 Claude 研发破坏现行标准算法、后量子替代方案或安全通信协议的新方法。",
+        "安全限制适用于 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2 全线主力模型。",
+        "官方表示并不限制为应用添加加密或修复代码 bug，但承认部分无害的数学研究与新算法设计可能会被误拦。"
+      ],
+      "so_what": "顶尖 AI 展现出攻击现代加密基石的潜力，倒逼头部厂商设立最严技术防火墙，网络安全与密码学防御正面临重构。",
+      "open_source_angle": "",
+      "primary_url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+      "source_name": "The Verge AI",
+      "published_at": "2026-12-08T21:31:00+00:00",
+      "extra_sources": [
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/"
+        }
+      ],
+      "tags": [
+        "AI安全",
+        "密码学",
+        "大模型监管",
+        "Anthropic"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "微软总裁警告人类已失去对 AI 的控制，呼吁国会火速立法",
+      "original_title": "Microsoft says ‘humanity has lost control’ of AI, and it’s time to do something about it",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "微软总裁布拉德·史密斯在华盛顿发表演讲，提出五步计划敦促政府实施具约束力的监管。",
+      "key_facts": [
+        "布拉德·史密斯指出过去半年网络攻击频率翻倍，底层加密面临被攻破的威胁，IT 团队已精疲力竭。",
+        "微软提出五步立法原则，包括限制危险 AI 能力、对前沿模型实施政府安全评估、以及强制云厂商执行“了解你的客户”规定。"
+      ],
+      "so_what": "科技巨头高管罕见公开定调“失控”，表明前沿大模型带来的网络攻击风险正从技术争鸣演变为极具紧迫性的政策立法议程。",
+      "open_source_angle": "",
+      "primary_url": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety",
+      "source_name": "The Verge AI",
+      "published_at": "2026-12-08T18:21:20+00:00",
+      "extra_sources": [],
+      "tags": [
+        "AI监管",
+        "网络安全",
+        "政策法规",
+        "微软"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "Pokémon Go 母公司衍生团队推出 Vega：将物理世界精准还原为神经地图",
+      "original_title": "The creator of Pokémon Go has built an AI model that mirrors the real world",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "Niantic Spatial 推出 Vega 模型，利用真实传感器与全景视频分钟级重建可检索的 3D 实景。",
+      "key_facts": [
+        "Vega 摒弃了容易产生幻觉的视频预测方案，基于真实照片、无人机与传感器数据构建客观准确的物理世界神经地图。",
+        "重建速度大幅跃升，曾仅用一个周末即完成旧金山实景构建，处理一分钟全景视频的速度是以往方案的约 25 倍。",
+        "生成的 3D 模型深度关联语言，无需人工打标即可通过纯文本搜索“灭火器”或“泄压阀”等具体物理实体位置。"
+      ],
+      "so_what": "为具身智能与人形机器人提供了不存在空间幻觉的真实地理依据，解决了机器人导航和工业巡检中地图更新迟滞的痛点。",
+      "open_source_angle": "",
+      "primary_url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world/",
+      "source_name": "MIT Technology Review",
+      "published_at": "2026-12-08T17:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "世界模型",
+        "具身智能",
+        "3D重建",
+        "机器视觉"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "vphone-windows 开源：在 x86-64 Windows 原生窗口运行完整虚拟 iOS",
+      "original_title": "[GitHub] atomsprout/vphone-windows: Run full iOS as a windowed app on x86-64 Windows: an emulated virtual iPhone on QEMU, GPU-",
+      "section": "open_source",
+      "importance": 5,
+      "one_liner": "基于 QEMU 与 Vulkan 渲染，在 Windows 桌面窗口化运行完整 iOS 系统的尝鲜项目。",
+      "key_facts": [
+        "vphone-windows 是 vphone-linux 的 Windows 原生移植版本，运行时不依赖 WSL 或 Linux 虚拟机。",
+        "CPU 依赖 QEMU TCG 将 arm64 动态编译至 x86-64，GPU 图形通过 Metal 桥接至 Vulkan 经宿主机显卡渲染。",
+        "当前版本为 0.5.5，已在测试机上成功引导 iOS 27.0.1，支持 Safari 浏览、触控与键盘输入、音频输出及折叠屏设备 iPhone Duo。"
+      ],
+      "so_what": "打破了以往 iOS 虚拟化依赖 macOS 或特定 Linux 容器的严苛环境限制，为跨平台移动生态模拟与安全调试开辟了新路径。",
+      "open_source_angle": "解决了 Windows 开发者无法在本地原生调试 iOS 系统的痛点；相比依赖 macOS 硬件或繁重虚拟机的传统方案，它直接将 Metal 桥接至 Vulkan 硬件加速；目前处于 0.5.5 早期验证阶段，系统镜像仍需借助 WSL2 脚本自行制作，不适合普通小白日常使用。",
+      "primary_url": "https://github.com/atomsprout/vphone-windows",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-08T23:29:09+00:00",
+      "extra_sources": [],
+      "tags": [
+        "开源项目",
+        "iOS虚拟化",
+        "Windows",
+        "QEMU"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "nvdriver-windows：纯 Rust 编写的非官方开源 NVIDIA Windows 驱动",
+      "original_title": "[GitHub] nvdriver/nvdriver-windows: The Official Unofficial NVIDIA Windows Driver — 100% Rust, clean-room, open-source driver ",
+      "section": "open_source",
+      "importance": 5,
+      "one_liner": "旨在摆脱 C/C++ 与人为软件限制，用 100% Rust 重构 Windows GPU 驱动架构。",
+      "key_facts": [
+        "项目处于架构设计与基础构建早期，计划覆盖 CUDA 计算、DWM 桌面合成与 Direct3D/Vulkan 低延迟游戏加速。",
+        "全栈采用 no_std Rust，内核小端口驱动 nvdriver_wddm.sys 通过微软 windows-drivers-rs 绑定实现，杜绝 C/C++ 代码。",
+        "共享跨平台的 Rust GPU 硬件核心，严格遵循零 Panic 崩溃、栈帧大小限制以及物理硬件接入前的离线验证准则。"
+      ],
+      "so_what": "探索了将现代系统语言引入严苛 Windows 显示驱动内核的极端工程，力求消除专有驱动中人为施加的算力与软件限制。",
+      "open_source_angle": "直击闭源驱动黑盒漏洞、C语言内存安全隐患与人为功能阉割的痛点；相比官方驱动以更纯粹的内存安全和无限制计算为目标；目前处于规划与早期架构阶段，官方明确尚未提供可日常安装使用的驱动程序，开发者可关注其架构设计。",
+      "primary_url": "https://github.com/nvdriver/nvdriver-windows",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-08T18:19:26+00:00",
+      "extra_sources": [],
+      "tags": [
+        "开源项目",
+        "Rust",
+        "NVIDIA驱动",
+        "系统底层"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "Zword：专为 AI Agent 设计的超高速二进制反编译逆向引擎",
+      "original_title": "[GitHub] sai2fast/zword: The reverse engineering engine built for AI agents. Decompile whole binaries in seconds; e",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "几秒内反编译整份二进制文件，原生集成 MCP 协议为智能体提供带源码证据的输出。",
+      "key_facts": [
+        "具备全二进制极速反编译能力，在基准测试中仅用 18 秒将 5 个真实二进制文件中的 34,063 个函数全部转化为伪代码且零失败。",
+        "原生支持 MCP（Model Context Protocol），提供单次调用的结构化查询工具，输出紧凑分页并标注原始字节依据。",
+        "以单一 Rust 静态二进制发布，不依赖 JVM 或 Python，对标 Ghidra 12.2 时在可读性对比中以 53:33 胜出且 goto 语句减少 35%。"
+      ],
+      "so_what": "大幅消除了传统逆向分析工具对 Agent 上下文的过度占用，为自动化安全审计与大模型代码逆向建立了标准化桥梁。",
+      "open_source_angle": "针对传统逆向工具速度慢、环境繁琐且难以被 LLM 直接调用的痛点；相比 Ghidra 运行更快、无需复杂依赖且输出带源字节交叉验证；单 Rust 二进制免装运行库，普通开发者与智能体即刻可在终端或通过 MCP 服务接入调用。",
+      "primary_url": "https://github.com/sai2fast/zword",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-07T14:08:52+00:00",
+      "extra_sources": [],
+      "tags": [
+        "开源工具",
+        "逆向工程",
+        "MCP",
+        "Agent"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "美国司法部提起新诉讼：指控中国企业高管协同走私英伟达 AI 芯片",
+      "original_title": "Chinese electronics CEO indicted over claims he worked with Megaspeed to finance Nvidia chip smuggling",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "美检方解密起诉书，指控中国科技高管涉嫌协助 Megaspeed 为向中国走私英伟达芯片提供资金支持。",
+      "key_facts": [
+        "美国司法部在最新解密的起诉书中指控中国科技高管邵树伟（音译）代表 Megaspeed 采购装有英伟达 GPU 的服务器并协调走私。",
+        "检方指控其与此前被起诉的美超微联合创始人廖益贤（音译）及销售经理合谋规避出口管制，转移巨额计算技术设备。"
+      ],
+      "so_what": "该起诉进一步将新加坡服务商 Megaspeed 推向合规风口浪尖，预示着美国对算力转运供应链的司法打击与审查正全面升级。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/tech-industry/big-tech/chinese-electronics-ceo-indicted-over-claims-he-worked-with-megaspeed-to-finance-nvidia-chip-smuggling-unsealed-indictment-the-first-to-directly-allege-megaspeed-involved-in-export-control-dodging",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-08T21:30:00+00:00",
+      "extra_sources": [
+        {
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/tech/1052234/megaspeed-chip-diversion-indictment-us-doj"
+        },
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/"
+        }
+      ],
+      "tags": [
+        "半导体",
+        "出口管制",
+        "英伟达",
+        "AI算力"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "Perplexity 携手英伟达推出 Computer：云端与本地混合智能体平台",
+      "original_title": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "深度结合 Nemotron 模型与 RTX/DGX 硬件，打造从云端协同到本地私有的 Agent 生产力体系。",
+      "key_facts": [
+        "Perplexity 智能体既在云端英伟达 GPU 上运行，也可通过 Portable Computer 本地部署于 DGX Spark 及 RTX 工作站上。",
+        "系统采用 Nemotron 3.5 Super VL 和 Nemotron 3 Ultra 等模型驱动复杂推理、多模型调度与本地智能体执行。",
+        "英伟达内部已全面上线，4 天内吸引数千名员工注册，云端推理采用 NVIDIA Dynamo 与 FlashInfer 深度内核优化。"
+      ],
+      "so_what": "展示了企业级智能体“本地私有计算保密 + 云端模型弹性外援”的标准范式，为软硬一体化 Agent 落地树立了标杆。",
+      "open_source_angle": "",
+      "primary_url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
+      "source_name": "NVIDIA Blog",
+      "published_at": "2026-12-08T16:12:03+00:00",
+      "extra_sources": [],
+      "tags": [
+        "智能体",
+        "英伟达",
+        "Perplexity",
+        "端侧AI"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "英特尔 Nova Lake 旗舰 Core Ultra 9 4950K 现身 Geekbench AI",
+      "original_title": "Intel Core Ultra 9 4950K shows off its large NPU in Geekbench AI leak",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "英特尔新一代 28 核处理器跑分泄露，集成 NPU 性能实现成倍提升。",
+      "key_facts": [
+        "属于 Nova Lake 架构家族的英特尔酷睿 Ultra 9 4950K 拥有 28 核规格，已在 Geekbench AI 基准测试中现身。",
+        "跑分曝光其搭载的 NPU 单元相比上一代 Arrow Lake 呈现出数倍的性能飞跃。"
+      ],
+      "so_what": "表明英特尔正加速强化桌面端处理器的本地 AI 算力储备，未来 PC 本地高负载推理与 NPU 调度将迎来质的提升。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/pc-components/cpus/intel-core-ultra-9-4950k-shows-off-its-large-npu-in-geekbench-ai-leak-28-core-nova-lake-cpu-surfaces-in-benchmark-rankings-ahead-of-release",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-08T16:09:46+00:00",
+      "extra_sources": [],
+      "tags": [
+        "英特尔",
+        "NovaLake",
+        "NPU",
+        "桌面处理器"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "谷歌掀翻PS发布分层大模型，Claude严守密码学红线",
+    "style": "dual",
+    "summary": "本期早茶带你速览：谷歌Nano Banana 3支持图层拆分直击设计痛点；Anthropic紧急封禁Claude破解加密算法；Niantic用Vega重构真实世界3D地图；更有iOS原生模拟器与纯Rust显卡驱动等硬核开源速递。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "早上好，欢迎收听科技早茶，我是晓晓。今天是二零二六年十二月九号，谷歌出了个能分层的画图模型，而Anthropic却紧急拉响了安全警报。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "大家早，我是云希。今天新闻真是冰火两重天，一边是生产力工具狂飙，另一边是底层网络安全面临重构，咱们一个个拆解。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "先说谷歌发布的Nano Banana 3。以前AI画图就是给张扁平的图，想改个字简直要命，这次怎么解决的？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这次谷歌直接掀桌子了。它能把图像自动拆分三到六个独立图层，生成透明背景PNG，甚至直接导出可编辑的SVG矢量图。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "诶对，这跟我们有什么关系呢？说白了，以前AI给的是拍扁的相片，现在端上来的是千层蛋糕，你可以单独把草莓拿掉。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这个比喻很贴切。它默认生成1K分辨率，原生支持2K并超分到8K。正准备接入Figma等工具，设计师工作流要大变了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "确实够硬核。不过Anthropic今天动作有点吓人，全面禁止Claude搞破解加密算法的研究，大模型能破译密码了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "防患于未然吧。禁令覆盖Claude Opus 5.5和Fable 5.2等全线主力，严禁寻找现代或后量子加密漏洞。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "连后量子加密都在防，难怪微软总裁今天出来喊话，说人类已经失去对AI的控制，过去半年网络攻击频率直接翻倍了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "是的，微软顺势提出五步立法原则，呼吁政府对前沿模型做强制安全评估，云厂商也必须强制执行了解你的客户规定。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "聊点轻松的，做宝可梦Go的Niantic，今天出了个叫Vega的模型，这事有意思在哪呢？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "以前视频生成的3D容易有幻觉，Vega是基于真实传感器建物理地图。他们仅用一个周末，就把旧金山实景重建出来了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "一个周末建完旧金山？而且听说处理一分钟全景视频的速度是以往的二十五倍。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "最厉害的是不用人工打标，直接用纯文本搜索灭火器或者泄压阀，它就能告诉你现实世界精准坐标，解决机器人导航痛点。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "开源圈今天也很热闹，有个vphone-windows冲上热榜，能在Windows原生窗口跑苹果系统？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "挺极客的。不依赖虚拟机，靠QEMU把苹果arm64指令动态编译到x86，再通过Metal桥接到Vulkan渲染。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "听起来很复杂，那现在能跑起来了吗？小白能不能直接下载当个备用机日常使用？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "目前是0.5.5早期版本，在测试机成功引导了iOS 27.0.1，支持折叠屏iPhone Duo，主要是给开发者调试用。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "明白了。那咱们接下来进入科技快报串烧环节。云希，今天还有哪些不容错过的硬核前沿？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "逆向圈出了个Zword引擎，十八秒把五个文件里三万四千个函数全转成伪代码，原生支持MCP协议，智能体能直接调用。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "速度绝了。还有个纯Rust写的NVIDIA Windows驱动，目标是摆脱官方算力限制，不过还在早期架构阶段。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错。硬件这边，美国司法部今天指控中国高管，通过Megaspeed走私英伟达AI芯片，算力供应链审查正全面升级。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "算力确实是命门。你看今天Perplexity和英伟达合作，用Nemotron模型搞了混合智能体。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "对，英特尔也泄露了28核的酷睿Ultra 9 4950K，NPU性能成倍提升，大家都在疯狂卷本地AI算力储备。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "真是万物皆可AI。好了，今天的科技早茶就喝到这里，信息量有点大，大家可以慢慢消化。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，想了解提到的模型参数和开源项目地址，记得点击单集简介直达原文，咱们明天见。"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 157,
+    "cluster_count": 153,
+    "selected_count": 10,
+    "enrichment": {
+      "full_text": 6,
+      "readme": 3,
+      "snippet_only": 1
+    },
+    "podcast_chars": 1342,
+    "token_usage": {
+      "prompt_tokens": 39253,
+      "output_tokens": 5618,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 30,
+        "failed": 1,
+        "items": 248,
+        "errors": {
+          "极客公园": "ReadTimeout"
+        }
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 13
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 283,
+      "skipped_old": 97,
+      "skipped_recently_published": 29,
+      "after_filter": 157
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-09/podcast.mp3",
+    "audio_duration_sec": 268.18,
+    "audio_bytes": 1609056,
+    "poster_rel": "episodes/2026-12-09/poster.png"
+  }
+}

@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>每日 AI 科技早茶 — 每日 AI 与科技早报</title>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --accent: #2563EB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 24px 18px 64px; }
+  .hero {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 32px 28px;
+    margin-bottom: 24px;
+  }
+  .hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+  .hero p { color: #CBD5E1; font-size: 14.5px; margin-bottom: 18px; }
+  .rss-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 10px 14px;
+  }
+  .rss-bar code {
+    flex: 1;
+    min-width: 200px;
+    color: #BAE6FD;
+    font-size: 13px;
+    word-break: break-all;
+  }
+  .btn {
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    background: #38BDF8;
+    color: #0F172A;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  .btn.secondary {
+    background: #F1F5F9;
+    color: #0F172A;
+    border: 1px solid #CBD5E1;
+  }
+  .player-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 22px;
+  }
+  .player-box h2 { font-size: 18px; margin-bottom: 6px; }
+  .player-box audio { width: 100%; margin: 12px 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .sec-title {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 24px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .news-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+  .news-card h3 { font-size: 17px; margin-bottom: 6px; }
+  .news-card h3 a { color: var(--ink); text-decoration: none; }
+  .news-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+  .meta { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+  .one-liner {
+    font-weight: 600;
+    font-size: 14px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  .news-card ul { padding-left: 18px; font-size: 14px; color: #334155; margin-bottom: 10px; }
+  .news-card li { margin-bottom: 4px; }
+  .note {
+    font-size: 13.5px;
+    background: #F8FAFC;
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: #1E293B;
+  }
+  .archive {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-top: 28px;
+  }
+  .archive-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid #F1F5F9;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .archive-row:last-child { border-bottom: none; }
+  .archive-links a { color: var(--accent); text-decoration: none; margin-left: 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>每日 AI 科技早茶</h1>
+    <p>每天 4 分钟，双人精讲全球 AI 大模型、开源前沿与硬核科技</p>
+    <div class="rss-bar">
+      <code id="rss-url">https://wjalsldl-source.github.io/daily-ai-news/podcast/feed.xml</code>
+      <button class="btn" onclick="copyRss()">复制播客 RSS 订阅地址</button>
+      <a class="btn secondary" href="podcast/feed.xml" target="_blank">查看 XML</a>
+    </div>
+  </header>
+
+  
+  <section class="player-box">
+    <h2>📅 2027-01-02 · 第 36 期｜Grok 5公测直追前沿阵线，开源驱动打通Mac外接显卡生态</h2>
+    <p style="font-size:14px;color:#475569;">2027开年科技圈迎来密集动态：马斯克旗下SpaceXSI推出Grok 5大幅刷新编程与自动化任务表现，开源社区则用WASM编译原生Linux内核与逆向驱动不断突破算力边界。与此同时，两起波及广泛的AI隐私与数据泄漏事件也为全行业的数据防护敲响了警钟。</p>
+    
+    <audio controls preload="metadata" src="episodes/2027-01-02/podcast.mp3"></audio>
+    
+    <div class="actions">
+      
+      <a class="btn" href="episodes/2027-01-02/poster.png" target="_blank">🖼 查看 / 保存今日早报高清长图</a>
+      
+      
+      <a class="btn secondary" href="episodes/2027-01-02/podcast.mp3" download>⬇ 下载今日播客 MP3</a>
+      
+    </div>
+  </section>
+
+  
+  <h2 class="sec-title">
+    <span class="dot" style="background:#2563EB;"></span>
+    AI 大模型与应用
+  </h2>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>The Decoder</strong>
+      
+      · <a href="https://latent.space/p/ainews-grok-5/" target="_blank" rel="noopener">Latent Space</a>
+      
+      · <a href="https://www.ifanr.com/1706080?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener">爱范儿</a>
+      
+      · 重要度 ★★★★★
+    </div>
+    <h3><a href="https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/" target="_blank" rel="noopener">SpaceXSI开启Grok 5公测：编码与知识任务性能大幅跃升</a></h3>
+    
+    <div class="one-liner" style="background:#EFF6FF;color:#2563EB;">Grok 5正式开启测试，基准得分逼近GPT-6.3 Astra与Claude Opus 5.6。</div>
+    
+    <ul>
+      
+      <li>在Artificial Analysis综合智能指数中取得60分，较前代Grok 4.7提升25分，紧随GPT-6.3 Astra（61分）。</li>
+      
+      <li>在Terminal-Bench 4.1命令行编码测试中成功率达68%（前代为25%），并在知识工作基准AA-Briefcase中以1822 Elo积分居首。</li>
+      
+      <li>单任务成本较前代降低52%至89%，标准API定价为每百万输入Token 2美元、输出Token 6美元。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>大幅降低的Token单价与显著增强的代码执行能力，让xAI生态重新具备与Anthropic、OpenAI在企业级开发与工作流中正面对决的竞争力。</div>
+    
+    
+  </article>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>The Verge AI</strong>
+      
+      · <a href="https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/" target="_blank" rel="noopener">The Decoder</a>
+      
+      · 重要度 ★★★★
+    </div>
+    <h3><a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift" target="_blank" rel="noopener">Anthropic披露向反欺诈第三服务商Sift非故意传输用户对话标题与位置数据</a></h3>
+    
+    <div class="one-liner" style="background:#EFF6FF;color:#2563EB;">Claude客户端在过去两年中向风控供应商意外同步了对话、项目标题甚至精确位置。</div>
+    
+    <ul>
+      
+      <li>自2024年6月至2026年12月，Claude网页与桌面端将对话、项目及Artifact标题同步至反欺诈平台Sift，标题可能包含逐字提示词。</li>
+      
+      <li>在2025年9月至2026年7月期间，若用户授权位置权限，Claude移动端还向Sift共享了地理位置信息与预填提示词的网页链接。</li>
+      
+      <li>CTO Rahul Patil证实团队正在排查反欺诈系统与隐私疏漏，目前正与Sift合作彻底删除泄露数据，Sift承诺未将其用于模型训练。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>该事件暴露出AI产品在集成第三方风控及遥测SDK时的隐性合规盲区，对于处理机密业务的开发者与企业客户是一次严肃警示。</div>
+    
+    
+  </article>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>The Verge AI</strong>
+      
+      · 重要度 ★★★★
+    </div>
+    <h3><a href="https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder" target="_blank" rel="noopener">AI录音硬件品牌Plaud遭遇黑客入侵：部分用户录音、转录及摘要外泄</a></h3>
+    
+    <div class="one-liner" style="background:#EFF6FF;color:#2563EB;">全球超300万用户的AI录音设备厂商Plaud确认发生未经授权的数据访问事件。</div>
+    
+    <ul>
+      
+      <li>Plaud于12月15日检测到网络安全事件，黑客访问了部分客户的原始录音文件、文字转写以及AI生成的总结摘要。</li>
+      
+      <li>官方已切断未授权访问并引入独立安全专家配合执法机构，将直接通知受波及客户并提供90天免费服务，但未公开受影响人数。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>随身AI录音设备不可避免记录了未主动知情第三方的语音信息，一旦云端遭渗透，将引发连锁式的高危隐私外泄与信任危机。</div>
+    
+    
+  </article>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>Tom&#39;s Hardware</strong>
+      
+      · 重要度 ★★★★
+    </div>
+    <h3><a href="https://www.tomshardware.com/tech-industry/policy/china-releases-full-ai-law-draft-enables-retaliation-against-foreign-restrictions-proposed-rules-allow-beijing-and-state-departments-to-tighten-llm-guardrails-regulate-offshore-providers" target="_blank" rel="noopener">中国发布AI法全面草案共81条：涵盖跨境监管与反制措施条款</a></h3>
+    
+    <div class="one-liner" style="background:#EFF6FF;color:#2563EB;">涵盖81条条款的AI法律草案全文公布，构建宏观人工智能法律框架。</div>
+    
+    <ul>
+      
+      <li>起草的AI法律草案包含81个条款，旨在作为中国在人工智能领域的全方位基础性法律框架。</li>
+      
+      <li>规则提议赋予相关监管部门收紧大语言模型安全护栏、监管境外AI服务商，并对外部科技限制实施必要反制的能力。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>明确境外服务商监管与反制机制意味着全球大模型出海与跨境数据流动将面临更为规范、严格的合规红线与法律审查要求。</div>
+    
+    
+  </article>
+  
+  
+  <h2 class="sec-title">
+    <span class="dot" style="background:#059669;"></span>
+    开源与技术前沿
+  </h2>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>Hacker News</strong>
+      
+      · 重要度 ★★★★
+    </div>
+    <h3><a href="https://microsoft.github.io/TRELLIS.3/" target="_blank" rel="noopener">微软发布TRELLIS.3：通过解耦生成区域实现可组合式3D建模工作流</a></h3>
+    
+    <div class="one-liner" style="background:#ECFDF5;color:#059669;">将3D生成统一为目标区域求解，支持Agent交互与局部精细化编辑。</div>
+    
+    <ul>
+      
+      <li>将3D网格划分为16³体素块，将整形生成、局部修改、表面细化和独立部件拆分统一抽象为特定三维区域Ω内的几何生成任务。</li>
+      
+      <li>解耦模型训练与工作流编排，Agent或创作者可在推理阶段灵活指定语义、空间及连续几何条件，并在每一步自主选择编辑范围。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>摆脱了传统3D模型一次性单向生成的死板架构，让AI Agent与3D建模工具链深度结合，大幅提升可控编辑与工业设计实用性。</div>
+    
+    
+    <div class="note" style="margin-top:8px;background:#ECFDF5;color:#065F46;"><strong>🛠 开源/论文速评：</strong>解决了传统AI生成3D资产时无法局部精准微调、前后构件难以拼接的痛点。相比现有单步模型，它支持以体素块为单位进行上下文延续或局部重绘。项目已开源在GitHub（microsoft.github.io/TRELLIS.3），开发者可直接接入其多条件接口定制生成管线。</div>
+    
+  </article>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>Simon Willison&#39;s Weblog</strong>
+      
+      · 重要度 ★★★★
+    </div>
+    <h3><a href="https://simonwillison.net/2026/Dec/31/unkernel/" target="_blank" rel="noopener">unkernel开源：将原生Linux内核编译为WASM构建极轻量安全沙盒</a></h3>
+    
+    <div class="one-liner" style="background:#ECFDF5;color:#059669;">无需整机模拟，由WebAssembly原生接管系统调用的轻量级Linux内核方案。</div>
+    
+    <ul>
+      
+      <li>由Nitro/UnJS作者Pooya Parsa打造，直接将真实Linux内核编译为WebAssembly，由WASM环境原生直接处理系统调用（Syscalls）。</li>
+      
+      <li>配套提供unkernel-rs（支持Rust与Python），基于Wasmtime运行时在浏览器与服务端快速启动Linux 7.x轻量微虚拟机。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>相比v86等模拟整套PC架构的方案更轻量、低延迟，为浏览器端代码执行及云端边缘无服务器环境（如Cloudflare DO）提供了更低开销的沙箱新范式。</div>
+    
+    
+    <div class="note" style="margin-top:8px;background:#ECFDF5;color:#065F46;"><strong>🛠 开源/论文速评：</strong>解决了传统容器或全系统模拟器资源开销大、启动慢且难以在浏览器及边缘端运行的痛点。比v86更轻更快，通过Rust/Python包配合uv单行命令即可秒级启动Linux 7.x micro-VM，非常适合作为服务端与客户端的轻量级安全执行沙箱。</div>
+    
+  </article>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>Hugging Face Daily Papers</strong>
+      
+      · 重要度 ★★★★
+    </div>
+    <h3><a href="https://huggingface.co/papers/2612.48821" target="_blank" rel="noopener">伯克利等提出SkyCUA框架：兼顾直接动作预测与慢思考的实时计算机使用Agent</a></h3>
+    
+    <div class="one-liner" style="background:#ECFDF5;color:#059669;">双速协同机制消除每步推理思考延迟，兼具敏捷操作与复杂规划能力。</div>
+    
+    <ul>
+      
+      <li>构建双速（Dual-speed）机制，通过学习到的思考槽位与结构化头部，使快策略（Fast policy）能在单次前向传播中直接预测点击动作。</li>
+      
+      <li>将慢速教师模型的预动作隐藏状态蒸馏至快动作槽位，困难步骤交由冻结的主干大模型规划并为后续快速动作生成简要计划。</li>
+      
+      <li>在桌面端、Web端与移动端多项评测中大幅降低响应时间，在反应性任务、即时游戏及多步基准测试中均展现出更优表现。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>解决了计算机操作Agent每一步必须吐出长思考文本导致的严重滞后难题，推动GUI自动化走向高帧率交互与即时响应。</div>
+    
+    
+    <div class="note" style="margin-top:8px;background:#ECFDF5;color:#065F46;"><strong>🛠 开源/论文速评：</strong>针对现有VLM驱动的电脑操作Agent每点一次都需推理长文本、延迟极高的痛点，采用快慢策略蒸馏路由机制实现单前向传播即刻点击，复杂步再由大模型统筹。论文已在Hugging Face公布，为打造低延迟GUI智能体提供了完整的端到端训练与协同框架思路。</div>
+    
+  </article>
+  
+  
+  <h2 class="sec-title">
+    <span class="dot" style="background:#D97706;"></span>
+    硬件与前沿科技
+  </h2>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>Tom&#39;s Hardware</strong>
+      
+      · 重要度 ★★★★★
+    </div>
+    <h3><a href="https://www.tomshardware.com/pc-components/gpu-drivers/open-source-driver-supports-using-nvidia-and-amd-gpus-with-apple-m4-windfall-metal-driver-demoed-pairing-macbook-air-m4-with-rtx-pro-6000-egpu-rivaling-m5-ultra-mac-studio-performance-in-some-workloads" target="_blank" rel="noopener">开源Windfall驱动支持Apple M4芯片通过USB4外接NVIDIA/AMD独立显卡</a></h3>
+    
+    <div class="one-liner" style="background:#FFFBEB;color:#D97706;">MacBook Air M4成功外接RTX Pro 6000，部分负载性能比肩M5 Ultra。</div>
+    
+    <ul>
+      
+      <li>基于Jeff Geerling开发的开源Windfall Metal驱动，苹果M4芯片的Mac设备成功实现了对NVIDIA和AMD外置独立显卡（eGPU）的驱动支持。</li>
+      
+      <li>实测展示了MacBook Air M4通过USB4连接RTX Pro 6000 eGPU，在特定高负载场景下的算力表现可匹敌M5 Ultra Mac Studio。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>打破了Apple Silicon历来无法外接非官方独显的生态硬隔离壁垒，为轻薄Mac笔记本用户在本地运行超大模型与渲染提供了全新算力扩展路径。</div>
+    
+    
+  </article>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>Tom&#39;s Hardware</strong>
+      
+      · 重要度 ★★★★
+    </div>
+    <h3><a href="https://www.tomshardware.com/pc-components/cooling/frore-fanless-airjet-mini-g3-doubles-airflow-with-its-revamped-solid-state-mems-design-laptop-cooling-system-consumes-40-percent-less-power-packs-2-000-pa-of-back-pressure-into-a-2-75mm-slab" target="_blank" rel="noopener">Frore发布第三代固态散热芯片AirJet Mini G3：净散热能力提升107%</a></h3>
+    
+    <div class="one-liner" style="background:#FFFBEB;color:#D97706;">重构MEMS设计实现风量翻倍，为超薄计算设备带来更高散热功率。</div>
+    
+    <ul>
+      
+      <li>Frore推出无风扇固态散热方案AirJet Mini G3，全面革新了MEMS微机电系统内部设计。</li>
+      
+      <li>新设计使该芯片的净散热量激增107%，代价仅为功耗上升20%，大幅拓展了超薄设备被动与主动散热边界。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>伴随轻薄笔电与掌上AI终端端侧算力功耗攀升，无轴承固态主动散热技术正逐步成为传统微型风扇与均热板的有力竞争者。</div>
+    
+    
+  </article>
+  
+  <article class="news-card">
+    <div class="meta">
+      <strong>Tom&#39;s Hardware</strong>
+      
+      · 重要度 ★★★★
+    </div>
+    <h3><a href="https://www.tomshardware.com/pc-components/gpus/amds-next-gen-rdna-5-gpus-could-pack-3x-the-compute-units-of-the-flagship-rx-9070-xt-latest-adrenalin-driver-reportedly-leaves-room-for-up-to-192" target="_blank" rel="noopener">AMD驱动泄漏下一代RDNA 5架构信息：最高或支持192个计算单元</a></h3>
+    
+    <div class="one-liner" style="background:#FFFBEB;color:#D97706;">Adrenalin 26.12.1显示支持12个着色器引擎，算力规格可达RX 9070 XT三倍。</div>
+    
+    <ul>
+      
+      <li>AMD最新Adrenalin 26.12.1驱动底层代码显示，其新一代RDNA 5架构显卡支持多达12个着色引擎（Shader Engines）。</li>
+      
+      <li>按驱动预留结构推算，下一代旗舰GPU理论上最高可容纳192个计算单元（Compute Units），规格达到现有旗舰RX 9070 XT的三倍。</li>
+      
+    </ul>
+    
+    <div class="note"><strong>为什么值得关注：</strong>表明AMD在消费级旗舰与工作站级GPU上正重回暴力堆叠规模与超高并行度的路线，未来在端侧大模型微调与推理性能上可能出现重大跃进。</div>
+    
+    
+  </article>
+  
+  
+  
+
+  
+  <section class="archive">
+    <h2 style="font-size:17px;margin-bottom:10px;">📚 往期早报归档</h2>
+    
+    <div class="archive-row">
+      <span><strong>2027-01-02</strong> · Grok 5公测直追前沿阵线，开源驱动打通Mac外接显卡生态</span>
+      <span class="archive-links">
+        <a href="episodes/2027-01-02/poster.png" target="_blank">长图</a>
+        <a href="episodes/2027-01-02/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2027-01-01</strong> · AI 发现经典公钥密码学弱点引发全网弃用，River 发布 2.66T 超高稀疏开源模型</span>
+      <span class="archive-links">
+        <a href="episodes/2027-01-01/poster.png" target="_blank">长图</a>
+        <a href="episodes/2027-01-01/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-31</strong> · 字节首发4D世界模型SeedWorld，阿里Qwen-Audio-4登顶全球榜</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-31/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-31/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-30</strong> · 谷歌证实Gemini测试环境遭入侵，SK海力士量产8层HBM4E</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-30/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-30/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-29</strong> · Claude桌面端暗藏检测模块引风波，美芯片出口新规不经总统签署将直接生效</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-29/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-29/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-28</strong> · OpenAI 挑战数学千禧难题；英伟达 AI 芯片吞噬全球 6%~9% EUV 产能</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-28/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-28/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-27</strong> · Anthropic 安全与暗度陈仓：Opus 5.6 陷过度对齐隐患，Model 7 展现隐藏推理</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-27/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-27/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-26</strong> · 开源 Agent 自我进化评测出炉，计算机控制与具身规划端侧齐突围</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-26/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-26/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-25</strong> · 英伟达进军前沿模型阵营，特斯拉Cybercab开启首单私人交付</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-25/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-25/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-24</strong> · Figure 400台机器人闭环自演进，OpenAI入局3D动画，Kimi推Flash快模型</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-24/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-24/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-23</strong> · 金融ChatGPT接入新旗舰，Mistral探索科学主权AI</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-23/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-23/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-22</strong> · Anthropic 发布 Claude 5.6 双旗舰，开源引擎在 12GB 显卡跑通 552B 大模型</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-22/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-22/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-21</strong> · OpenAI宣称攻克千禧年难题，华为开源昇腾三大核心算子</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-21/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-21/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-20</strong> · Anthropic收紧大模型预训练限制，开源端轻量Agent替代方案密集涌现</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-20/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-20/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-19</strong> · GPT-Live-1.2全双工视频与Gemini Helium齐发，软硬协同重塑端侧与云端推理格局</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-19/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-19/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-18</strong> · Mistral 5双模型硬刚前沿，美拟强推GPU走私远程锁死机制</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-18/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-18/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-17</strong> · 谷歌推全双工与网安旗舰模型，海光DCU-4G与Arm物理智能标准齐亮相</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-17/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-17/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-16</strong> · 英伟达据报暂停对华供应四款AI芯片，GPT-6.3 Astra与端侧扩散引擎齐发</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-16/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-16/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-15</strong> · 自主电脑操作迎重大突破：DeepSeek与OpenAI加速Agent竞赛，台积电公布显存跃升路线图</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-15/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-15/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-14</strong> · Nvidia重构臃肿代码库，具身与安全Agent再现突破</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-14/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-14/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-13</strong> · OpenAI数论论文引发热议，希捷机械硬盘产能售罄，端侧3D理解全面开源</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-13/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-13/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-12</strong> · GPT-6.3 Astra 解锁原生音视频理解，通义团队开源 Qwen-SVG 统合多模态</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-12/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-12/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-11</strong> · 黄仁勋国会听证宣布云系统所有权新规，DeepMind与OpenAI同日竞逐生物计算前沿</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-11/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-11/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-10</strong> · 权重空间基座模型Theta亮相，Neuralink脑控机械臂获FDA关键研究批准</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-10/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-10/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-09</strong> · 谷歌发布分层图像模型对标PS，Anthropic严防大模型破译加密算法</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-09/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-09/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-08</strong> · 巨头联手推AI智能体互联标准，国产GPU与端侧模型迎硬核突破</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-08/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-08/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-07</strong> · 具身基座 Gemini Robotics 2.5 落地，斯坦福解密跨模型潜空间旋转映射</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-07/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-07/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-06</strong> · AI大模型破解传统加密引安全震荡，端侧与Agent生态全面提速</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-06/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-06/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-05</strong> · 台积电再砸千亿美元扩建美厂，Qwen 4 与 748B 模型单卡推理双双破局</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-05/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-05/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-12-04</strong> · MiniMax 开源 2.74T 原生多模态 MoE，OpenAI 撤回 Cursor 封禁</span>
+      <span class="archive-links">
+        <a href="episodes/2026-12-04/poster.png" target="_blank">长图</a>
+        <a href="episodes/2026-12-04/podcast.mp3" target="_blank">音频</a>
+      </span>
+    </div>
+    
+  </section>
+  
+
+  
+  <section class="archive">
+    <h2 style="font-size:17px;margin-bottom:10px;">🧭 每周深度周报</h2>
+    
+    <div class="archive-row">
+      <span><strong>2026-W52</strong> · AI隐式推理挑战安全底线，端侧算力平民化迎来大爆发</span>
+      <span class="archive-links">
+        <a href="weekly/2026-W52/poster.png" target="_blank">周报长图</a>
+        <a href="weekly/2026-W52/podcast.mp3" target="_blank">深度播客</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-W51</strong> · 全双工桌面智能体爆发，AI算力合规收紧重塑硬件格局</span>
+      <span class="archive-links">
+        <a href="weekly/2026-W51/poster.png" target="_blank">周报长图</a>
+        <a href="weekly/2026-W51/podcast.mp3" target="_blank">深度播客</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-W50</strong> · 原生多模态重塑交互，Agent走向务实与算力基建硬约束</span>
+      <span class="archive-links">
+        <a href="weekly/2026-W50/poster.png" target="_blank">周报长图</a>
+        <a href="weekly/2026-W50/podcast.mp3" target="_blank">深度播客</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-W49</strong> · AI攻破密码学根基，太空超算与端侧爆发重塑计算版图</span>
+      <span class="archive-links">
+        <a href="weekly/2026-W49/poster.png" target="_blank">周报长图</a>
+        <a href="weekly/2026-W49/podcast.mp3" target="_blank">深度播客</a>
+      </span>
+    </div>
+    
+    <div class="archive-row">
+      <span><strong>2026-W48</strong> · AI算力全方位破局与架构跃迁，多智能体走向全自动工程</span>
+      <span class="archive-links">
+        <a href="weekly/2026-W48/poster.png" target="_blank">周报长图</a>
+        <a href="weekly/2026-W48/podcast.mp3" target="_blank">深度播客</a>
+      </span>
+    </div>
+    
+  </section>
+  
+</div>
+<script>
+function copyRss() {
+  const txt = document.getElementById("rss-url").textContent.trim();
+  navigator.clipboard.writeText(txt).then(() => alert("已复制播客 RSS 地址：\n" + txt));
+}
+</script>
+</body>
+</html>

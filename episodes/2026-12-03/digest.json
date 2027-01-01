@@ -1,0 +1,469 @@
+{
+  "date": "2026-12-03",
+  "issue_number": 6,
+  "generated_at": "2026-12-03T07:33:43.076199+08:00",
+  "headline": "英伟达超算进军太空，DeepMind与微软重构大模型工程与智能体基座",
+  "editor_note": "早上好！今日科技界迎来全方位跃升：英伟达不仅公布了轨道超算方案，还密集发布了实体AI生态；DeepMind与微软则分别在工程智能体训练、极简Agent框架及生物大模型上取得突破。软硬协同正以前所未有的速度演进。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "DeepMind揭秘Gemini 4研发：工程化训练与多天任务突破",
+      "original_title": "How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson & Omar Sanseviero",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "DeepMind揭秘Gemini 4真实工程落地细节，内部逾10万用户参与后训练。",
+      "key_facts": [
+        "内部超过10万名Antigravity用户参与后训练反馈，塑造模型真实代码工程能力。",
+        "重点攻关长程任务能力，涵盖多天工程任务执行与代码审查合并测试。",
+        "结合TPU软硬件协同设计，并在Gemma 3n中引入逐层嵌入技术。"
+      ],
+      "so_what": "展示了大模型从简单的代码生成工具，向能够胜任多天复杂长流程工程任务的自主智能体演进。",
+      "open_source_angle": "",
+      "primary_url": "https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/",
+      "source_name": "Latent Space",
+      "published_at": "2026-12-01T20:18:12+00:00",
+      "extra_sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/google-launches-real-time-audio-models-gemini-4-live-and-gemini-4-live-translate/"
+        },
+        {
+          "name": "The Verge AI",
+          "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/google-deepminds-new-ai-maps-active-human-genes-to-predict-how-drugs-and-immune-signals-alter-cell-behavior/"
+        }
+      ],
+      "tags": [
+        "Gemini 4",
+        "DeepMind",
+        "AI Agent",
+        "代码工程"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "DeepMind推出CellGemma：用于癌症治疗的开源细胞反应模型",
+      "original_title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "DeepMind开源CellGemma模型，虚拟筛选数千种药物与基因靶点以加速抗癌研发。",
+      "key_facts": [
+        "作为新一代轻量级开源基础模型，CellGemma能虚拟筛选数千种药物和基因靶点。",
+        "与学术机构合作并在实验室验证，成功发现能让耐药肿瘤细胞对CAR T疗法敏感的候选药物。",
+        "摆脱了传统湿实验对已知基因靶点的直觉依赖，显著降低试错成本。"
+      ],
+      "so_what": "开源AI基础模型深入细胞微观机制，直接赋能生物医药团队以低成本快速发现创新免疫治疗路径。",
+      "open_source_angle": "",
+      "primary_url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+      "source_name": "Google DeepMind Blog",
+      "published_at": "2026-12-01T17:01:46+00:00",
+      "extra_sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://deepmind.google/models/gemma/cellgemma/"
+        }
+      ],
+      "tags": [
+        "CellGemma",
+        "AI制药",
+        "开源模型",
+        "免疫治疗"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "OpenAI向ChatGPT Plus全球推送主动型个人助理dots",
+      "original_title": "Bringing dots to more people in ChatGPT",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "OpenAI将主动型助理dots推向Plus全球用户，并拓展至欧洲与英国等地区。",
+      "key_facts": [
+        "全面覆盖Plus、Pro、商业版，并在ChatGPT Enterprise上默认开启。",
+        "具备主动发现需求能力，支持价格监控退款、账单优化及销售线索跟进等日常与工作场景。",
+        "同步更新移动端体验，引入自定义功能固定与全新More标签页以提升访问效率。"
+      ],
+      "so_what": "ChatGPT从“被动问答”正式转型为“主动履职”的个人与企业助理，大幅拓宽生成式AI的实用边界。",
+      "open_source_angle": "",
+      "primary_url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+      "source_name": "OpenAI News",
+      "published_at": "2026-12-02T00:00:00+00:00",
+      "extra_sources": [
+        {
+          "name": "OpenAI News",
+          "url": "https://openai.com/index/expanding-our-salesforce-partnership"
+        }
+      ],
+      "tags": [
+        "OpenAI",
+        "ChatGPT",
+        "dots",
+        "AI Agent"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "AWS首度支持Anthropic Claude私有化本地部署",
+      "original_title": "AWS is making Anthropic Claude available on-premises for the first time",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "AWS通过AI Factories与Bedrock，首次允许企业在自建数据中心本地运行Claude。",
+      "key_facts": [
+        "依托AI Factories私有云架构，支持AWS Trainium芯片及英伟达GPU硬件组合。",
+        "基于Amazon Nitro v7技术实现工作负载物理级隔离，确保企业输入输出数据不被第三方窃取或用于训练。",
+        "同步推出Claude Managed Agents，支持在企业自有基础设施内托管与运行Agent。"
+      ],
+      "so_what": "化解了强监管高保密行业对闭源前沿模型的合规顾虑，有力抵御开源模型在本地部署市场的竞争。",
+      "open_source_angle": "",
+      "primary_url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
+      "source_name": "TechCrunch AI",
+      "published_at": "2026-12-02T14:00:00+00:00",
+      "extra_sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/anthropic-alerted-the-fbi-over-a-claude-users-bomb-joke-bringing-south-korean-police-and-a-tactical-unit-to-his-apartment/"
+        }
+      ],
+      "tags": [
+        "AWS",
+        "Claude",
+        "企业级AI",
+        "本地部署"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "微软论文提出Freehand：极简Shell赋予前沿Agent极致性能",
+      "original_title": "[论文] Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "微软开源Freehand智能体框架，摒弃过度预设，以极简Shell机制全面超越官方Harness。",
+      "key_facts": [
+        "遵循“苦涩的教训”，仅为前沿模型提供Shell、独立记忆与计数器，由模型自主决策全流程。",
+        "在11项基准中全数超越Codex、Claude Code与Gemini CLI，平均提分5.1分并降低49%成本。",
+        "在对照测试中执行速度表现最优，其他主流框架耗时平均高出17%至62%。"
+      ],
+      "so_what": "挑战了当前智能体框架靠堆砌复杂规则的范式，证明前沿基座模型具备自我决策与高效执行的最优解能力。",
+      "open_source_angle": "解决了传统框架预设规则束缚前沿模型能力的痛点，在跨平台11项测试中实现更低成本与更高速度。代码已开源（github.com/microsoft/FreeHand），开发者可直接接入体验极简设计。",
+      "primary_url": "https://huggingface.co/papers/2612.02442",
+      "source_name": "Hugging Face Daily Papers",
+      "published_at": "2026-11-30T19:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Agent框架",
+        "Freehand",
+        "开源论文",
+        "基准评测"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "PyTorch正式发布TorchCodec 1.0：统一多媒体编解码层",
+      "original_title": "TorchCodec 1.0: The Media Layer of PyTorch",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "PyTorch多模态底层库TorchCodec发布1.0稳定版，全面接管音视频与图像编解码。",
+      "key_facts": [
+        "作为PyTorch官方统一多媒体层，支持音视频及图像高效转换为PyTorch张量并支持反向编码。",
+        "已被Transformers、LeRobot、vLLM及SGLang等核心开源项目广泛用作生产级底层组件。",
+        "视频解码支持云端切片流式读取、类似Python切片索引帧，并利用NVDEC实现独立GPU硬件解码。"
+      ],
+      "so_what": "终结了多模态训练与推理框架各自为政的解码碎片化现状，为大规模多模态数据加载提供高性能标准化基座。",
+      "open_source_angle": "解决了多模态训练中数据预处理瓶颈与环境碎片化问题，支持CPU与NVDEC GPU独立硬件解码。API现已达到生产级稳定，开发者可直接在PyTorch生态中无缝调用。",
+      "primary_url": "https://pytorch.org/blog/torchcodec-1-0-the-media-layer-of-pytorch/",
+      "source_name": "PyTorch Blog",
+      "published_at": "2026-12-02T19:17:45+00:00",
+      "extra_sources": [
+        {
+          "name": "PyTorch Blog",
+          "url": "https://pytorch.org/blog/torchtlx/"
+        },
+        {
+          "name": "PyTorch Blog",
+          "url": "https://pytorch.org/blog/tlx-ops-bridging-kernel-research-and-real-world-performance/"
+        }
+      ],
+      "tags": [
+        "PyTorch",
+        "TorchCodec",
+        "多模态",
+        "底层架构"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "Astral发布超高速Python类型检查器ty 1.0",
+      "original_title": "ty 1.0",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "Astral正式推出ty 1.0生产级版本，OpenAI内测实现中位数24倍性能提速。",
+      "key_facts": [
+        "Astral正式将ty推进至1.0版本，官方明确推荐用于生产级大型项目。",
+        "已成为OpenAI内部默认且部署最广的类型检查工具，覆盖数百万行核心Python代码。",
+        "在OpenAI内部迁移中实现中位数24倍检查加速，并将峰值内存占用大幅降低73%。"
+      ],
+      "so_what": "继uv和ruff后，Astral再次用Rust重塑Python工具链，彻底打破大型项目类型检查的性能瓶颈。",
+      "open_source_angle": "解决了Python大型项目类型检查耗时过长、吞噬内存的痛点，且开箱支持Django类型推断。已达1.0生产就绪状态，Python开发者可直接安装替代传统检查器。",
+      "primary_url": "https://simonwillison.net/2026/Dec/1/ty/",
+      "source_name": "Simon Willison's Weblog",
+      "published_at": "2026-12-01T21:53:09+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Python",
+        "ty",
+        "Astral",
+        "开发者工具"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "英伟达携手SpaceX启动太空超算：Vera Rubin计划2027年入轨",
+      "original_title": "NVIDIA’s Ian Buck: America’s SI Infrastructure Is Being Built at Home, and Headed to Orbit",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "英伟达公布Kyber Galaxy太空超算平台，并将于2027年发射入轨运行。",
+      "key_facts": [
+        "联手SpaceX将整套Vera Rubin NVL72系统重构成Kyber Galaxy，定于2027年发射至轨道运行。",
+        "Vera Rubin系统月出货量突破1000机架，单位兆瓦Token生成效率达Grace Blackwell的10倍。",
+        "推出Groq 3 LPX芯片用于超低延迟推理，将智能体安全审计决策耗时从1秒压缩至50毫秒。"
+      ],
+      "so_what": "将超级智能算力基础设施从地面电网边界推向太空轨道，同时补齐了从核心算力到毫秒级安全推理的全栈布局。",
+      "open_source_angle": "",
+      "primary_url": "https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/",
+      "source_name": "NVIDIA Blog",
+      "published_at": "2026-12-01T22:12:59+00:00",
+      "extra_sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880"
+        }
+      ],
+      "tags": [
+        "NVIDIA",
+        "SpaceX",
+        "Vera Rubin",
+        "太空计算"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "英伟达发力物理AI：推人形机器人开源模型与安全芯片",
+      "original_title": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "英伟达在GTC发布机器人开源模型、车规级安全芯片及双足研发平台。",
+      "key_facts": [
+        "发布面向人形机器人与自主导航的全新开源模型，拓展具身智能软件生态。",
+        "推出经过安全认证的专用机器人芯片，并携手Agile Robots打造全新研发级人形机器人。",
+        "强调物理AI正带动美国本土半导体制造、硬件组装及自动化工厂三大产业链协同重构。"
+      ],
+      "so_what": "标志着AI投资重心正从数字世界的生成式对话，实质性向万亿美元级实体制造业与机器人自动化扩散。",
+      "open_source_angle": "",
+      "primary_url": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+      "source_name": "NVIDIA Blog",
+      "published_at": "2026-12-02T01:19:00+00:00",
+      "extra_sources": [
+        {
+          "name": "The Robot Report",
+          "url": "https://www.therobotreport.com/safeworld-collaborates-with-nvidia-to-further-safety-testing-for-robotics/"
+        }
+      ],
+      "tags": [
+        "英伟达",
+        "物理AI",
+        "人形机器人",
+        "具身智能"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "防范“先窃取后解密”，OpenSSH升级后量子密码过渡告警",
+      "original_title": "NSA advises immediate transition to post-quantum cryptography",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "NSA警示后量子密码迁移紧迫性，OpenSSH新版将对非抗量子加密强制告警。",
+      "key_facts": [
+        "OpenSSH自10.0起将mlkem768x25519-sha256设为默认密钥协商方案。",
+        "即将发布的OpenSSH 10.1将在检测到非后量子密钥协商时向用户主动输出警告信息。",
+        "该举措旨在防范攻击者利用量子计算机在未来解密当前截获保存的历史会话（SNDL攻击）。"
+      ],
+      "so_what": "后量子密码体系已全面从学术标准迈入主流系统生产环境，传统基础设施需尽快完成升级以应对长远安全风险。",
+      "open_source_angle": "",
+      "primary_url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-02T15:52:27+00:00",
+      "extra_sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://www.openssh.org/pq.html"
+        }
+      ],
+      "tags": [
+        "后量子密码",
+        "OpenSSH",
+        "信息安全",
+        "量子计算"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "英伟达超算上天，AI助理开始主动干活了",
+    "style": "dual",
+    "summary": "本期早茶带你速览今日重磅：英伟达联手SpaceX将超算送入太空；DeepMind曝光Gemini 4工程训练内幕；微软开源极简Agent框架；OpenAI向全球推送主动型助理dots。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "早上好，欢迎收听今天的科技早茶，我是晓晓。今天这期信息量有点大，英伟达居然要把超级计算机送上太空了，还有一堆大厂在重构AI的底层逻辑。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，我是云希。今天真的是软硬协同全方位跃升的一天，大模型不仅在天上飞，还在咱们的电脑里变成了能主动干活的打工人。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "那咱们先从软件端聊起。DeepMind刚刚揭秘了Gemini 4的研发细节，听说内部找了超过十万名用户参与后训练，这阵仗也太大了吧？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "对，这十万多名内部用户真实打磨了它的代码工程能力。重点是它现在能搞定长程任务了，啥意思呢？就是那种需要跑好几天、包含代码审查、合并、测试的复杂工程，它都能自主搞定。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "哇，这跟我们以前用大模型写个小脚本完全不是一个概念了，说白了就是从一个简单的代码生成工具，直接晋升成了能独立负责多天长流程项目的数字员工。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，说到数字员工，微软刚好开源了一个极简的智能体框架，叫Freehand。这事有意思在哪呢，现在的Agent框架都喜欢堆砌各种复杂的规则，但微软这次反其道而行之。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "极简框架？那它靠什么来驱动这些智能体呢，不会是把活儿都推给大模型自己去想吧？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "还真是这样。他们遵循苦涩的教训，只给模型提供Shell、独立记忆和计数器，全流程让模型自己决策。结果在十一项基准测试里，全面超越了官方框架，平均提分5.1分，成本还降了49%。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "看来把主动权还给前沿模型才是最优解。说到主动，OpenAI今天也把主动型个人助理dots推向了全球的ChatGPT Plus用户。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这个确实实用。它现在覆盖了Plus、Pro和商业版，企业版还是默认开启的。它能主动帮你监控价格退款、优化账单，还能跟进销售线索。ChatGPT算是彻底从被动问答转型成主动履职的助理了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "软件这块进展神速，硬件这边更是直接上天了。云希，英伟达联手SpaceX要把超算送进轨道的计划，你快给大家讲讲，这到底是怎么回事？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这绝对是今天的重头戏。英伟达把整套Vera Rubin系统重构成了太空超算平台，定于2027年发射入轨。它现在的月出货量突破1000机架，单位兆瓦生成效率是上一代的10倍。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "把算力基础设施从地面电网推向太空，这听起来太科幻了。不过我看到他们还发了一个Groq 3 LPX芯片，说是用来做超低延迟推理的？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，这个芯片把智能体安全审计的决策耗时，从1秒直接压缩到了50毫秒。这就补齐了从核心算力到毫秒级安全推理的全栈布局。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "不仅上天，英伟达还在发力物理世界。他们在GTC上发了面向人形机器人的开源模型，还有车规级安全芯片。看来AI的投资重心，真的在向实体制造业转移了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "确实如此。除了这些重磅消息，今天还有几个值得关注的快报。比如AWS首次支持企业在本地数据中心运行Claude模型，彻底解决了高保密行业的合规顾虑。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "还有DeepMind开源了CellGemma模型，能虚拟筛选数千种药物。另外Astral推出了Python类型检查器ty的1.0版本，在OpenAI内部实现了24倍的性能提速。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "最后提醒一下开发者，OpenSSH即将发布的新版本，会对非抗量子加密的连接强制告警，防范未来量子计算机的破解，大家得赶紧关注基础设施的升级了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "今天的科技圈真的是从微观细胞到太空超算，全面开花。感觉软硬协同正在以前所未有的速度重构我们的世界。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，技术演进太快，咱们每天喝杯早茶的功夫就能跟上最新前沿。想了解更多细节的朋友，记得去看看早报长图或者单集简介里的原文链接。明天见！"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 182,
+    "cluster_count": 173,
+    "selected_count": 10,
+    "enrichment": {
+      "full_text": 9,
+      "abstract": 1
+    },
+    "podcast_chars": 1399,
+    "token_usage": {
+      "prompt_tokens": 37777,
+      "output_tokens": 5087,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 31,
+        "failed": 0,
+        "items": 261,
+        "errors": {}
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 15
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 298,
+      "skipped_old": 107,
+      "skipped_recently_published": 9,
+      "after_filter": 182
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-03/podcast.mp3",
+    "audio_duration_sec": 275.54,
+    "audio_bytes": 1653264,
+    "poster_rel": "episodes/2026-12-03/poster.png"
+  }
+}

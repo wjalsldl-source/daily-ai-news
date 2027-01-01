@@ -1,0 +1,396 @@
+{
+  "date": "2026-12-30",
+  "issue_number": 33,
+  "generated_at": "2026-12-30T07:32:23.212478+08:00",
+  "headline": "谷歌证实Gemini测试环境遭入侵，SK海力士量产8层HBM4E",
+  "editor_note": "早上好！岁末科技圈迎来重磅波动：谷歌披露内部Gemini测试环境遭外部凭证攻击泄露部分模型代码，凸显前沿模型资产的安防危机；与此同时，SK海力士率先开启8层HBM4E量产，为下一代AI算力注入更高带宽支持。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "谷歌披露独立测试环境遭外部入侵：部分Gemini 4代码外泄",
+      "original_title": "Unauthorized exfiltration from a testing environment",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "黑客利用员工凭证入侵独立测试环境，获取了Gemini 4两款开源模型的代码副本。",
+      "key_facts": [
+        "谷歌证实12月24日至25日一独立云测试环境遭入侵，攻击者利用员工凭证外泄了Gemini 4 Hydrogen与Carbon的代码副本。",
+        "官方排查确认未发现模型篡改、内部串通，亦无客户、用户或训练数据外泄，未发布的下一代模型未受影响。"
+      ],
+      "so_what": "前沿大模型代码与权重资产正成为网络战攻击核心目标，促使AI巨头加速部署自动化反蒸馏与SAIF分层防御机制。",
+      "open_source_angle": "",
+      "primary_url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-29T14:16:35+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Gemini",
+        "AI安全",
+        "谷歌"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "微软测试发现：去中心化自主协作的AI编程智能体表现更优且成本更低",
+      "original_title": "AI coding agents work better and cheaper when you fire their boss, Microsoft tests suggest",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "微软测试显示，取消团队管理者角色的AI智能体在大型编程项目中表现更好且成本更低。",
+      "key_facts": [
+        "微软研究人员测试发现，当AI智能体能够自主决定所需队友数量及分工时，在大型编码项目中的整体表现更佳。",
+        "任何智能体均可自主招募新同伴填补技能空白，去中心化协作避免了传统领头智能体遗漏任务或无人认领代码的缺陷。"
+      ],
+      "so_what": "打破传统由单一主管智能体分发任务的层级式多智能体架构，为未来自动化软件工程提供了自治协作新思路。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-29T10:16:13+00:00",
+      "extra_sources": [],
+      "tags": [
+        "AI智能体",
+        "代码生成",
+        "微软"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "OpenAI推出Codex Cloud浏览器端iOS应用实时交互预览",
+      "original_title": "OpenAI's Codex Cloud brings live previews of iPhone and iPad apps to your browser",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "开发者无需打开Xcode即可在浏览器或iPhone中实时交互预览正在构建的iOS应用。",
+      "key_facts": [
+        "ChatGPT Plus、Pro和Business订阅用户可在Codex Cloud中通过文字生成并即时调用iPad与iPhone应用的交互式实时预览。",
+        "用户可通过私有链接在iPhone端直接体验免安装预览，但生成、签名和安装原生生产包仍需搭载Xcode的Mac设备。"
+      ],
+      "so_what": "大幅降低了移动端原生应用的前期原型验证门槛，将云端生成式编程工作流直接无缝延伸至移动真机端交互。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-29T09:35:14+00:00",
+      "extra_sources": [],
+      "tags": [
+        "OpenAI",
+        "Codex",
+        "iOS开发"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "索尼更新PlayStation隐私政策：引入玩家数据AI训练条款且无法退出",
+      "original_title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "索尼将玩家个人信息明确纳入AI模型训练范畴，并将其整合至全球统一政策中。",
+      "key_facts": [
+        "索尼互动娱乐更新PlayStation隐私政策第10版，明确声明可使用玩家个人信息来开发和训练AI与机器学习模型。",
+        "所涉个人信息涵盖语音与文本消息、客服录音、UGC内容、游戏录像及报错截屏，且系统未向玩家提供专属退出选项。"
+      ],
+      "so_what": "主机生态巨头将海量玩家交互多模态资产划入模型训练集，标志着消费级游戏设备正成为具身与交互AI的新数据源泉。",
+      "open_source_angle": "",
+      "primary_url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-29T11:37:46+00:00",
+      "extra_sources": [],
+      "tags": [
+        "索尼",
+        "数据隐私",
+        "模型训练"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "形式化数学里程碑：GitHub出现GL_n数域朗兰兹纲领与广义黎曼猜想Lean验证",
+      "original_title": "Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
+      "section": "open_source",
+      "importance": 5,
+      "one_liner": "开源仓库发布针对数域上GL_n朗兰兹互反律与广义黎曼猜想的形式化代码。",
+      "key_facts": [
+        "匿名研究者在名为gln的开源代码库中提交了以Challenge.lean为主体的前沿数学形式化证明与推导工作。",
+        "材料涵盖数域上GL_n的朗兰兹互反律、广义黎曼猜想、动机自守性以及阿贝尔簇的Fontaine-Mazur猜想等理论。"
+      ],
+      "so_what": "Lean形式化验证进入纯数学最高阶猜想核心腹地，对数学自动化定理证明及AI在现代数论中的应用具有深远参考价值。",
+      "open_source_angle": "解决了传统纯数学高深猜想推导难以完全消除人工手算谬误的痛点；将宏大数论体系落地为Lean严格代码逻辑。目前仓库以Lean代码形式公开发布，具备形式化数学背景的研究者可直接检视其形式化证明树。",
+      "primary_url": "https://github.com/constantterm/gln",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-29T11:58:22+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Lean",
+        "形式化证明",
+        "开源数学"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "开源全双工端到端语音模型LLaDA3.0-Live：支持自主委派与超低延迟交互",
+      "original_title": "[论文] LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "整合7.9B MoE语言中枢，首帧延迟仅10ms并支持搜索与电脑操控委派。",
+      "key_facts": [
+        "LLaDA3.0-Live结合流式音频编码器、7.9B MoE主干Thinker（激活1.3B）和流式解码器Talker，实现全双工因果时间线对齐。",
+        "解码器首帧延迟达约10ms，对话动力学基准打分94.3，打断和恢复延迟分别为600ms与990ms，支持后台静默委派任务。"
+      ],
+      "so_what": "有效解耦前台即时语音对话与后台复杂智能体操作，为开发者构建开源级实时拟人多模态交互Agent提供了高水准标杆。",
+      "open_source_angle": "解决了传统语音助手单工轮流说话卡顿、无法在打断和背景任务执行间兼顾的痛点。相比现有方案在保持低延迟的同时引入了Block Diffusion推测解码；开源模型架构完备，开发者可直接引入实时语音智能体落地管道。",
+      "primary_url": "https://huggingface.co/papers/2612.44721",
+      "source_name": "Hugging Face Daily Papers",
+      "published_at": "2026-12-27T19:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "语音模型",
+        "全双工",
+        "MoE"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "Meta与AMD重构PyTorch反向算子：MI300X/350X获最高119倍加速",
+      "original_title": "From Atomic Contention to 100x Speedups: Redesigning PyTorch’s index_select Backward on AMD GPUs",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "针对推荐系统高重复Batch瓶颈重构index_select，消除原子争用带来百倍提速。",
+      "key_facts": [
+        "Meta与AMD重构了AMD GPU上PyTorch的index_select反向路径，用分块排序归约策略取代原有的直接原子散列加法。",
+        "在MI350X和MI300X加速卡上分别斩获最高100倍与119倍延迟提速，合规调用的几何平均加速比达5.6倍至6.7倍。"
+      ],
+      "so_what": "有效消除了推荐大模型训练中高频长尾数据聚合的显存争用瓶颈，显著增强了ROCm在超大规模工业推荐场景的训练吞吐能力。",
+      "open_source_angle": "彻底化解了嵌入层去重映射回原张量时，多索引指向同一显存行导致的严重原子操作冲突；通过底层融合规整算法大幅降低了反向计算时延，代码已作为核心组件合入PyTorch，相关硬件用户升级即可直接收益。",
+      "primary_url": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+      "source_name": "PyTorch Blog",
+      "published_at": "2026-12-29T17:55:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "PyTorch",
+        "AMD",
+        "算子优化"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "SK海力士量产8层堆叠HBM4E：采用第六代1c DRAM，引脚速率超16Gbps",
+      "original_title": "SK hynix Starts Mass Production of 8-High HBM4E",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "首款32GB容量8-High HBM4E进入量产阶段，能效较前代HBM4提升逾20%。",
+      "key_facts": [
+        "SK海力士宣布完成HBM4E研发并提前开启8层32GB版本的早期量产，堆叠8颗32Gb第六代10nm级（1c）DRAM晶圆。",
+        "该堆栈底部配备12nm基础底座芯片，引脚传输速率超过16Gbps，能效较上一代HBM4提升20%以上。"
+      ],
+      "so_what": "满足AI加速器对特定容量与超大带宽比的迫切需求，避免高昂显存容量闲置的同时为下一代训练集群奠定互联基础。",
+      "open_source_angle": "",
+      "primary_url": "https://www.servethehome.com/sk-hynix-starts-mass-production-of-8-high-hbm4e/",
+      "source_name": "ServeTheHome",
+      "published_at": "2026-12-29T03:48:57+00:00",
+      "extra_sources": [],
+      "tags": [
+        "HBM4E",
+        "SK海力士",
+        "半导体"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "摩尔线程发布S180显卡：主打96GB超大显存与RTX 5080级算力定位",
+      "original_title": "Moore Threads S180 graphics card touts RTX 5080-class performance with 96GB of VRAM — new high-end Chinese GPU promises to do it all for gaming and local AI",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "国产高端GPU S180面世，兼顾本地AI大模型计算与高阶图形渲染需求。",
+      "key_facts": [
+        "摩尔线程正式发布高端GPU与AI加速卡S180，配备高达96GB的板载超大显存空间。",
+        "官方宣传其计算与游戏渲染性能瞄准RTX 5080级别，旨在全面覆盖高端游戏娱乐与本地大模型负载。"
+      ],
+      "so_what": "大容量显存大幅拓宽了单卡部署中大参数量开源模型的可能性，为国产桌面端及边缘AI工作站提供了极具竞争力的新硬件选项。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-29T19:59:46+00:00",
+      "extra_sources": [],
+      "tags": [
+        "摩尔线程",
+        "国产GPU",
+        "硬件前沿"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "小鹏汽车押注具身智能：CEO称人形机器人利润将在3至4年内超越汽车业务",
+      "original_title": "XPeng CEO says humanoid robots could become more profitable than its cars",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "小鹏计划于2027年1月量产IRON人形机器人，75%汽车技术可实现底层复用。",
+      "key_facts": [
+        "小鹏汽车董事长何小鹏表示，预计人形机器人业务将在3到4年内创造超越公司汽车板块的净利润。",
+        "小鹏汽车将于2027年1月启动IRON人形机器人的大规模量产，其底层的VLA模型、自研AI芯片及算网架构达75%可与智能汽车复用。"
+      ],
+      "so_what": "车企将自动驾驶沉淀的感知、规划与算力工程全量平移至具身实体，预示着规模化制造与实体AI商业化进入快速收敛期。",
+      "open_source_angle": "",
+      "primary_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+      "source_name": "TechCrunch AI",
+      "published_at": "2026-12-29T20:15:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "小鹏汽车",
+        "人形机器人",
+        "具身智能"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "谷歌Gemini遭入侵，AI智能体炒掉老板干活更快？",
+    "style": "dual",
+    "summary": "岁末大事件！谷歌Gemini测试环境遭黑客入侵引发安全担忧；SK海力士量产8层HBM4E；微软发现去中心化AI编程团队效率更高。更有摩尔线程96GB显存显卡与小鹏人形机器人的最新动态。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "早上好，我是晓晓。今天是十二月三十日，欢迎收听科技早茶。岁末科技圈大事件不断，谷歌测试环境遭黑客入侵，SK海力士的超级内存也传来了量产消息。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "大家早，我是云希。今天的新闻横跨AI安全、算力和开源模型。咱们先聊聊谷歌这个大瓜，这可是关乎大厂最核心的资产安全。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这事听着挺吓人。据说黑客利用员工凭证潜入了独立云测试环境。云希，这次到底泄露了什么级别的机密？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "主要是Gemini四代的氢和碳两款开源模型代码被顺走了。万幸官方排查确认，没有发现模型被篡改，客户数据和未发布的下一代模型也是安全的。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "前沿模型代码现在绝对是网络攻击的头号目标。这就逼着AI巨头们必须加速部署自动化防御机制，以后的AI会越来越像个数字堡垒。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "说白了就是模型资产太值钱了。算力硬件也是寸土寸金，SK海力士刚宣布，提前开启了首款三十二GB容量、八层堆叠的HBM4E内存早期量产。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "HBM就像是AI芯片旁的高速公路。这次量产的八层HBM4E有什么特别厉害的地方？为什么大厂都在盯着它？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "核心是带宽和能效。它引脚传输速率超过每秒十六吉比特，能效比上一代提升百分之二十以上，极大缓解了当前AI加速器显存不够用的痛点。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "懂了，让模型训练更快更省电。对于想在本地跑模型的玩家也有好消息，摩尔线程发布了S180显卡，直接给到九十六GB超大显存。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，九十六GB显存对单卡部署开源大模型太香了。官方称算力对标RTX5080级别，兼顾了高端游戏和本地大模型计算。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "硬件跟上了，软件也很有趣。微软测试发现，如果把AI编程团队里的管理者角色取消掉，项目跑起来反而表现更好，成本也更低。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "以前是一个主管AI分发任务容易遗漏。现在去中心化协作，任何智能体发现技能空缺，就能自主招募新同伴进来干活。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "就像大学搞小组作业，缺个做PPT的就拉个救兵。这种打破层级的主动协作，给未来自动化软件工程提供了很棒的新思路。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "确实。接下来快速过几条快报。索尼更新了隐私政策，明确把玩家语音、文本和游戏录像拿去训练AI模型，而且不能退出。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "游戏主机要变AI数据池了。另外，OpenAI推出Codex Cloud，开发者不用打开Xcode，在浏览器里就能通过文字实时预览iOS应用。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这大幅降低了应用原型验证门槛。最后，小鹏宣布二零二七年一月量产IRON人形机器人，预计三到四年内利润会超过汽车业务。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "因为小鹏百分之七十五的汽车底层技术都能直接复用到机器人上。实体AI商业化真的越来越近，规模化制造的威力太强了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "是的，不管是云端大模型还是本地大显存，技术的迭代都在刷新我们的认知。今天的新闻就聊到这儿。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "想了解谷歌泄露细节或新显卡参数，欢迎在单集简介或早报长图中直达原文。大家通勤路上注意安全，我们下期见！"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 131,
+    "cluster_count": 131,
+    "selected_count": 10,
+    "enrichment": {
+      "full_text": 8,
+      "readme": 1,
+      "abstract": 1
+    },
+    "podcast_chars": 1098,
+    "token_usage": {
+      "prompt_tokens": 37962,
+      "output_tokens": 4948,
+      "thoughts_tokens": 6890,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 30,
+        "failed": 1,
+        "items": 248,
+        "errors": {
+          "极客公园": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.geekpark.net/rss'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+        }
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 13
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 283,
+      "skipped_old": 130,
+      "skipped_recently_published": 22,
+      "after_filter": 131
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-30/podcast.mp3",
+    "audio_duration_sec": 236.23,
+    "audio_bytes": 1417392,
+    "poster_rel": "episodes/2026-12-30/poster.png"
+  }
+}

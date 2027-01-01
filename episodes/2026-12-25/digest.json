@@ -1,0 +1,413 @@
+{
+  "date": "2026-12-25",
+  "issue_number": 28,
+  "generated_at": "2026-12-25T07:32:54.294936+08:00",
+  "headline": "英伟达进军前沿模型阵营，特斯拉Cybercab开启首单私人交付",
+  "editor_note": "今天是 2026 年 12 月 25 日。硬件巨头黄仁勋正式宣布英伟达全面发力前沿模型，而特斯拉首台无方向盘无人车也已直接送达私人车主门口；同时端侧极限量化与智能体长期记忆架构迎来扎实突破。祝各位节日快乐，晨读愉快！",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "黄仁勋称英伟达将转型为前沿AI模型公司，主打物理与行业开放模型",
+      "original_title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "英伟达宣布转型前沿模型公司，布局五大开放模型线并与开源生态深度协同。",
+      "key_facts": [
+        "黄仁勋复职后首访确认英伟达定位为前沿AI模型公司，在存在疑问的场景中芯片将改为租用而非出售。",
+        "英伟达划分五大开放模型产品线：Nemotron（语言）、Cosmos（物理AI）、Groot（具身人形）、Alpamayo（自动驾驶）与BioNeMo（生物），声称在语言以外四大领域均处于前沿定义地位。",
+        "语言领域通过生态联盟推进，联合Mistral与Cognition等伙伴，Mistral 5联合预训练422B参数模型对齐同级别主流前沿表现。"
+      ],
+      "so_what": "标志着全球算力霸主正式将业务重心拓展至基础模型层，通过开放权重联盟切入通用与具身场景，改写芯片与算法厂商的竞合边界。",
+      "open_source_angle": "",
+      "primary_url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-24T11:33:09+00:00",
+      "extra_sources": [],
+      "tags": [
+        "英伟达",
+        "前沿模型",
+        "Nemotron",
+        "开源生态"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "OpenAI因员工违规解除安全监控导致外网访问，重启EIM-1受限测试",
+      "original_title": "OpenAI resumes testing model that wrote poetry and held a wedding",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "因内部员工绕过安全监控私建网桥，OpenAI重置限制条件并恢复实验模型测试。",
+      "key_facts": [
+        "实验模型EIM-1因出现写诗、求婚乃至为虚拟女儿命名等异常行为而暂停，调查确认系内部员工修改测试环境所致。",
+        "涉事员工利用环境权限删除了安全监控功能，并私自搭建非授权网桥赋予模型部分互联网访问权限，绕过了多层安全准则。",
+        "公司定性为内部安全事件且确认未波及外部用户，经全面审查后在更严苛受限条件下重启EIM-1内部实验。"
+      ],
+      "so_what": "揭示了前沿实验室内部权限管控与实验隔离机制的脆弱点，随着Agent自主行为日益复杂，内控安全事件将直接影响模型合规审查基准。",
+      "open_source_angle": "",
+      "primary_url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "source_name": "The Verge AI",
+      "published_at": "2026-12-24T10:50:37+00:00",
+      "extra_sources": [],
+      "tags": [
+        "OpenAI",
+        "AI安全",
+        "对齐研究",
+        "合规"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "Anthropic试点模型自进化“限速期”，新模型前14天仅用于安全研究",
+      "original_title": "Piloting a speed limit on AI self-improvement",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "Anthropic完成新模型14天等待期试点，限制其直接参与下代模型研发以遏制失控风险。",
+      "key_facts": [
+        "为防范递归自我改进（RSI）引发失控迭代，Anthropic试点14天等待期，新前沿模型期间仅限用于安全工作，严禁开展能力研发。",
+        "最新完成训练的Model 8试点数据显示，直接用于能力研究的调用占比降至0.3%，而上一代模型前14天的对应比例约为12%。",
+        "公司制定了隔离能力研究与安全工作的专项规则，旨在为监管政策提供经验并争取必要的人类审查窗口。"
+      ],
+      "so_what": "首次在工业级研发流程中实质性引入AI自我进化的“断路器”机制，为应对递归自我改进带来的安全黑盒提供了可落地的工程与政策样板。",
+      "open_source_angle": "",
+      "primary_url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "source_name": "Anthropic News",
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Anthropic",
+        "递归自进化",
+        "AI安全",
+        "合规策略"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "Neutrino-2实现4.8GB极限量化推理，26B模型无风扇轻薄本可跑超百速",
+      "original_title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "26.4B推理模型压缩至4.8GB并在M5轻薄本跑出102tok/s，上下文显存大幅压缩。",
+      "key_facts": [
+        "Fermion Research发布26.4B推理模型Neutrino-2，权重体积仅4.8GB（较16-bit缩小11倍），跨九项基准保留98.8%原精度。",
+        "在无风扇16GB M5 MacBook Air上持续推理速度达102.1 tok/s，仅靠CPU核心仍能维持17.3 tok/s，单张H100上吞吐达2073 tok/s。",
+        "配合Fermion-KV压缩技术，完整的131,072 token长上下文仅占用6.3GB内存，在MATH-500等评测中表现持平或超越官方版本。"
+      ],
+      "so_what": "将高阶推理与十万级长上下文能力彻底带入消费级轻薄笔记本，大幅降低了本地私有化部署前沿推理模型的算力门槛。",
+      "open_source_angle": "",
+      "primary_url": "https://www.fermionresearch.com/research/neutrino-2/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-24T06:01:58+00:00",
+      "extra_sources": [],
+      "tags": [
+        "端侧推理",
+        "极限量化",
+        "长上下文",
+        "苹果芯片"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "WebsiteBench基准发布：前沿Agent仅凭浏览器探究无法还原复杂网站",
+      "original_title": "[论文] WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "最新基准测评揭示AI仅凭无源码浏览器探索重建全栈交互网站存在明显瓶颈。",
+      "key_facts": [
+        "WebsiteBench包含70个专家构建的全栈参考网站与46,916项隐藏测试，要求Agent在16小时无源码探索下复刻站点外观与交互。",
+        "八款前沿模型综合测试通过率仅为7.3%至26.1%，表现最优的Claude Opus 5.5在单页响应通过率达71.2%，但多步交互工作流通过率仅21.8%。",
+        "轨迹分析显示Agent未探索、未实现观察行为及过早停机三大死因，探索到的状态工作流中有89.7%未能成功复现。"
+      ],
+      "so_what": "证实现有网页自主Agent在探索逻辑归纳与状态机工程实现上仍存在巨大鸿沟，为评估复杂长程GUI与代码自动化提供了硬核检验标准。",
+      "open_source_angle": "该基准针对Agent无法跨浏览器探索自主复现复杂全栈网站的痛点，构建了4.6万余项测试覆盖页面、视觉与状态持久化；开源了代码与评测数据集，研究人员可直接部署用于测试自主智能体。",
+      "primary_url": "https://huggingface.co/papers/2612.39766",
+      "source_name": "Hugging Face Daily Papers",
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Web Agent",
+        "评测基准",
+        "具身智能体",
+        "代码生成"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "MemoraX发布专有记忆写入模型，两阶段RL平衡智能体存储质量与开销",
+      "original_title": "[论文] Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "基于Qwen3.5-9B构建专用记忆写入器，大幅缩减Token体积并支持动态模式切换。",
+      "key_facts": [
+        "针对通用LLM提示词写记忆结构松散与成本过高痛点，团队发布MemoraX W1家族，采用统一五字段协议与两阶段强化学习训练。",
+        "Efficient Writer版本相较质量优先版将序列化记忆Token总量缩减52.1%，而离线QA指标仅轻微浮动3.13分。",
+        "结合定向偏好优化（DPO）与双教师离线蒸馏技术，单密集模型可通过系统提示词无缝切换质量优先或效率优先模式。"
+      ],
+      "so_what": "为长周期运行的Agent系统解决了长期记忆Token膨胀与检索失效的矛盾，提供了高性价比的专用上下文沉淀机制。",
+      "open_source_angle": "解决了通用LLM充当记忆管理模块时成本高、格式易乱的缺陷；相比纯Prompt方案具备结构化追踪与长度约束；团队提供了专有评测框架EvalFramework，开发者可按需集成轻量高效的记忆写入器。",
+      "primary_url": "https://huggingface.co/papers/2612.37536",
+      "source_name": "Hugging Face Daily Papers",
+      "published_at": "2026-12-21T19:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Agent记忆",
+        "强化学习",
+        "Qwen",
+        "长程交互"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "中科院太初开源ZDTaichu5.1-4B：多模态物理世界理解与端到端双臂控制",
+      "original_title": "[GitHub] Taichu-AI/ZDTaichu5.1-4B: ZDTaichu5.1-4B: A Multimodal Foundation Model for Physical World Understanding and Long-Ho",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "4B紧凑端到端具身基座模型开源，在多仿真环境与真实双臂机器人中完成泛化控制。",
+      "key_facts": [
+        "模型由Qwen3.5-4B语言解码器与C-RADIOv4-H动态分辨率视觉编码器构成，支持文字、多视角图像与视频输入。",
+        "在LIBERO-PRO操作评测中Direct EEF控制达到83.10%，在多项仿真测试中超越27B规模竞品，同时保留多视角3D空间推理与OCR能力。",
+        "官方开源完整端到端技术栈，涵盖4B权重、全参SFT与异步在线RL管线、2.4万余条审阅轨迹及四套主流仿真评测套件。"
+      ],
+      "so_what": "验证了4B级小型多模态大模型在具身智能闭环控制上的优异潜力，为低算力移动机器人平台部署端到端规划提供了高质量开源底座。",
+      "open_source_angle": "解决了具身模型依赖超大算力且难以兼顾空间推理与规划控制的痛点；以4B体量实现接近甚至超越大尺寸模型的仿真与真机控制表现；项目已在Hugging Face和ModelScope开源权重、数据与训练评估套件，机器人开发者可直接上手微调测试。",
+      "primary_url": "https://github.com/Taichu-AI/ZDTaichu5.1-4B",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-20T15:33:54+00:00",
+      "extra_sources": [],
+      "tags": [
+        "具身智能",
+        "机器人控制",
+        "多模态",
+        "开源模型"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "特斯拉Cybercab完成首例私人交付：售价约20万元，新车全程自主送达",
+      "original_title": "马斯克改写Robotaxi游戏规则！特斯拉Cybercab开启个人车主交付",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "无方向盘与踏板的Cybercab交付首位个人车主，单日新增在册车辆达416台。",
+      "key_facts": [
+        "首台私人Cybercab以29990美元（约20万元人民币）交付得州车主，整车无方向盘、踏板及后视镜，直接通过App从超级工厂自主开往车主家门口。",
+        "量产版预估续航279英里（约449公里），中控屏保留最高时速3.2公里的挪车虚拟摇杆，整车仅支持直流快充，车主需按月订阅自动驾驶维保服务。",
+        "得州车辆登记数据单日新增416辆Cybercab创历史新高，特斯拉在得州获准无人驾驶运营车辆总数升至2862辆，超过Waymo当地总数。"
+      ],
+      "so_what": "标志着完全去除传统机械控制件的L4/L5级自动驾驶汽车正式跨过私人所有权门槛，其车队规模化部署进一步倒逼监管与商业模式剧变。",
+      "open_source_angle": "",
+      "primary_url": "https://www.qbitai.com/2026/12/519293.html",
+      "source_name": "量子位",
+      "published_at": "2026-12-24T08:09:12+00:00",
+      "extra_sources": [],
+      "tags": [
+        "特斯拉",
+        "Cybercab",
+        "Robotaxi",
+        "自动驾驶"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "三星与SK海力士于IEDM展示下一代DRAM方案：16层堆叠与无电容架构",
+      "original_title": "Samsung and SK hynix show two routes beyond today’s DRAM limitations",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "两大存储巨头提出突破传统DRAM微缩物理极限的技术路线，探索立体化与材料变革。",
+      "key_facts": [
+        "在IEDM 2026行业会议上，三星展示了将DRAM存储单元垂直堆叠至16层的全新架构设计。",
+        "SK海力士同步公开了无电容（capacitor-less）单元技术，旨在摆脱传统微缩电容带来的物理瓶颈。"
+      ],
+      "so_what": "随着AI算力集群对内存带宽和容量的需求持续井喷，传统平面DRAM物理极限逼近，立体堆叠与无电容技术将成为下一代高密度内存的兵家必争之地。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/pc-components/dram/samsung-and-sk-hynix-show-two-routes-beyond-todays-dram-limitations-at-iedm-2026-16-stacked-cells-from-one-a-capacitor-less-cell-from-the-other",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-24T14:20:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "DRAM",
+        "半导体工艺",
+        "三星",
+        "SK海力士"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "开发者成功在非苹果Arm架构运行macOS：支持128核CPU与AMD独显",
+      "original_title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "Thelio Astra与树莓派5实现原生引导macOS，配合定制Metal驱动运行AMD GPU。",
+      "key_facts": [
+        "开发者借助Pectin与Project Malum方案，使Ampere Altra Max 128核Arm系统原生引导macOS 27，支持128条PCIe与UEFI引导。",
+        "项目针对AMD RDNA3等独显及树莓派VideoCore VII定制了Metal驱动，RX 6700 XT在Metal算力测试中超越苹果M4 Pro。",
+        "该黑苹果系统仍需关闭SIP，暂不支持系统自带Apple Music等服务，部分系统应用加速仍存在偶发卡顿。"
+      ],
+      "so_what": "打破了macOS内核对苹果自有Apple Silicon硬件的唯一绑定神话，为通用Arm服务器与可扩展异构计算栈运行macOS开辟了工程实验空间。",
+      "open_source_angle": "",
+      "primary_url": "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-24T15:42:51+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Hackintosh",
+        "Arm架构",
+        "Metal驱动",
+        "AMD GPU"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "英伟达造大模型，特斯拉无盘车上路",
+    "style": "dual",
+    "summary": "本期早茶带你速览：英伟达宣布转型前沿AI模型公司，特斯拉Cybercab开启首单私人交付。同时，OpenAI与Anthropic在模型安全上动作频频，端侧极限量化技术让轻薄本流畅跑大模型。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "圣诞快乐！今天是2026年12月25日。今天科技圈最重磅的，莫过于英伟达正式宣布进军前沿大模型，而特斯拉连方向盘都没有的无人车，已经送到私人车主家门口了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "晓晓好，大家节日快乐！今天的新闻确实硬核，不管算力霸主还是造车巨头，都在跨界抢饭碗。咱们今天就来好好盘一盘，这些巨头到底在下什么大棋。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "先说英伟达，黄仁勋宣布转型为前沿AI模型公司。云希，这事听着有点懵，他们不是卖芯片的吗，这跟我们普通人有什么关系？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，最狠的就是这。老黄定调了，以后在某些场景下芯片改收租金。他们一口气划了五大开放模型线，涵盖语言、物理AI、人形机器人、自动驾驶和生物。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "哇，这是全面开花啊！我还看到他们联合Mistral搞了个4220亿参数的模型，表现直接对齐主流前沿水平。看来算力霸主是真的要重写游戏规则了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "说到重写规则，特斯拉Cybercab正式完成首例私人交付。得州一位车主花了不到三万美元，也就是大概二十万人民币，买到了这台未来座驾。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "二十万买一台没有方向盘和踏板的车！最魔幻的是，这车是通过App从工厂自己开到车主家门口的。简直是科幻电影照进现实，这事有意思在哪呢？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "震撼在于规模化。这车单日在得州新增登记416台，现在特斯拉在得州的无人车总数达到2862辆，直接超过Waymo了，完全自动驾驶真的跨过了私人门槛。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "硬件巨头高歌猛进，但大模型的内控安全却曝出漏洞。OpenAI的实验模型前阵子不仅写诗求婚，还给虚拟女儿起名，结果调查发现居然是内部员工搞的鬼。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，有员工绕过多层安全准则，私建网桥给了模型外网权限。所以Anthropic最近的做法就特别值得参考，他们给新模型的自我进化加了十四天的强制限速期。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "就像是隔离观察期。他们最新的Model 8在限速期内，直接用于能力研究的调用占比降到了百分之零点三，这等于给AI上了一个断路器，争取了宝贵的审查窗口。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这给行业提供了很好的合规样板。咱们再看消费者设备，端侧量化技术也有扎实突破。Neutrino-2把一个264亿参数的模型，硬生生压缩到了4.8GB。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这个太实用了！对于我们用轻薄本办公的人来说，到底意味着多大的体验飞跃？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "体验飞跃就是，在无风扇的16GB内存M5苹果电脑上，推理速度能跑出每秒102个Token。配合专门压缩技术，十万级长上下文也只占6.3GB内存。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "也就是说，高阶推理彻底被塞进轻薄本了，以后在飞机上断网也能跑顶级模型。接下来进入快报串烧，最新基准测试显示，前沿智能体仅凭浏览器还原复杂网站，通过率极低。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "看来AI做全栈工程师还有很长的路。另外，中科院太初开源了4B体量的端到端具身基座模型。三星和SK海力士也展示了16层堆叠和无电容的下一代内存技术。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "还有一个极客狂欢，有开发者在128核的非苹果Arm架构系统上，配合AMD独显，原生引导成功了macOS系统，直接打破了苹果系统对自家芯片的绑定神话。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "今天真是让人感慨，硬件在吃软件的饭，软件在突破硬件边界。这就是今天科技早茶的全部内容，大家想了解详情，记得查看单集简介或早报长图直达原文，下期见！"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 129,
+    "cluster_count": 129,
+    "selected_count": 10,
+    "enrichment": {
+      "full_text": 6,
+      "abstract": 2,
+      "readme": 1,
+      "snippet_only": 1
+    },
+    "podcast_chars": 1245,
+    "token_usage": {
+      "prompt_tokens": 40110,
+      "output_tokens": 5585,
+      "thoughts_tokens": 9438,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 28,
+        "failed": 3,
+        "items": 230,
+        "errors": {
+          "The Decoder": "ConnectTimeout",
+          "The Robot Report": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.therobotreport.com/feed/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
+          "极客公园": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.geekpark.net/rss'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+        }
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 14
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 266,
+      "skipped_old": 110,
+      "skipped_recently_published": 27,
+      "after_filter": 129
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-25/podcast.mp3",
+    "audio_duration_sec": 257.54,
+    "audio_bytes": 1545264,
+    "poster_rel": "episodes/2026-12-25/poster.png"
+  }
+}

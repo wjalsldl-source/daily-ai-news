@@ -1,0 +1,457 @@
+{
+  "date": "2026-12-15",
+  "issue_number": 18,
+  "generated_at": "2026-12-15T07:33:17.519040+08:00",
+  "headline": "自主电脑操作迎重大突破：DeepSeek与OpenAI加速Agent竞赛，台积电公布显存跃升路线图",
+  "editor_note": "各位读者早安！今天 AI 领域迎来重磅更新：DeepSeek 推出 V4.1-Flash-1214 强化电脑操作与并行调用，OpenAI 紧接着上线十倍速级桌面操作界面 Skydive；而在底层硬件上，台积电公布了激进的 3D SRAM 与巨型封装演进蓝图。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "DeepSeek 发布 V4.1-Flash-1214：升级并行工具调用并强化电脑操作能力",
+      "original_title": "DeepSeek-v4.1-Flash-1214",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "API 与应用全面上线新模型，强化自主电脑操作与并行工具调用，大幅削减等待耗时。",
+      "key_facts": [
+        "由英伟达 GPU 与昇腾 950DT 联合训练，在 OSWorld V2.1 无网子集达 83.3 分，Terminal Bench 4.1 达 61.1 分。",
+        "借助并行工具调用减少等待返回次数与时间，在总输出长度相近下显著缩短端到端耗时。",
+        "重点强化自主操作电脑能力，支持在 DeepSeek Harness、Claude Code 等框架及对应 CUA 后端调用。"
+      ],
+      "so_what": "该升级在维持原 API 价格与接口不变的前提下提升了复杂任务执行效率，大幅增强了国产算力训练模型在长程桌面 Agent 场景的应用价值。",
+      "open_source_angle": "",
+      "primary_url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-14T12:40:17+00:00",
+      "extra_sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214"
+        },
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/"
+        }
+      ],
+      "tags": [
+        "DeepSeek",
+        "Agent",
+        "Computer Use",
+        "大模型"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "OpenAI 推出全新桌面交互界面 Skydive：支持多模态实时电脑操控",
+      "original_title": "Meet Skydive",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "基于 GPT-6 系列模型，在 macOS 端提供比原能力快 10 倍以上的自主电脑交互。",
+      "key_facts": [
+        "集成于 macOS 版 ChatGPT 桌面客户端，支持通过打字或语音下发指令完成点击、输入及多应用导航。",
+        "速度较现有电脑操控能力提升超 10 倍，并能在屏幕上通过绘图、标注与图层覆盖与用户实时协同。",
+        "率先向欧洲经济区、英国及瑞士以外的 Pro 用户以及全球 Business Premium 用户推送，后续支持 Windows。"
+      ],
+      "so_what": "人机交互正从传统的窗口操作转向以大模型为核心的实时代理执行，标志着桌面操作系统层面的 Agent 助手正式进入商业化提速期。",
+      "open_source_angle": "",
+      "primary_url": "https://openai.com/index/meet-skydive",
+      "source_name": "OpenAI News",
+      "published_at": "2026-12-14T18:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "OpenAI",
+        "Skydive",
+        "Computer Use",
+        "GPT-6"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "谷歌发布全新 Gemini 智能体：支持多模态连续对话与后台主动任务接管",
+      "original_title": "Gemini Agent",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "支持 70 多种语言且移动端免费，可在单次连续对话中自主完成跨应用与跨网页任务。",
+      "key_facts": [
+        "整合多模态能力，用户可通过语音交流、分享摄像头或屏幕内容下发任务，模型可在挂断后于后台自主执行。",
+        "提供基于 Gmail 和日历的主动式早间简报，并在全天主动预警日程冲突、未付账单或紧急邮件。",
+        "覆盖 70 多种语言并在移动端免费提供，支持多任务跨应用跨网页比价、回复邮件与整理日历。"
+      ],
+      "so_what": "个人端 Agent 正在由“单次一问一答”走向“长驻后台主动服务”，彻底重塑移动端个人助理与日常办公的工作流粘性。",
+      "open_source_angle": "",
+      "primary_url": "https://gemini.google/overview/agent/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-14T17:12:31+00:00",
+      "extra_sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/"
+        },
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/"
+        }
+      ],
+      "tags": [
+        "Google",
+        "Gemini",
+        "Agent",
+        "移动端"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "苹果发布 iOS 27.3 等全套系统更新：拓展 Siri 自生应用任务操作",
+      "original_title": "Apple’s iOS 27.3 update expands Siri AI",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "Siri 可在系统原生应用中执行日程管理与撤回等复杂动作，健康与多设备系统同步更新。",
+      "key_facts": [
+        "Siri AI 现可在信息、邮件、音乐、照片及日历等原生应用中执行创建播放列表、定时撤回信息及整理标签页等操作。",
+        "重新设计健康应用，新增展示关键数据的 Insights 标签页及评估“健康年龄”的 Longevity 标签页。",
+        "同步推 iPadOS、macOS 27.3 等，因需优化反馈，Siri 回顾与实时倒带功能未在本次 watchOS 公开版本中随附。"
+      ],
+      "so_what": "苹果在移动端继续推进原生级系统操作能力的深化，将语音助手逐步改造为能深度穿透操作系统应用的系统级代理。",
+      "open_source_angle": "",
+      "primary_url": "https://www.theverge.com/tech/1055610/apple-ios-27-3-update-availability",
+      "source_name": "The Verge AI",
+      "published_at": "2026-12-14T18:32:19+00:00",
+      "extra_sources": [
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/041/823.htm"
+        },
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/041/820.htm"
+        },
+        {
+          "name": "TechCrunch AI",
+          "url": "https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update/"
+        }
+      ],
+      "tags": [
+        "Apple",
+        "iOS",
+        "Siri",
+        "系统更新"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "开源 560B 医疗混合专家模型 LingSante-3.1-flash 发布",
+      "original_title": "[论文] LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "面向复杂医疗诊断与长程交互，总参数 560B 且每 Token 仅激活 25B 参数。",
+      "key_facts": [
+        "采用 MoE 架构，总参数 560B，每个 Token 激活 25B 参数，基于 2.4T Token 的高质量医疗语料等多阶段训练。",
+        "引入探索性多教师同策略蒸馏（E-MOPD），在解决教师监督冲突的同时保留学生的有效替代方案。",
+        "全面开源模型权重，针对临床证据推导、工具调用及可验证的医疗决策长程交互进行对齐与优化。"
+      ],
+      "so_what": "为开源领域带来了具备专业级医学循证与智能体交互能力的超大 MoE 架构基座，降低了医疗行业高门槛垂类大模型的应用门槛。",
+      "open_source_angle": "该模型重点解决通用 LLM 缺乏临床决策执行与严谨证据推导的痛点；相比密集模型在保持大容量的同时每 Token 仅激活 25B 参数；权重已直接开源在 Hugging Face（inclusionAI/LingSante-3.1-flash），开发者可直接拉取部署。",
+      "primary_url": "https://huggingface.co/papers/2612.16318",
+      "source_name": "Hugging Face Daily Papers",
+      "published_at": "2026-12-09T19:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "MoE",
+        "开源模型",
+        "医疗AI",
+        "蒸馏技术"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "亚马逊云科技推出 AWS Greenlight：形式化验证 AI 智能体工具调用策略",
+      "original_title": "亚马逊云科技推出 Greenlight，用于为 AI 智能体生成策略并完成形式化验证",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "采用自动化推理技术生成并校验智能体管控策略，支持在外部网关强行拦截越权操作。",
+      "key_facts": [
+        "使用基于 Cedar 扩展的 Dogwood 语言，支持针对同一会话内历史调用（默认回溯最近 24 小时）的时序条件规则。",
+        "利用自动化推理求解器遍历所有可能的调用序列，排查规则缺口与冲突，返回已验证、未验证或无法确定状态。",
+        "强制拦截逻辑运行于外部网关或本地 Strands Box，即便 Greenlight 服务离线也能维持策略生效。"
+      ],
+      "so_what": "解决了依赖系统提示词约束 Agent 容易被忽略或绕过的安全痛点，为企业将智能体放入真实生产环境提供了形式化逻辑验证方案。",
+      "open_source_angle": "解决了通过 Prompt 防范智能体违规调用极不可靠的问题；相比传统模型内护栏，它在外部网关层借助形式化求解器遍历调用序列进行硬性校验；开发者可作为 Claude Code、Codex 插件或通过 Dogwood CLI 接入。",
+      "primary_url": "https://www.infoq.cn/article/CUUoEbxcVXDQERH7Sewp?utm_source=rss&utm_medium=article",
+      "source_name": "InfoQ 中文",
+      "published_at": "2026-12-14T15:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "AWS",
+        "Agent",
+        "形式化验证",
+        "安全防护"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "IBM Research 提出程序化推理框架 ProgInf：将用户请求编译为自验证程序",
+      "original_title": "Programmatic Inference: Compiling Requests into Self-Verifying Programs",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "结合 LoRA 生成器与开源库 Mellea，将生成要求转换为 Python 代码进行确定性检查与重试。",
+      "key_facts": [
+        "架构由仅使用轻量 LoRA 微调的程序生成器和免训练的基座模型执行器两部分构成。",
+        "基于开源库 Mellea，将提示词中的显式与隐式要求自动转换为 Python 断言逻辑与模型判断检查。",
+        "在检查失败时可在设定的尝试预算内携带错误反馈自动重试，在 Granite 4.1 3B 与 8B 上得到验证。"
+      ],
+      "so_what": "改变了依赖大模型“单次裸答”的不稳定现状，通过确定性编程语言外壳与自动重试机制，大幅提升模型在严格格式与约束任务中的交付达标率。",
+      "open_source_angle": "针对大模型虽理解语义却屡屡忽略字数、排序或计算等硬性规则的通病；利用开源 Python 库 Mellea 将要求编译为带校验和重试的程序，无需重新训练主模型，只需配合 LoRA 即可直接移植到现有推理流程中。",
+      "primary_url": "https://huggingface.co/blog/ibm-research/programmatic-inference",
+      "source_name": "Hugging Face Blog",
+      "published_at": "2026-12-14T21:49:44+00:00",
+      "extra_sources": [],
+      "tags": [
+        "IBM Research",
+        "程序化推理",
+        "开源工具",
+        "自验证"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "台积电规划 2029 年显存带宽跃升路径：采用 3D 堆叠 SRAM 与超大 CoWoS 封装",
+      "original_title": "TSMC targets 830x AI memory bandwidth leap by 2029 with 3D-stacked SRAM",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "公布未来 AI 加速器蓝图，瞄准 830 倍内存带宽提升与超大面积封装架构。",
+      "key_facts": [
+        "技术路线提出通过 3D 堆叠 SRAM 垂直集成内存，目标到 2029 年实现高达 830 倍的 AI 内存带宽跨越。",
+        "依托更大尺寸的 CoWoS 先进封装、先进 HBM 基础裸片，为下一代高性能 AI 加速器扩展带宽潜力。"
+      ],
+      "so_what": "内存带宽一直是限制大模型长上下文与超大吞吐推理的物理瓶颈，该蓝图预示着芯片架构将进一步打破传统的“内存墙”。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/tsmc-targets-830x-ai-memory-bandwidth-leap-by-2029-with-3d-stacked-sram-cowos-roadmap-scales-to-24-hbm5e-stacks-on-massive-interposers-over-12-000-mm2",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-14T15:37:18+00:00",
+      "extra_sources": [],
+      "tags": [
+        "台积电",
+        "半导体",
+        "CoWoS",
+        "3D堆叠"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "泄露图表显示英特尔 Nova Lake 处理器将原生支持 DDR5-8000 内存",
+      "original_title": "Intel Nova Lake CPUs unlock native DDR5-8000, but 32GB kits start at $710",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "下一代桌面平台或支持超高频内存规格，初期高频内存套件价格可能超越旗舰 CPU。",
+      "key_facts": [
+        "泄露的主板架构示意图表明英特尔下一代 Nova Lake 桌面处理器将原生支持 DDR5-8000。",
+        "由于高频内存规格初期门槛极高，高频内存套件的售价可能轻易超过旗舰 CPU 自身。"
+      ],
+      "so_what": "消费级桌面平台对超高频内存的原生支持，将推动高频内存产业化加速，但初期的装机总成本也将水涨船高。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/pc-components/cpus/intel-nova-lake-cpus-unlock-native-ddr5-8000-your-ram-could-cost-more-than-the-cpu",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-14T20:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Intel",
+        "Nova Lake",
+        "DDR5",
+        "桌面处理器"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "美国两党提出 SAFE 与 TRACE 法案：强化 AI 开发者严格责任与监管",
+      "original_title": "Bipartisan SAFE and TRACE bills target AI with strict developer liability",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "两项法案拟对 AI 模型实施更严格的监管措施，重点聚焦开发者法律责任归属。",
+      "key_facts": [
+        "美国两党分别提出 SAFE AI 法案与 TRACE 法案，旨在全面收紧对境内人工智能模型的法规监管。",
+        "法案包含多项具有争议性的提案，试图针对模型开发者的法律责任制定更为严格的问责机制。"
+      ],
+      "so_what": "该动向表明针对前沿大模型开发机构与开源权重生态的立法监管压力正持续收紧，合规要求或将深刻影响未来开源模型的分发方式。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/bipartisan-safe-and-trace-bills-target-ai-with-strict-developer-liability-proposals-would-let-the-us-block-open-weight-downloads-and-force-bank-style-id-checks-on-huggingface",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-14T18:23:09+00:00",
+      "extra_sources": [],
+      "tags": [
+        "AI监管",
+        "法律政策",
+        "合规",
+        "开源政策"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "桌面Agent乱斗：DeepSeek对决OpenAI，台积电算力狂飙",
+    "style": "dual",
+    "summary": "本期早茶聚焦自主电脑操作大爆发！DeepSeek与OpenAI开启桌面Agent争夺战，谷歌与苹果移动端智能体深度进化。此外，台积电公布2029年显存跃升蓝图，更有开源医疗大模型与最新监管法案速递。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "各位早安，我是晓晓。今天早茶信息量极大，大模型开始在电脑桌面上疯狂抢地盘，底层硬件也放出了激进的演进路线。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "大家早，我是云希。没错，今天我们要聊 DeepSeek 和 OpenAI 怎么卷自主电脑操作，以及台积电如何计划将显存带宽暴力拉升。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "先从桌面大战说起。DeepSeek 刚发了 V4.1-Flash-1214，紧接着 OpenAI 就端出 Skydive 桌面界面，这是杠上了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "绝对是硬刚。DeepSeek 用英伟达和昇腾 950DT 联合训练，在 OSWorld 2.1 测试拿了 83.3 分。它的并行工具调用大幅缩短了等待时间。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "并且 API 价格没变对吧。那对普通人来说，基于 GPT-6 的 Skydive 感知更强？听说在苹果电脑上操作速度快了十倍。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，Skydive 能在屏幕上画图标注，和你实时协同。不过目前只给欧洲经济区、英国和瑞士以外的 Pro 用户，以及全球企业高级版推送。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "说白了，DeepSeek 在给开发者递底层军刀，而 OpenAI 直接把成品跑车开到了用户的桌面上。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "总结得很到位。这也是明确信号，大模型正从陪聊工具，变成能接管鼠标键盘的数字员工，商业化提速就在眼前。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "手机上的智能体也在进化。谷歌推出全新 Gemini 智能体，能在后台主动接管任务，这跟以前的一问一答完全不同了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这事有意思在哪呢，它长驻后台了。你关掉应用它还能跨网页比价，甚至主动播报日程冲突。移动端免费，支持七十多种语言。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "真正的私人助理啊！相比之下，苹果推送的 iOS 27.3，Siri 终于也能在原生应用里干实事了，比如定时撤回信息。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "苹果路线是深度穿透系统。这次健康应用加了健康年龄评估，但之前画饼的 Siri 回顾和实时倒带功能，公开版还是没上。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "看来苹果主打求稳。不过云希，智能体越来越聪明，算力瓶颈是不是快到了？台积电今天公布的 2029 年蓝图说要把带宽提升 830 倍。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "确实，现在最大瓶颈是内存墙。台积电的核心大招是 3D 堆叠 SRAM 和超大 CoWoS 封装，把平铺的内存立体化，让大模型吞下海量上下文。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "懂了，硬件神经系统得跟上大脑进化。接下来进入快报环节，今天开源圈有个医疗大模型 LingSante-3.1-flash 很亮眼。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "对，总参数五千六百亿，但每次只激活两百五十亿。它重点解决了大模型在临床决策里缺乏严谨证据推导的痛点，门槛大幅降低。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "为了防范智能体乱来，亚马逊和 IBM 也出了新工具，一个是做安全拦截，一个是让代码自己验证自己。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "安全是刚需。亚马逊 Greenlight 在网关层硬拦截越权操作。IBM 则把提示词编译成带重试的 Python 代码，提高执行达标率。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "给脱缰野马套上缰绳。最后还有个装机消息，英特尔下一代 Nova Lake 原生支持 DDR5-8000 内存，不过高频内存可能比 CPU 还贵。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "钱包要出血了。今天不仅看到 AI 接管交互的趋势，也看到监管在收紧，比如美国两党刚提出强化开发者责任的 SAFE 和 TRACE 法案。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "技术狂奔，规则也在建立。今天聊到的论文链接和硬件参数，大家可以直接在单集简介或者早报长图里找到原文直达。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "感谢收听今天的科技早茶，新的一天祝大家工作顺利，代码无虫，我们下期节目再见啦！"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 150,
+    "cluster_count": 142,
+    "selected_count": 10,
+    "enrichment": {
+      "full_text": 6,
+      "abstract": 1,
+      "snippet_only": 2,
+      "rss_summary": 1
+    },
+    "podcast_chars": 1330,
+    "token_usage": {
+      "prompt_tokens": 40279,
+      "output_tokens": 5523,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 31,
+        "failed": 0,
+        "items": 258,
+        "errors": {}
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 11
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 291,
+      "skipped_old": 118,
+      "skipped_recently_published": 23,
+      "after_filter": 150
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-15/podcast.mp3",
+    "audio_duration_sec": 257.21,
+    "audio_bytes": 1543248,
+    "poster_rel": "episodes/2026-12-15/poster.png"
+  }
+}

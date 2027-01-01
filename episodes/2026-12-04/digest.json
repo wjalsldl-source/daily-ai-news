@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-04",
+  "issue_number": 7,
+  "generated_at": "2026-12-04T07:33:40.573559+08:00",
+  "headline": "MiniMax 开源 2.74T 原生多模态 MoE，OpenAI 撤回 Cursor 封禁",
+  "editor_note": "今天是 2026 年 12 月 4 日。开源大模型再度迎来体量与架构的突破，同时商业与具身落地的协同格局也在剧烈演进。愿这份兼具硬核指标与工程视角的早报，为你开启充实高效的一天。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "MiniMax 发布 M4 架构：2.74T 原生多模态 MoE 模型即将开源权重",
+      "original_title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "总参数 2.74T、单 Token 激活 66B 的多模态 MoE 架构即将开源权重并支持 1M 上下文。",
+      "key_facts": [
+        "MiniMax-M4 采用原生多模态 MoE 架构，总参数量达 2.74T，每 Token 激活 66B 参数，支持 1M Token 上下文窗口。",
+        "引入 MiniMax Sparse Attention 2 (MSA2) 与 MFlashKV，运行时 KV 缓存可直落 SSD 而不损耗延迟。",
+        "在国产 Ascend 950DT 加速器上实现超越 GB300 运行部分较小开源模型的吞吐与延迟表现。"
+      ],
+      "so_what": "打破了超万亿参数 MoE 强依赖单一算力与庞大 HBM 的限制，展示了软硬协同优化和异构算力集群落地的可行性。",
+      "open_source_angle": "",
+      "primary_url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-03T15:52:34+00:00",
+      "extra_sources": [],
+      "tags": [
+        "MiniMax",
+        "MoE",
+        "开源权重",
+        "软硬协同"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "OpenAI 撤回切断 Cursor 决定：与 SpaceX 达成新协议保障模型供给",
+      "original_title": "OpenAI reverses Cursor cutoff after new deal with SpaceX",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "OpenAI 逆转此前禁用决策，与 SpaceX 签约维持 Grok Build 中 GPT 访问权。",
+      "key_facts": [
+        "OpenAI 撤回原定于 11 月 12 日起切断对 Cursor 访问的决定，与收购该产品的 SpaceX 达成新协议。",
+        "协议确认 OpenAI 模型将继续保留在更名后的 Grok Build（原 Cursor）中，并扩大对 Astra 模型的接入。",
+        "协议针对模型及输出使用方式设定了更严格的防护保障条款，化解了两家公司长期的法务纠纷摩擦。"
+      ],
+      "so_what": "确保了头部 AI 编程工具主流用户的平稳过渡，也凸显了 OpenAI 在冲刺 IPO 阶段优先保住高价值分发渠道的商业考量。",
+      "open_source_angle": "",
+      "primary_url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/",
+      "source_name": "TechCrunch AI",
+      "published_at": "2026-12-03T02:10:36+00:00",
+      "extra_sources": [
+        {
+          "name": "OSChina 开源中国",
+          "url": "https://www.oschina.net/news/504024/openai-models-stay-grok-build-after-spacex"
+        }
+      ],
+      "tags": [
+        "OpenAI",
+        "SpaceX",
+        "Cursor",
+        "商业合作"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "Google 发布医疗开源模型 MedGemma 2：支持移动设备端侧离线运行",
+      "original_title": "Google releases MedGemma 2 as an open healthcare AI that runs offline on phones and local computers",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "基于 Gemma 4 打造，提供服务器级 26B 与完全端侧离线的 E4B 双版本。",
+      "key_facts": [
+        "MedGemma 2 基于 Gemma 4 开发，涵盖服务器端 26B（每次查询激活 4B）及可在手机平板完全离线运行的 E4B 两个规格。",
+        "在四项基准评测中全面超越 Gemma 4 基线，其中 E4B 在 MedCalc-Bench-Verified 准确率上提升 21.2 个百分点至 59.1%。",
+        "具备病历缺漏检测、电子病历分析、工具调用及医疗计算代码生成能力，但特定场景表现仍落后于 GPT-5.6 Sol 等闭源前沿模型。"
+      ],
+      "so_what": "为受隐私和网络条件严苛限制的医疗现场提供了无需上云的本地推理底座，降低了医疗辅助应用的落地门槛。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/google-releases-medgemma-2-as-an-open-healthcare-ai-that-runs-offline-on-phones-and-local-computers/",
+      "source_name": "The Decoder",
+      "published_at": "2026-12-03T19:21:05+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Google",
+        "MedGemma 2",
+        "医疗AI",
+        "端侧模型"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "Google 推出 AI 协作制作工具 Pillowfort：支持画布交互与 3D 游戏生成",
+      "original_title": "Google has a new game-making tool for ‘co-creation’ with AI",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "由 Gemini 4 驱动的实验性 AI 游戏共创工具，支持在运行画布上直接圈选批注迭代。",
+      "key_facts": [
+        "Pillowfort 由 Gemini 4 模型家族驱动，支持开发者与普通用户协同生成、迭代和发布 2D 与 3D 游戏。",
+        "支持“画布直接修改”模式，可暂停游戏后在屏幕上涂鸦、圈出问题或打点批注，配合对话微调交互逻辑与资产。",
+        "提供 Web 链接试玩、项目 ZIP 导出，并计划在数月内打通直接发布至 Google Playground 的流程。"
+      ],
+      "so_what": "将多模态能力延伸至端到端的软件与游戏原型搭建，改变了纯自然语言 Prompt 的间接生成路径，强化视觉交互反馈。",
+      "open_source_angle": "",
+      "primary_url": "https://www.theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming",
+      "source_name": "The Verge AI",
+      "published_at": "2026-12-03T18:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Google",
+        "Gemini 4",
+        "游戏开发",
+        "人机协同"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "Allen AI 开源 Molmo 3：打通 3D 空间理解与多视角具身接地的视觉语言模型",
+      "original_title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "section": "open_source",
+      "importance": 5,
+      "one_liner": "开放 4B 与 8B 权重及数据，具备深度估计、多视角关联与 3D 空间交互理解能力。",
+      "key_facts": [
+        "Allen AI 开源 Molmo 3 4B 与 8B 模型及训练数据与代码，在保留图文理解的同时引入几何与空间具身推理。",
+        "模型可估算物体距离、表面法线方向，并在不同相机视角间定位同一物理点，甚至识别遮挡点与 3D 边界框。",
+        "在点对深度与表面法线预测上超越 Gemini 4 Argon 及 GPT-6 Astra，在 2D/3D 多视角指向基准上领先参评模型。"
+      ],
+      "so_what": "为开源社区补全了从 2D 语义到 3D 物理空间互动的关键拼图，显著加速机器人规划、AR 和三维重建的开源落地。",
+      "open_source_angle": "解决开源 VLM 缺乏真实空间几何感知的痛点，兼具 3D 边界框预测与多视角遮挡推理，4B/8B 权重与数据已全量开放可直接部署或作为策略底座微调。",
+      "primary_url": "https://huggingface.co/blog/allenai/molmo3",
+      "source_name": "Hugging Face Blog",
+      "published_at": "2026-12-03T15:55:32+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Molmo 3",
+        "VLM",
+        "具身智能",
+        "3D视觉"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "Forma：1.7MB 纯 Rust 无头 3D 建模引擎，为 AI Agent 全面替代 Blender",
+      "original_title": "[GitHub] wrong-nebula/forma: A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling eng",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "专为 AI 设计的轻量级多面体建模内核，冷启动性能大幅提升且原生集成 MCP。",
+      "key_facts": [
+        "用 1.7 MB 本地二进制（0.8 MB WASM）替代 953 MB 的 Blender 运行环境，峰值内存由 223 MB 降至 6~14 MB。",
+        "针对 AI 交互提供 Forma-Pipe 管道语言与语义选择器，模型冷启动评测加 GLB 导出比 bpy 脚本提速 77 至 89 倍。",
+        "原生内置零 GPU 工作室渲染器、确定性装配间隙检查（Lint），并提供仅需 900 Token 的标准 MCP 工具接口。"
+      ],
+      "so_what": "消除了 Agent 调用重型 3D 软件时的崩溃率与超长延迟，让大模型能像编写管道代码一样可靠生成工业级 3D 几何。",
+      "open_source_angle": "解决无头 Blender 占用过大（近 1GB）、Python 脚本容错率低的痛点，以轻量级 WASM/MCP 形式提供严谨的流形布尔运算，开发者现可直接通过 CLI 或 MCP 接入 Agent。",
+      "primary_url": "https://github.com/wrong-nebula/forma",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-03T21:46:56+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Rust",
+        "Forma",
+        "MCP",
+        "3D引擎"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "BasinKV 开源：针对长上下文推理的固定显存稀疏 KV 卸载方案",
+      "original_title": "[GitHub] zellige-ai/basinkv: Bounded-VRAM sparse KV-cache serving for llama.cpp, SGLang, and vLLM V1",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "支持 llama.cpp、SGLang 和 vLLM V1，在有限显存内实现长上下文预取推断。",
+      "key_facts": [
+        "基于 OasisKV 前瞻预取架构，在不重训模型、不改权重的前提下将注意力头显存工作集固定在默认 2,048 Token。",
+        "完整 KV 历史置于 Host 内存或 NVMe，利用前置层计算重叠 PCIe 预取，保持静态显存分配兼容 CUDA graphs。",
+        "针对 llama.cpp、SGLang 与 vLLM V1 提供了对应补丁与插件，支持 int8 主机 KV 缓存与 Quest 稀疏索引。"
+      ],
+      "so_what": "打破了长上下文服务显存线性膨胀的物理限制，让消费级与标准服务器 GPU 高效承载 64K 到 256K 超长推理成为可能。",
+      "open_source_angle": "解决超长上下文暴击显存导致并发骤降的痛点，兼容原有 FlashAttention 算子与推理框架，开发者可直接通过仓库提供的补丁或插件无缝挂载部署。",
+      "primary_url": "https://github.com/zellige-ai/basinkv",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-03T19:22:22+00:00",
+      "extra_sources": [],
+      "tags": [
+        "BasinKV",
+        "vLLM",
+        "SGLang",
+        "KV-Cache"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "美空军测试 Agility 具身人形机器人 Digit：协同无人机巡检军机",
+      "original_title": "U.S. Air Force to test Agility’s Digit humanoid in aircraft inspections",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "Asylon 获空军数百万美元合同，将 Digit 纳入空地一体化智能巡检机队。",
+      "key_facts": [
+        "Asylon Robotics 获得美空军数百万美元 SBIR Direct-to-Phase II 合同，在罗宾斯空军基地展开为期 18 个月的部署测试。",
+        "Digit 5 人形机器人具备最高 50 磅抓举能力，将与 Guardian 无人机和 DroneDog 四足机器人协同完成复杂检修任务。",
+        "项目开发专属智能体 AI 集群管理系统，由单人统筹空地人形全平台，目标将飞机巡检耗时从数周缩短至数小时。"
+      ],
+      "so_what": "标志着商用人形机器人正式从仓储搬运试验跨入国防特种检修领域，为空地异构具身集群协同提供了典型范式。",
+      "open_source_angle": "",
+      "primary_url": "https://www.therobotreport.com/u-s-air-force-to-test-agilitys-digit-humanoid-in-aircraft-inspections/",
+      "source_name": "The Robot Report",
+      "published_at": "2026-12-03T22:58:50+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Digit",
+        "具身智能",
+        "机器人",
+        "国防科技"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "康耐视 5 亿美元全现金完成收购 3D 深度相机厂商 RealSense",
+      "original_title": "RealSense left one big company. Why is it joining another?",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "脱离英特尔独立 17 个月后，已实现盈利的 RealSense 放弃独立上市投向工业视觉巨头。",
+      "key_facts": [
+        "机器视觉巨头 Cognex 完成对 RealSense 约 5 亿美元的全现金收购，后者于 2025 年 7 月刚从英特尔剥离独立。",
+        "RealSense 在 2026 年已实现盈利，原预计年收入超 9000 万美元并计划于 2028 年独立 IPO，最终选择被收购。",
+        "交易将 RealSense 的 3D 感知能力与 Cognex 成熟的工业销售渠道网络直接整合，加速在机器人感知市场的渗透。"
+      ],
+      "so_what": "反映出 3D 视觉硬件初创与独立企业在面对全球分销网络建设与算力生态绑定时，选择与工业巨头深绑的现实考量。",
+      "open_source_angle": "",
+      "primary_url": "https://www.therobotreport.com/realsense-left-one-big-company-why-is-it-joining-another/",
+      "source_name": "The Robot Report",
+      "published_at": "2026-12-02T13:00:33+00:00",
+      "extra_sources": [],
+      "tags": [
+        "RealSense",
+        "Cognex",
+        "机器视觉",
+        "收并购"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "因应 AI 破译风险，Cloudflare 宣布提前至 2027 年全面转向后量子加密",
+      "original_title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "全面普及 Merkle 树证书，抗量子密码迁移时间表由此前的 2029 年提前两年。",
+      "key_facts": [
+        "Cloudflare 宣布加速其“量子飞跃项目”，将全面实现后量子加密（PQC）的目标时间从原定的 2029 年提前至 2027 年。",
+        "目前已有 73% 经由浏览器访问 Cloudflare 的连接应用了后量子加密，后续将推动采用抗量子的 Merkle 树证书（MTC）。",
+        "加速原因除了量子硬件威胁外，还受到 AI 辅助密码分析与近期政府网络安全机构新风险评估的直接推动。"
+      ],
+      "so_what": "全球头部 CDN 网络的激进切换将倒逼整个 Web 生态加快淘汰传统公钥加密，推动基础互联网基建防御范式重构。",
+      "open_source_angle": "",
+      "primary_url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "source_name": "Cloudflare Blog",
+      "published_at": "2026-12-03T12:13:29+00:00",
+      "extra_sources": [
+        {
+          "name": "Tom's Hardware",
+          "url": "https://www.tomshardware.com/tech-industry/cyber-security/cloudflare-accelerates-full-shift-to-post-quantum-encryption-amid-ai-driven-cracking-fears-tls-certificates-to-be-replaced-with-quantum-safe-merkle-tree-certificates-in-2027"
+        }
+      ],
+      "tags": [
+        "Cloudflare",
+        "后量子密码",
+        "网络安全",
+        "加密技术"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "MiniMax开源两万亿模型，OpenAI撤回Cursor封禁",
+    "style": "dual",
+    "summary": "本期早茶带你速览今日硬核科技！MiniMax开源2.74T多模态模型打破算力神话；OpenAI与SpaceX和解保住Cursor访问；更有1.7MB纯Rust三维引擎与端侧医疗大模型重磅登场。",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "早上好，欢迎收听科技早茶，我是晓晓。今天这期绝对醒神，MiniMax搞出了2.74万亿参数的开源多模态模型，OpenAI也上演了撤回封禁的商业大戏。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "大家早，我是云希。今天不仅有大厂神仙打架，开源社区也有各种硬核操作，咱们赶紧开始吧。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "先看最重磅的，MiniMax发布M4架构，总参数量达2.74万亿。云希，这么大的模型居然要开源权重，普通开发者跑得动吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "确实夸张。它是多模态混合专家架构，单次激活只有660亿参数。最厉害的是用了新闪存技术，缓存直落硬盘，在国产Ascend 950加速器上，吞吐表现甚至超过GB300跑小模型。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "说白了就是打破超大模型只能靠顶级算力堆的神话。那再看今天的八卦，OpenAI居然撤回了切断Cursor访问的决定？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "对，之前说11月封禁，现在反转了。因为收购Cursor的SpaceX出面，跟OpenAI达成新协议，不仅保住访问权，还扩大了Astra模型的接入。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "算不算是大佬在商业利益前握手言和？毕竟Cursor改名Grok Build后，对程序员来说，最直接的好处就是饭碗里的模型没丢。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错。协议加了严格的数据防护条款，化解了法务摩擦。OpenAI正冲刺IPO，肯定得优先保住这种高价值分发渠道，用户调用量才是硬道理。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "懂了，商业考量第一。咱们接着看硬核开源，Allen AI开源了Molmo 3视觉语言模型，主打三维空间理解，这在开源圈很少见吧？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "太少见了。它不仅能估算物体距离和表面法线，连遮挡点和3D边界框都能识别，深度预测甚至超过Gemini 4。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "简直是给机器人装上了有空间感的眼睛。权重和数据全量开放，这对做具身智能或AR应用的人来说，绝对大幅降低了落地门槛。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "完全正确。顺着三维话题，今天有个开源项目叫Forma。它是纯Rust写的无头三维引擎，只有1.7兆大小，专门给AI智能体当替代版Blender。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "1.7兆？以前AI调用Blender动不动近千兆还容易崩溃。这体积缩减太猛了，它生成三维模型稳定吗？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "非常稳。模型冷启动加导出提速了70到80多倍，还原生内置MCP接口。大模型以后能像写代码一样，非常可靠地生成工业级三维几何模型了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "看来今天开源社区真是大丰收。接下来进入科技快报串烧。云希，还有哪些不容错过的亮点？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "谷歌发布医疗开源模型MedGemma 2，提供能在手机完全离线运行的版本。解决了医疗现场没网或隐私要求严苛的痛点，准确率还大幅提升。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "离线医疗模型确实让人安心。另外我看开源区有个BasinKV项目，能在有限显存里实现超长上下文推理，算力不够的朋友有救了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "是的。它把显存工作集固定在2048个词，其余放硬盘，让消费级显卡也能跑25万词的长推理。另外Cloudflare宣布把全面转向后量子加密提前到2027年，防范AI破译。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "显存焦虑有救了，网络安全基建也得大换血。今天从2.74万亿的巨无霸到1.7兆的轻量引擎，科技真是在向我们的设备和真实空间扎根。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错。大家对今天提到的权重或代码感兴趣，记得去早报长图或单集简介里直达原文。祝大家周五工作顺利，代码一次过，咱们下期见！"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 169,
+    "cluster_count": 167,
+    "selected_count": 10,
+    "enrichment": {
+      "readme": 3,
+      "full_text": 7
+    },
+    "podcast_chars": 1256,
+    "token_usage": {
+      "prompt_tokens": 39680,
+      "output_tokens": 5513,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 31,
+        "failed": 0,
+        "items": 261,
+        "errors": {}
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 15
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 298,
+      "skipped_old": 113,
+      "skipped_recently_published": 16,
+      "after_filter": 169
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-04/podcast.mp3",
+    "audio_duration_sec": 255.48,
+    "audio_bytes": 1532880,
+    "poster_rel": "episodes/2026-12-04/poster.png"
+  }
+}

@@ -1,0 +1,434 @@
+{
+  "date": "2026-12-23",
+  "issue_number": 26,
+  "generated_at": "2026-12-23T07:33:09.643330+08:00",
+  "headline": "金融ChatGPT接入新旗舰，Mistral探索科学主权AI",
+  "editor_note": "从金融与移动编程智能体的落地演进，到开源群体智能和科学 AI 的底层突破，AI 正在深耕专业垂直场景。硬件与算力领域同样暗潮汹涌，让我们一起速览今天的科技前沿动态。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "OpenAI 升级金融版 ChatGPT：接入 GPT-6.3 Astra 并引入专业数据",
+      "original_title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "金融版 ChatGPT 接入新模型，新增公司筛选与权威金融机构数据集成。",
+      "key_facts": [
+        "OpenAI 升级金融版 ChatGPT，底层接入强化金融推理能力的 GPT-6.3 Astra 大模型。",
+        "新增公司筛选器与精准金融搜索，整合 LSEG 共识预期与 Grata 非上市公司数据。",
+        "与 Evercore、BBVA、Millennium 及 a16z 等知名金融机构深度合作共建落地工具。"
+      ],
+      "so_what": "提升了大模型对企业财务动因与并购逻辑的深度推理能力，加速 AI 全面渗透专业投研工作流。",
+      "open_source_angle": "",
+      "primary_url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source_name": "OpenAI News",
+      "published_at": "2026-12-22T19:00:00+00:00",
+      "extra_sources": [
+        {
+          "name": "IT之家",
+          "url": "https://www.ithome.com/1/046/007.htm"
+        }
+      ],
+      "tags": [
+        "OpenAI",
+        "金融科技",
+        "GPT-6.3 Astra"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "Mistral AI 成立 Mistral Discovery 团队：打造主权与开源科学大模型",
+      "original_title": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "Mistral 设立前沿科学实验室，携手欧洲顶级科研机构攻坚底层科学模型。",
+      "key_facts": [
+        "Mistral 成立 Mistral Discovery 研究团队，致力于开源、主权且前沿的科学 AI 模型研发。",
+        "联合法国国家科学研究中心（CNRS）、INRIA 与 CERN 等全球科研机构展开深度合作。",
+        "团队已组建数十位科学家并运作数月，已在物理研究与增强模型科学能力上取得进展。"
+      ],
+      "so_what": "打破闭源商业巨头对前沿科研工具的准入垄断，为全球科学家提供透明、可复现的基础科研算力基础设施。",
+      "open_source_angle": "",
+      "primary_url": "https://mistral.ai/news/mistral-discovery/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-22T15:58:09+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Mistral",
+        "科学AI",
+        "开源主权"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "Google DeepMind 推出安全监管 Agent：在智能体执行前实时拦截风险",
+      "original_title": "Bringing real-time security oversight to AI agents",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "结合经典安全规则与 AI 推理，在 Agent 跨步骤行动前实现主动风险阻断。",
+      "key_facts": [
+        "DeepMind 推出安全监管 Agent，结合经典规则与 AI 推理在动作执行前拦截风险。",
+        "实测使攻击成功率比纯 AI 监控降低至四分之一，并在第三方测试中拦截近三分之二攻击。",
+        "已在内部保护数千万次开发操作，并逐步部署至 Antigravity 自动模式与 Gemini 代码执行。"
+      ],
+      "so_what": "标志着智能体防御体系从“文本提示词过滤”转向“针对多步骤实际操作的主动拦截与人机确认机制”。",
+      "open_source_angle": "",
+      "primary_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "source_name": "Google DeepMind Blog",
+      "published_at": "2026-12-22T14:02:46+00:00",
+      "extra_sources": [],
+      "tags": [
+        "DeepMind",
+        "AI安全",
+        "智能体"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "AI 程序员 Devin 正式登陆 iOS 与 iPadOS：随时随地派单与审查合并代码",
+      "original_title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "Devin 推出移动端应用并支持实时语音交互，完全无需打开电脑即可审核合并 PR。",
+      "key_facts": [
+        "估值达 780 亿美元的 Cognition 将 Devin 引入苹果移动端，支持推送通知与实时语音交流。",
+        "开发者可在手机端启动编程会话，并在应用内审查由智能体分析的 PR 变更与完成代码合并。",
+        "Cognition 年化经常性收入从 9 月近 9 亿美元飙升至 14 亿美元，其安卓客户端亦由 Devin 自身构建。"
+      ],
+      "so_what": "打破了传统软件开发的桌面环境约束，让软件工程真正进入随时随地派单、验收与协作的自治时代。",
+      "open_source_angle": "",
+      "primary_url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "source_name": "TechCrunch AI",
+      "published_at": "2026-12-22T16:41:50+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Cognition",
+        "Devin",
+        "移动开发"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "自管理智能体团队 SMAT 论文公布：去中心化动态重组催生群体智能",
+      "original_title": "[论文] Self-Managing Agent Teams Achieve Collective Intelligence",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "研究提出去中心化自管理团队架构，3 小时从零构建出击败竞赛冠军的求解器。",
+      "key_facts": [
+        "提出 SMAT 框架，赋予所有智能体平等调整团队规模、成员状态与共享上下文的自治权力。",
+        "在 ProgramBench 评测中以少 43% 的开销，相比 32 智能体团队高出 8.9 分。",
+        "调度多达 147 个智能体在 3 小时内从零构建 SMT 求解器，综合表现超越 2026 年竞赛优胜者。"
+      ],
+      "so_what": "证明了在长程复杂任务中，动态去中心化重构比预设角色的中心化调度更具成本效益与任务适应力。",
+      "open_source_angle": "解决了固定角色多智能体系统在复杂任务中组织僵化、难以扩展的痛点；相比单一调度器更具适应力与低成本优势；研究者可基于其群体自管理机制探索复杂长程任务。",
+      "primary_url": "https://huggingface.co/papers/2612.34628",
+      "source_name": "Hugging Face Daily Papers",
+      "published_at": "2026-12-20T19:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "多智能体",
+        "群体智能",
+        "SMAT"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "MacOverseas 开源发布：原生免关 SIP 解锁 Apple 智能并桥接外部大模型",
+      "original_title": "[GitHub] yushu-ing/MacOverseas: 【Mac解锁助手 / MacOverseas】开源原生 macOS 跨区解锁与 Siri 大模型伴侣：免关 SIP 解锁 Siri 接 Claude·DeepSeek·GPT·Ge",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "原生 macOS 解锁工具，免关 SIP 即可将 Siri 千问轨桥接至 DeepSeek、Claude 等模型。",
+      "key_facts": [
+        "开源工具支持免关 SIP 将 macOS 千问轨道本地桥接至 Claude、DeepSeek、GPT 等自定义模型。",
+        "原生适配 Apple Silicon 与 Intel 架构，覆盖 Apple 智能、国际版地图与 Apple News 解锁。",
+        "内置网络纯净度多维体检与一键安全回退机制，升级前可快速清理扩展并恢复定位设置。"
+      ],
+      "so_what": "大幅降低了国行及外区 Mac 用户折腾系统功能的门槛，避免了关 SIP 带来的潜在系统安全暴露风险。",
+      "open_source_angle": "解决了国行 Mac 解锁 Apple 智能及扩展第三方大模型繁琐且须关 SIP 的痛点；相比改系统文件更安全可靠；开发者与普通用户解压拖入应用文件夹后即可开箱使用。",
+      "primary_url": "https://github.com/yushu-ing/MacOverseas",
+      "source_name": "GitHub Trending",
+      "published_at": "2026-12-22T19:05:10+00:00",
+      "extra_sources": [],
+      "tags": [
+        "macOS",
+        "开源工具",
+        "Siri"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "开源 284B MoE 模型 INTELLECT-4 发布：模型与运行栈协同训练重塑智能体基准",
+      "original_title": "[论文] Intellect-4",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "基于 DeepSeek 基础模型全栈训练，原生支持代码递归调用并开源全部核心组件。",
+      "key_facts": [
+        "基于 DeepSeek-V4-Flash-Base 进行全栈协同训练，发布 284B 参数的混合专家（MoE）模型。",
+        "在 456 块 B200 上历时 9.5 天完成异步强化学习，同步开源模型权重与配套 agent 运行栈。",
+        "原生作为递归语言模型运行，在 14 个评测套件中的 13 项超越同底座模型并刷新能效边界。"
+      ],
+      "so_what": "印证了将强化学习、运行容器与模型参数进行端到端协同设计的必要性，为长时运行 Agent 设立了新开源标杆。",
+      "open_source_angle": "解决了长程智能体任务中模型与外部工具运行栈脱节的痛点；相比通用微调方案在复杂代码与工具调用上大幅领先；284B 权重与底层套件已在 Hugging Face 开源供社区直接调用。",
+      "primary_url": "https://huggingface.co/papers/2612.35428",
+      "source_name": "Hugging Face Daily Papers",
+      "published_at": "2026-12-20T19:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "DeepSeek",
+        "开源模型",
+        "MoE"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "传英特尔获中国云厂商 220 亿美元 AI GPU 采购意向：欲供货 200 万颗芯片",
+      "original_title": "Intel reportedly lands up to $22 billion in Crescent Island AI GPU commitments from Chinese cloud giants",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "报道称阿里、腾讯与字节等计划采购 Crescent Island GPU，但出口管制仍存变数。",
+      "key_facts": [
+        "消息称英特尔获中国头部云厂商多达 220 亿美元 Crescent Island AI GPU 意向承诺。",
+        "英特尔计划向中国市场供应至少 200 万颗加速芯片，但仍面临进出口管制政策的不确定性挑战。"
+      ],
+      "so_what": "反映出全球市场对高性能 AI 训练与推理算力的极度渴望，后续推进深度受制于跨国半导体出口合规边界。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-22T14:42:21+00:00",
+      "extra_sources": [],
+      "tags": [
+        "英特尔",
+        "AI算力",
+        "半导体"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "Aurora Silicon 测试版上线：支持苹果 M1 至 M6 芯片 Mac 原生运行 Linux",
+      "original_title": "Linux on Apple Silicon M1-M6",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "适配苹果全系芯片并支持 Vulkan 1.4，正在同步开发 Windows 原生引导驱动。",
+      "key_facts": [
+        "Aurora Silicon 发布测试版，支持苹果 M1 至 M6 芯片 Mac 及 MacBook Neo 原生运行 Linux。",
+        "驱动已成功适配屏幕显示、Vulkan 1.4、Touch ID 与蓝牙，并提供多种主流发行版安装器。",
+        "团队透露正在积极开发底层驱动，未来将支持在 Apple Silicon 硬件上直接引导启动 Windows。"
+      ],
+      "so_what": "进一步打破了苹果生态对 Arm 桌面硬件的软件垄断，为极客和跨平台开发者提供了完全自主可控的系统选择权。",
+      "open_source_angle": "",
+      "primary_url": "https://aurorasilicon.org/",
+      "source_name": "Hacker News",
+      "published_at": "2026-12-22T13:38:26+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Apple Silicon",
+        "Linux",
+        "硬件生态"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "研究披露 GPUScope 侧信道漏洞：利用 GPU 渲染延迟跨标签页推断浏览隐私",
+      "original_title": "New ‘GPUScope’ exploit uses GPU activity to spy across Chrome and Firefox tabs",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "利用 JavaScript 结合机器学习分析任务延迟，但真实网络环境下识别率大幅衰减。",
+      "key_facts": [
+        "安全研究公布 GPUScope 攻击技术，可通过浏览器 JS 观察 GPU 任务完成延迟以窥探其他标签页。",
+        "利用机器学习模型对延迟模式进行指纹特征关联，实验环境下可推断出访问的网站乃至具体视频。",
+        "在复杂的真实网络与系统负载环境下其精度会显著降低，研究人员表示目前现实威胁极小。"
+      ],
+      "so_what": "再次敲响了现代浏览器硬件加速架构下的微架构侧信道警钟，提示底层资源调度的隔离机制仍需优化完善。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/tech-industry/cyber-security/new-gpuscope-exploit-uses-gpu-activity-to-spy-across-chrome-and-firefox-tabs-identifies-websites-and-exact-youtube-videos-with-up-to-90-percent-accuracy-using-javascript-and-machine-learning",
+      "source_name": "Tom's Hardware",
+      "published_at": "2026-12-22T16:46:09+00:00",
+      "extra_sources": [],
+      "tags": [
+        "网络安全",
+        "GPU",
+        "浏览器漏洞"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "金融版ChatGPT迎大升级，AI程序员Devin卷到手机上啦",
+    "style": "dual",
+    "summary": "本期早茶带你速览AI前沿！OpenAI推出接入GPT-6.3的金融旗舰模型，AI程序员Devin正式登陆苹果手机。更有DeepMind安全智能体、Mistral主权科学大模型，以及英特尔两百二十亿美元芯片大单，精彩不容错过！",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "早上好朋友们，欢迎收听科技早茶，我是晓晓。今天这期太硬核了，不仅有 OpenAI 给金融圈定制的新旗舰模型，连 AI 程序员都卷到手机上了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错大家早，我是云希。今天新闻一个比一个炸裂。不管你是搞金融、写代码，还是搞前沿科学的，今天这波工具大升级都跟你息息相关。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "咱们先聊聊 OpenAI 这个金融版 ChatGPT。底层居然直接接入了 GPT-6.3 Astra 模型，这跟普通版有啥不一样？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "区别可大了。这次它推理能力更强，还整合了非上市公司等权威数据。说白了，以前得自己去各大终端扒数据，现在 AI 直接帮你盘明白财务动因。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "简直是超级助理啊。听说他们还跟知名金融机构深度合作共建工具，这是要把专业投研工作流全面拿下的节奏呀。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，这事有意思在哪呢，就是大模型开始真刀真枪在垂直行业落地了。不过最让我震撼的是那个 AI 程序员 Devin，正式登陆苹果手机了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这个我也刷到了。不用打开电脑，在手机上就能语音交流，还能直接审查和合并代码。以后程序员是不是连通勤路上都得被拉起来修 bug 了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "哈哈说得太对了。以前开发软件得坐电脑前，现在真正进入随时随地派单验收的时代。而且 Cognition 公司年化收入直接飙到十四亿美元，太恐怖了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "确实离谱。不过智能体到处跑去执行任务，万一出错了怎么办？这就不得不提谷歌 DeepMind 刚推出的安全监管智能体了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这个监管非常切中痛点。以前防风险靠过滤提示词，DeepMind 这次结合经典规则和 AI 推理，在智能体执行动作前主动把风险拦截掉。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "从防嘴炮变成了防动作对吧？我看数据说，实测能把攻击成功率降到纯 AI 监控的四分之一，已经在内部保护了数千万次操作，听着很有安全感。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "防患于未然才是王道。除了商业巨头，Mistral 成立了前沿科学实验室，拉着欧洲顶级科研机构，要搞主权和开源的科学大模型。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这个主权科学大模型听起来好高大上，它是为了解决什么问题？是不是不想让前沿科研工具全被商业巨头垄断？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "一针见血。他们就是要为全球科学家提供透明可复现的基础科研算力。目前团队组建了数十位科学家，在物理研究等底层能力上已经取得进展了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "看来开源确实是科研基石。接下来进入科技快报串烧，云希，今天硬件和开源社区还有哪些亮点？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "第一条绝对劲爆，据报道英特尔拿到了中国头部云厂商多达两百二十亿美元的 AI 显卡采购意向，计划供货两百万颗，但后续还得看出口管制。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "两百万颗，这算力需求深不见底。那苹果生态这边呢？听说有个开源神器让国内 Mac 用户狂喜？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，MacOverseas 原生解锁工具开源了。不用关系统完整性保护，就能把苹果智能本地桥接到 DeepSeek 或 Claude，安全又方便。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "这个太实用了，我回去就得装一个试试看。最后还有个开源模型的大新闻对吧？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，基于 DeepSeek 基础模型全栈训练的 INTELLECT-4 发布了。两千八百四十亿参数的混合专家模型，原生支持代码递归调用，能效极高。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "哇今天信息量大爆炸，从金融助理到手机里的程序员，再到前沿科学和硬件算力，AI 正在重塑每一个行业的玩法。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "是的，技术发展太快了。大家如果对今天聊到的开源工具或者论文感兴趣，记得去看看原文，里面有更多硬核细节。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "没问题，大家可以在早报长图或者单集简介里找到直达链接。感谢收听今天的科技早茶，我们明天同一时间再见啦。"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 148,
+    "cluster_count": 147,
+    "selected_count": 10,
+    "enrichment": {
+      "full_text": 5,
+      "abstract": 2,
+      "readme": 1,
+      "snippet_only": 1,
+      "rss_summary": 1
+    },
+    "podcast_chars": 1371,
+    "token_usage": {
+      "prompt_tokens": 37734,
+      "output_tokens": 5078,
+      "thoughts_tokens": 11281,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 28,
+        "failed": 3,
+        "items": 230,
+        "errors": {
+          "The Decoder": "ConnectTimeout",
+          "The Robot Report": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.therobotreport.com/feed/'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403",
+          "极客公园": "HTTPStatusError: Client error '403 Forbidden' for url 'https://www.geekpark.net/rss'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+        }
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 14
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 266,
+      "skipped_old": 88,
+      "skipped_recently_published": 30,
+      "after_filter": 148
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2026-12-23/podcast.mp3",
+    "audio_duration_sec": 272.83,
+    "audio_bytes": 1636992,
+    "poster_rel": "episodes/2026-12-23/poster.png"
+  }
+}
