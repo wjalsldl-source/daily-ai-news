@@ -1,0 +1,442 @@
+{
+  "date": "2027-01-02",
+  "issue_number": 36,
+  "generated_at": "2027-01-02T07:32:59.131341+08:00",
+  "headline": "Grok 5公测直追前沿阵线，开源驱动打通Mac外接显卡生态",
+  "editor_note": "2027开年科技圈迎来密集动态：马斯克旗下SpaceXSI推出Grok 5大幅刷新编程与自动化任务表现，开源社区则用WASM编译原生Linux内核与逆向驱动不断突破算力边界。与此同时，两起波及广泛的AI隐私与数据泄漏事件也为全行业的数据防护敲响了警钟。",
+  "items": [
+    {
+      "id": "n01",
+      "title_zh": "SpaceXSI开启Grok 5公测：编码与知识任务性能大幅跃升",
+      "original_title": "SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic",
+      "section": "ai_models",
+      "importance": 5,
+      "one_liner": "Grok 5正式开启测试，基准得分逼近GPT-6.3 Astra与Claude Opus 5.6。",
+      "key_facts": [
+        "在Artificial Analysis综合智能指数中取得60分，较前代Grok 4.7提升25分，紧随GPT-6.3 Astra（61分）。",
+        "在Terminal-Bench 4.1命令行编码测试中成功率达68%（前代为25%），并在知识工作基准AA-Briefcase中以1822 Elo积分居首。",
+        "单任务成本较前代降低52%至89%，标准API定价为每百万输入Token 2美元、输出Token 6美元。"
+      ],
+      "so_what": "大幅降低的Token单价与显著增强的代码执行能力，让xAI生态重新具备与Anthropic、OpenAI在企业级开发与工作流中正面对决的竞争力。",
+      "open_source_angle": "",
+      "primary_url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/",
+      "source_name": "The Decoder",
+      "published_at": "2027-01-01T16:01:51+00:00",
+      "extra_sources": [
+        {
+          "name": "Latent Space",
+          "url": "https://latent.space/p/ainews-grok-5/"
+        },
+        {
+          "name": "爱范儿",
+          "url": "https://www.ifanr.com/1706080?utm_source=rss&utm_medium=rss&utm_campaign"
+        }
+      ],
+      "tags": [
+        "Grok 5",
+        "大模型",
+        "代码大模型",
+        "Agent"
+      ]
+    },
+    {
+      "id": "n02",
+      "title_zh": "Anthropic披露向反欺诈第三服务商Sift非故意传输用户对话标题与位置数据",
+      "original_title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "Claude客户端在过去两年中向风控供应商意外同步了对话、项目标题甚至精确位置。",
+      "key_facts": [
+        "自2024年6月至2026年12月，Claude网页与桌面端将对话、项目及Artifact标题同步至反欺诈平台Sift，标题可能包含逐字提示词。",
+        "在2025年9月至2026年7月期间，若用户授权位置权限，Claude移动端还向Sift共享了地理位置信息与预填提示词的网页链接。",
+        "CTO Rahul Patil证实团队正在排查反欺诈系统与隐私疏漏，目前正与Sift合作彻底删除泄露数据，Sift承诺未将其用于模型训练。"
+      ],
+      "so_what": "该事件暴露出AI产品在集成第三方风控及遥测SDK时的隐性合规盲区，对于处理机密业务的开发者与企业客户是一次严肃警示。",
+      "open_source_angle": "",
+      "primary_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "source_name": "The Verge AI",
+      "published_at": "2027-01-01T16:56:47+00:00",
+      "extra_sources": [
+        {
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/"
+        }
+      ],
+      "tags": [
+        "Anthropic",
+        "Claude",
+        "数据隐私",
+        "安全合规"
+      ]
+    },
+    {
+      "id": "n03",
+      "title_zh": "AI录音硬件品牌Plaud遭遇黑客入侵：部分用户录音、转录及摘要外泄",
+      "original_title": "Plaud says a hacker may have accessed your private recordings and conversations",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "全球超300万用户的AI录音设备厂商Plaud确认发生未经授权的数据访问事件。",
+      "key_facts": [
+        "Plaud于12月15日检测到网络安全事件，黑客访问了部分客户的原始录音文件、文字转写以及AI生成的总结摘要。",
+        "官方已切断未授权访问并引入独立安全专家配合执法机构，将直接通知受波及客户并提供90天免费服务，但未公开受影响人数。"
+      ],
+      "so_what": "随身AI录音设备不可避免记录了未主动知情第三方的语音信息，一旦云端遭渗透，将引发连锁式的高危隐私外泄与信任危机。",
+      "open_source_angle": "",
+      "primary_url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "source_name": "The Verge AI",
+      "published_at": "2027-01-01T21:08:31+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Plaud",
+        "AI硬件",
+        "数据泄漏",
+        "安全漏洞"
+      ]
+    },
+    {
+      "id": "n04",
+      "title_zh": "中国发布AI法全面草案共81条：涵盖跨境监管与反制措施条款",
+      "original_title": "China releases full AI law draft, enables retaliation against foreign restrictions — proposed rules allow Beijing and State departments to tighten LLM guardrails, regulate offshore providers",
+      "section": "ai_models",
+      "importance": 4,
+      "one_liner": "涵盖81条条款的AI法律草案全文公布，构建宏观人工智能法律框架。",
+      "key_facts": [
+        "起草的AI法律草案包含81个条款，旨在作为中国在人工智能领域的全方位基础性法律框架。",
+        "规则提议赋予相关监管部门收紧大语言模型安全护栏、监管境外AI服务商，并对外部科技限制实施必要反制的能力。"
+      ],
+      "so_what": "明确境外服务商监管与反制机制意味着全球大模型出海与跨境数据流动将面临更为规范、严格的合规红线与法律审查要求。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/tech-industry/policy/china-releases-full-ai-law-draft-enables-retaliation-against-foreign-restrictions-proposed-rules-allow-beijing-and-state-departments-to-tighten-llm-guardrails-regulate-offshore-providers",
+      "source_name": "Tom's Hardware",
+      "published_at": "2027-01-01T18:02:37+00:00",
+      "extra_sources": [],
+      "tags": [
+        "AI政策",
+        "人工智能法",
+        "合规监管"
+      ]
+    },
+    {
+      "id": "n05",
+      "title_zh": "微软发布TRELLIS.3：通过解耦生成区域实现可组合式3D建模工作流",
+      "original_title": "TRELLIS.3",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "将3D生成统一为目标区域求解，支持Agent交互与局部精细化编辑。",
+      "key_facts": [
+        "将3D网格划分为16³体素块，将整形生成、局部修改、表面细化和独立部件拆分统一抽象为特定三维区域Ω内的几何生成任务。",
+        "解耦模型训练与工作流编排，Agent或创作者可在推理阶段灵活指定语义、空间及连续几何条件，并在每一步自主选择编辑范围。"
+      ],
+      "so_what": "摆脱了传统3D模型一次性单向生成的死板架构，让AI Agent与3D建模工具链深度结合，大幅提升可控编辑与工业设计实用性。",
+      "open_source_angle": "解决了传统AI生成3D资产时无法局部精准微调、前后构件难以拼接的痛点。相比现有单步模型，它支持以体素块为单位进行上下文延续或局部重绘。项目已开源在GitHub（microsoft.github.io/TRELLIS.3），开发者可直接接入其多条件接口定制生成管线。",
+      "primary_url": "https://microsoft.github.io/TRELLIS.3/",
+      "source_name": "Hacker News",
+      "published_at": "2027-01-01T17:06:58+00:00",
+      "extra_sources": [],
+      "tags": [
+        "TRELLIS.3",
+        "3D生成",
+        "Agent",
+        "微软开源"
+      ]
+    },
+    {
+      "id": "n06",
+      "title_zh": "unkernel开源：将原生Linux内核编译为WASM构建极轻量安全沙盒",
+      "original_title": "unkernel",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "无需整机模拟，由WebAssembly原生接管系统调用的轻量级Linux内核方案。",
+      "key_facts": [
+        "由Nitro/UnJS作者Pooya Parsa打造，直接将真实Linux内核编译为WebAssembly，由WASM环境原生直接处理系统调用（Syscalls）。",
+        "配套提供unkernel-rs（支持Rust与Python），基于Wasmtime运行时在浏览器与服务端快速启动Linux 7.x轻量微虚拟机。"
+      ],
+      "so_what": "相比v86等模拟整套PC架构的方案更轻量、低延迟，为浏览器端代码执行及云端边缘无服务器环境（如Cloudflare DO）提供了更低开销的沙箱新范式。",
+      "open_source_angle": "解决了传统容器或全系统模拟器资源开销大、启动慢且难以在浏览器及边缘端运行的痛点。比v86更轻更快，通过Rust/Python包配合uv单行命令即可秒级启动Linux 7.x micro-VM，非常适合作为服务端与客户端的轻量级安全执行沙箱。",
+      "primary_url": "https://simonwillison.net/2026/Dec/31/unkernel/",
+      "source_name": "Simon Willison's Weblog",
+      "published_at": "2026-12-31T23:47:39+00:00",
+      "extra_sources": [],
+      "tags": [
+        "unkernel",
+        "WebAssembly",
+        "Linux",
+        "沙盒技术"
+      ]
+    },
+    {
+      "id": "n07",
+      "title_zh": "伯克利等提出SkyCUA框架：兼顾直接动作预测与慢思考的实时计算机使用Agent",
+      "original_title": "[论文] SkyCUA: Towards Real-Time Computer-Use Agents",
+      "section": "open_source",
+      "importance": 4,
+      "one_liner": "双速协同机制消除每步推理思考延迟，兼具敏捷操作与复杂规划能力。",
+      "key_facts": [
+        "构建双速（Dual-speed）机制，通过学习到的思考槽位与结构化头部，使快策略（Fast policy）能在单次前向传播中直接预测点击动作。",
+        "将慢速教师模型的预动作隐藏状态蒸馏至快动作槽位，困难步骤交由冻结的主干大模型规划并为后续快速动作生成简要计划。",
+        "在桌面端、Web端与移动端多项评测中大幅降低响应时间，在反应性任务、即时游戏及多步基准测试中均展现出更优表现。"
+      ],
+      "so_what": "解决了计算机操作Agent每一步必须吐出长思考文本导致的严重滞后难题，推动GUI自动化走向高帧率交互与即时响应。",
+      "open_source_angle": "针对现有VLM驱动的电脑操作Agent每点一次都需推理长文本、延迟极高的痛点，采用快慢策略蒸馏路由机制实现单前向传播即刻点击，复杂步再由大模型统筹。论文已在Hugging Face公布，为打造低延迟GUI智能体提供了完整的端到端训练与协同框架思路。",
+      "primary_url": "https://huggingface.co/papers/2612.48821",
+      "source_name": "Hugging Face Daily Papers",
+      "published_at": "2026-12-29T19:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "SkyCUA",
+        "Computer Use",
+        "Agent",
+        "GUI智能体"
+      ]
+    },
+    {
+      "id": "n08",
+      "title_zh": "开源Windfall驱动支持Apple M4芯片通过USB4外接NVIDIA/AMD独立显卡",
+      "original_title": "Open-source driver supports using Nvidia and AMD GPUs with Apple M4",
+      "section": "hardware_frontier",
+      "importance": 5,
+      "one_liner": "MacBook Air M4成功外接RTX Pro 6000，部分负载性能比肩M5 Ultra。",
+      "key_facts": [
+        "基于Jeff Geerling开发的开源Windfall Metal驱动，苹果M4芯片的Mac设备成功实现了对NVIDIA和AMD外置独立显卡（eGPU）的驱动支持。",
+        "实测展示了MacBook Air M4通过USB4连接RTX Pro 6000 eGPU，在特定高负载场景下的算力表现可匹敌M5 Ultra Mac Studio。"
+      ],
+      "so_what": "打破了Apple Silicon历来无法外接非官方独显的生态硬隔离壁垒，为轻薄Mac笔记本用户在本地运行超大模型与渲染提供了全新算力扩展路径。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/pc-components/gpu-drivers/open-source-driver-supports-using-nvidia-and-amd-gpus-with-apple-m4-windfall-metal-driver-demoed-pairing-macbook-air-m4-with-rtx-pro-6000-egpu-rivaling-m5-ultra-mac-studio-performance-in-some-workloads",
+      "source_name": "Tom's Hardware",
+      "published_at": "2027-01-01T14:40:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Apple Silicon",
+        "M4",
+        "eGPU",
+        "Windfall"
+      ]
+    },
+    {
+      "id": "n09",
+      "title_zh": "Frore发布第三代固态散热芯片AirJet Mini G3：净散热能力提升107%",
+      "original_title": "Frore fanless AirJet Mini G3 doubles airflow with its revamped solid-state MEMS design",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "重构MEMS设计实现风量翻倍，为超薄计算设备带来更高散热功率。",
+      "key_facts": [
+        "Frore推出无风扇固态散热方案AirJet Mini G3，全面革新了MEMS微机电系统内部设计。",
+        "新设计使该芯片的净散热量激增107%，代价仅为功耗上升20%，大幅拓展了超薄设备被动与主动散热边界。"
+      ],
+      "so_what": "伴随轻薄笔电与掌上AI终端端侧算力功耗攀升，无轴承固态主动散热技术正逐步成为传统微型风扇与均热板的有力竞争者。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/pc-components/cooling/frore-fanless-airjet-mini-g3-doubles-airflow-with-its-revamped-solid-state-mems-design-laptop-cooling-system-consumes-40-percent-less-power-packs-2-000-pa-of-back-pressure-into-a-2-75mm-slab",
+      "source_name": "Tom's Hardware",
+      "published_at": "2027-01-01T16:00:00+00:00",
+      "extra_sources": [],
+      "tags": [
+        "Frore",
+        "AirJet Mini G3",
+        "MEMS",
+        "散热技术"
+      ]
+    },
+    {
+      "id": "n10",
+      "title_zh": "AMD驱动泄漏下一代RDNA 5架构信息：最高或支持192个计算单元",
+      "original_title": "AMD’s next-gen RDNA 5 GPUs could pack 3X the compute units of the flagship RX 9070 XT — latest Adrenalin driver reportedly leaves room for up to 192",
+      "section": "hardware_frontier",
+      "importance": 4,
+      "one_liner": "Adrenalin 26.12.1显示支持12个着色器引擎，算力规格可达RX 9070 XT三倍。",
+      "key_facts": [
+        "AMD最新Adrenalin 26.12.1驱动底层代码显示，其新一代RDNA 5架构显卡支持多达12个着色引擎（Shader Engines）。",
+        "按驱动预留结构推算，下一代旗舰GPU理论上最高可容纳192个计算单元（Compute Units），规格达到现有旗舰RX 9070 XT的三倍。"
+      ],
+      "so_what": "表明AMD在消费级旗舰与工作站级GPU上正重回暴力堆叠规模与超高并行度的路线，未来在端侧大模型微调与推理性能上可能出现重大跃进。",
+      "open_source_angle": "",
+      "primary_url": "https://www.tomshardware.com/pc-components/gpus/amds-next-gen-rdna-5-gpus-could-pack-3x-the-compute-units-of-the-flagship-rx-9070-xt-latest-adrenalin-driver-reportedly-leaves-room-for-up-to-192",
+      "source_name": "Tom's Hardware",
+      "published_at": "2027-01-01T19:10:18+00:00",
+      "extra_sources": [],
+      "tags": [
+        "AMD",
+        "RDNA 5",
+        "GPU",
+        "硬件架构"
+      ]
+    }
+  ],
+  "podcast_script": {
+    "title": "Grok 5性能狂飙，Mac竟然能外接N卡了？",
+    "style": "dual",
+    "summary": "2027开年大动作！Grok 5公测直追第一梯队，单价大幅下降；开源驱动让Mac成功外接独立显卡；Plaud与Claude接连暴露数据合规隐患；更有SkyCUA、TRELLIS.3等前沿技术带来丝滑体验。带你速览今日硬核科技动态！",
+    "turns": [
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "早上好！欢迎收听科技早茶，我是晓晓。2027开年大动作让人应接不暇，Grok 5杀入第一梯队，Mac竟然也能外接N卡了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "大家早，我是云希。今天这期非常硬核。大模型卷性能的同时，数据安全和硬件生态的墙也在被打破，咱们赶紧来盘一盘。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "先说最大的炸弹，SpaceXSI开启Grok 5公测。基准得分直接逼近GPT-6.3和Claude Opus 5.6，马斯克这次真发力了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "绝对的。Grok 5综合智能拿了六十分，比上代提升二十五分。最离谱的是命令行编码测试，成功率从百分之二十五飙到百分之六十八。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "进步速度跟坐火箭一样，那这对普通开发者或者企业来说，最直接的好处是什么？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "就是便宜好用。单任务成本降了百分之五十二到八十九，输入一百万Token只要两美元。这让它真正有了跟OpenAI对决的底气。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "说到底气，Mac用户的底气也被开源社区拔高了。听说有人用开源驱动，让M4芯片的Mac成功外接了英伟达和AMD的独显？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "诶对，这事非常有意思。通过开源的Windfall驱动，MacBook Air M4通过USB4连上了RTX Pro 6000。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "我记得以前大家总吐槽轻薄本跑不动大模型，这下是不是相当于给MacBook外挂了超级大脑？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "说白了就是这样。实测部分高负载场景下，算力直接比肩M5 Ultra。这给想在本地跑大模型的用户，彻底打通了算力扩展的新路。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "算力自由是好事，但数据安全今天连爆两颗雷。AI录音硬件Plaud被黑客入侵，用户的原始录音和AI摘要全被看光了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "是的，官方确认十二月中旬被渗透。随身AI设备容易录到不知情第三方的声音，云端被黑就是灾难。而且Anthropic今天也翻车了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "Claude也出事了？新闻说他们向第三方反欺诈服务商非故意传输了用户的对话标题和位置数据，这听着像合规盲区啊。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "没错，过去两年Claude意外同步了对话标题，移动端甚至共享了精确位置。虽然官方正配合删除，但也给全行业敲响了警钟。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "确实得防着点。不过说到AI的聪明劲儿，伯克利新出的SkyCUA论文，说是解决了电脑操作智能体反应太慢的问题？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "这个技术很硬核。现在的GUI智能体每点一下鼠标，都得吐出长段思考文本，延迟极高。SkyCUA搞了个双速协同，把慢思考和快动作分开了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "就像人一样，遇到简单的按钮下意识就点，遇到复杂操作才停下来动脑子规划，这样交互是不是流畅多了？"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "类比非常精准！快策略在单次前向传播里直接预测点击，困难步骤才交给大模型规划。这极大降低了响应时间，离高帧率交互更近了。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "接下来进入快报串烧。微软开源了TRELLIS.3，把3D生成变成局部精细化编辑，以后AI做3D不用一锤子买卖了。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "开源圈还有一个亮点，unkernel项目把原生Linux内核直接编译成了WebAssembly。一条命令就能秒级启动沙盒，非常极客。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "硬件这边，Frore发布第三代固态散热芯片，净散热提升百分之一百零七。AMD也泄露了RDNA 5架构，最高或支持一百九十二个计算单元。"
+      },
+      {
+        "speaker": "B",
+        "name": "云希",
+        "text": "另外中国发布了八十一条AI法全面草案，明确了境外服务商监管机制。今天信息量很大，没听过瘾的朋友，可以去早报长图直达原文。"
+      },
+      {
+        "speaker": "A",
+        "name": "晓晓",
+        "text": "深入研究这些硬核技术，掌握前沿风向。感谢收听今天的科技早茶，我们明天同一时间，不见不散！"
+      }
+    ]
+  },
+  "stats": {
+    "mode": "gemini",
+    "raw_count": 91,
+    "cluster_count": 91,
+    "selected_count": 10,
+    "enrichment": {
+      "full_text": 5,
+      "snippet_only": 4,
+      "abstract": 1
+    },
+    "podcast_chars": 1319,
+    "token_usage": {
+      "prompt_tokens": 39860,
+      "output_tokens": 5499,
+      "thoughts_tokens": 10230,
+      "calls": 3,
+      "models_used": [
+        "gemini-3.8-flash",
+        "gemini-3.1-pro-preview"
+      ]
+    },
+    "collection": {
+      "rss": {
+        "ok": 30,
+        "failed": 1,
+        "items": 246,
+        "errors": {
+          "量子位": "ConnectTimeout"
+        }
+      },
+      "hackernews": {
+        "enabled": true,
+        "items": 11
+      },
+      "huggingface_papers": {
+        "enabled": true,
+        "items": 10
+      },
+      "github_trending": {
+        "enabled": true,
+        "items": 12,
+        "queries": 7
+      },
+      "total_fetched": 279,
+      "skipped_old": 171,
+      "skipped_recently_published": 17,
+      "after_filter": 91
+    }
+  },
+  "assets": {
+    "audio_rel": "episodes/2027-01-02/podcast.mp3",
+    "audio_duration_sec": 263.86,
+    "audio_bytes": 1583136,
+    "poster_rel": "episodes/2027-01-02/poster.png"
+  }
+}
